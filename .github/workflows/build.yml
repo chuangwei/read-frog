@@ -1,0 +1,47 @@
+name: Build Extension
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+env:
+  WXT_SKIP_ENV_VALIDATION: true
+
+jobs:
+  build:
+    name: Build Extension Artifacts
+    runs-on: ubuntu-latest
+    env:
+      HUSKY: 0
+
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v6
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: pnpm
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Extension Packages
+        run: pnpm zip:all
+
+      - name: Upload Extension Packages
+        uses: actions/upload-artifact@v5
+        with:
+          name: extension-packages
+          path: .output/*.zip
+          if-no-files-found: error
+          retention-days: 14
