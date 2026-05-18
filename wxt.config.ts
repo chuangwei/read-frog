@@ -35,6 +35,7 @@ export default defineConfig({
     permissions: [
       "storage",
       "tabs",
+      "activeTab",
       "alarms",
       "cookies",
       "contextMenus",

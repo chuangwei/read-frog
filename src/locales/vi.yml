@@ -72,6 +72,25 @@ options:
     product: Sản phẩm
   tools:
     translationHub: Trung tâm Dịch thuật
+    savedItems: Mục đã lưu
+  savedItems:
+    title: Mục đã lưu
+    description: Đọc và quản lý văn bản bạn đã lưu từ thanh công cụ chọn văn bản.
+    searchPlaceholder: Tìm văn bản đã lưu...
+    loading: Đang tải mục đã lưu...
+    unknownSource: Nguồn không xác định
+    screenshotAlt: Ảnh chụp trang đã lưu
+    delete: Xóa mục đã lưu
+    deleteSuccess: Đã xóa mục đã lưu
+    empty:
+      title: Chưa có mục đã lưu
+      description: Chọn văn bản trên trang web và nhấp Lưu để thêm vào đây.
+      searchDescription: Không có mục đã lưu nào khớp với tìm kiếm này.
+    types:
+      selection: Lựa chọn
+      paragraph: Đoạn văn
+      subtitle: Phụ đề
+      customAction: Hành động tùy chỉnh
   setAPIKeyWarning:
     please: Vui lòng đặt API Key trên trang
     page: cài đặt
@@ -874,6 +893,10 @@ speak:
 action:
   copy: Sao chép
   copied: Đã sao chép
+  saveItem: Lưu
+  saveItemSaved: Đã lưu
+  saveItemSuccess: Đã lưu
+  saveItemFailed: Lưu thất bại
   regenerate: Tạo lại
   viewContextDetails: Ngữ cảnh
   saveToNotebase: Lưu vào Notebase

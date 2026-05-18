@@ -6,6 +6,7 @@ import { SELECTION_CONTENT_OVERLAY_ROOT_ATTRIBUTE } from "@/entrypoints/selectio
 import { SelectionToolbar } from "../index"
 
 const MOCK_SELECTED_TEXT = "Selected Text"
+const saveItemButtonMock = vi.hoisted(() => vi.fn())
 
 // Mock child components
 vi.mock("../translate-button", () => ({
@@ -18,6 +19,13 @@ vi.mock("../speak-button", () => ({
 
 vi.mock("../custom-action-button", () => ({
   SelectionToolbarCustomActionButtons: () => null,
+}))
+
+vi.mock("../../components/save-item-button", () => ({
+  SaveItemButton: (props: { item: unknown }) => {
+    saveItemButtonMock(props)
+    return <button type="button" data-testid="save-item-button" />
+  },
 }))
 
 // Mock atoms
@@ -76,6 +84,7 @@ describe("selectionToolbar - isInputOrTextarea logic", () => {
     window.requestAnimationFrame = originalRequestAnimationFrame
     rafCallbacks = []
     vi.clearAllMocks()
+    document.title = ""
   })
 
   const setMockSelectionText = (text: string, containsNodeResult = true) => {
@@ -143,6 +152,20 @@ describe("selectionToolbar - isInputOrTextarea logic", () => {
   })
 
   it("should show toolbar when selecting text in a normal div element", async () => {
+    document.title = "Example page"
+    window.history.replaceState({}, "", "/article?ref=toolbar")
+    Object.defineProperty(Range.prototype, "getBoundingClientRect", {
+      configurable: true,
+      value: () => ({
+        left: 20,
+        top: 30,
+        right: 120,
+        bottom: 70,
+        width: 100,
+        height: 40,
+      }),
+    })
+
     render(
       <div>
         <SelectionToolbar />
@@ -152,6 +175,26 @@ describe("selectionToolbar - isInputOrTextarea logic", () => {
 
     await triggerMouseUpWithSelection(screen.getByTestId("test-element"))
     await waitFor(expectToolbarVisible)
+    expect(screen.getByTestId("save-item-button")).toBeTruthy()
+    expect(saveItemButtonMock).toHaveBeenLastCalledWith(expect.objectContaining({
+      item: expect.objectContaining({
+        type: "selection",
+        sourceText: MOCK_SELECTED_TEXT,
+        contextText: MOCK_SELECTED_TEXT,
+        url: window.location.href,
+        title: "Example page",
+        captureScreenshot: true,
+        screenshotViewportRect: {
+          x: 5,
+          y: 15,
+          width: 130,
+          height: 70,
+          viewportWidth: window.innerWidth,
+          viewportHeight: window.innerHeight,
+        },
+        tags: [],
+      }),
+    }))
   })
 
   it("should show toolbar when selecting text in input and target equals activeElement", async () => {

@@ -72,6 +72,25 @@ options:
     product: 제품
   tools:
     translationHub: 번역 허브
+    savedItems: 저장된 항목
+  savedItems:
+    title: 저장된 항목
+    description: 선택 도구 모음에서 저장한 텍스트를 읽고 관리합니다.
+    searchPlaceholder: 저장된 텍스트 검색...
+    loading: 저장된 항목을 불러오는 중...
+    unknownSource: 알 수 없는 출처
+    screenshotAlt: 저장된 페이지 스크린샷
+    delete: 저장된 항목 삭제
+    deleteSuccess: 저장된 항목이 삭제됨
+    empty:
+      title: 아직 저장된 항목이 없습니다
+      description: 웹페이지에서 텍스트를 선택하고 저장을 클릭하면 여기에 추가됩니다.
+      searchDescription: 이 검색과 일치하는 저장된 항목이 없습니다.
+    types:
+      selection: 선택
+      paragraph: 단락
+      subtitle: 자막
+      customAction: 사용자 지정 작업
   setAPIKeyWarning:
     please: API Key를 설정해 주세요
     page: 페이지에서
@@ -874,6 +893,10 @@ speak:
 action:
   copy: 복사
   copied: 복사됨
+  saveItem: 저장
+  saveItemSaved: 저장됨
+  saveItemSuccess: 저장됨
+  saveItemFailed: 저장 실패
   regenerate: 다시 생성
   viewContextDetails: 컨텍스트
   saveToNotebase: Notebase에 저장

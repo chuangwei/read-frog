@@ -72,6 +72,25 @@ options:
     product: 產品
   tools:
     translationHub: 翻譯中心
+    savedItems: 已儲存內容
+  savedItems:
+    title: 已儲存內容
+    description: 閱讀和管理你從劃詞工具列儲存的文字。
+    searchPlaceholder: 搜尋已儲存文字...
+    loading: 正在載入已儲存內容...
+    unknownSource: 未知來源
+    screenshotAlt: 已儲存的頁面截圖
+    delete: 刪除已儲存內容
+    deleteSuccess: 已刪除儲存內容
+    empty:
+      title: 還沒有儲存內容
+      description: 在網頁上選取文字並點擊儲存，即可在這裡查看。
+      searchDescription: 沒有符合此搜尋的儲存內容。
+    types:
+      selection: 劃詞
+      paragraph: 段落
+      subtitle: 字幕
+      customAction: 自訂動作
   setAPIKeyWarning:
     please: 請在
     page: 頁設置 API Key
@@ -874,6 +893,10 @@ speak:
 action:
   copy: 複製
   copied: 已複製
+  saveItem: 儲存
+  saveItemSaved: 已儲存
+  saveItemSuccess: 已儲存
+  saveItemFailed: 儲存失敗
   regenerate: 重新生成
   viewContextDetails: 上下文
   saveToNotebase: 儲存到筆記庫

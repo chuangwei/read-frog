@@ -14,6 +14,12 @@ import type {
 } from "@/types/edge-tts"
 import type { ProxyRequest, ProxyResponse } from "@/types/proxy-fetch"
 import type {
+  SavedItem,
+  SavedItemCreateInput,
+  SavedItemListQuery,
+  SavedItemUpdateInput,
+} from "@/types/saved-item"
+import type {
   TTSOffscreenStopRequest,
   TTSPlaybackStartRequest,
   TTSPlaybackStartResponse,
@@ -72,6 +78,11 @@ interface ProtocolMap {
   // cache management
   clearAllTranslationRelatedCache: () => Promise<void>
   clearAiSegmentationCache: () => Promise<void>
+  // saved items
+  createSavedItem: (data: SavedItemCreateInput) => Promise<SavedItem>
+  listSavedItems: (data?: SavedItemListQuery) => Promise<SavedItem[]>
+  updateSavedItem: (data: { id: string, patch: SavedItemUpdateInput }) => Promise<SavedItem | null>
+  deleteSavedItem: (data: { id: string }) => Promise<void>
   // edge tts
   edgeTtsSynthesize: (data: EdgeTTSSynthesizeRequest) => Promise<EdgeTTSSynthesizeWireResponse>
   edgeTtsListVoices: () => Promise<EdgeTTSVoice[]>

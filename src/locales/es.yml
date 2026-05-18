@@ -72,6 +72,25 @@ options:
     product: Producto
   tools:
     translationHub: Centro de traducción
+    savedItems: Elementos guardados
+  savedItems:
+    title: Elementos guardados
+    description: Lee y gestiona el texto que guardaste desde la barra de selección.
+    searchPlaceholder: Buscar texto guardado...
+    loading: Cargando elementos guardados...
+    unknownSource: Fuente desconocida
+    screenshotAlt: Captura de página guardada
+    delete: Eliminar elemento guardado
+    deleteSuccess: Elemento guardado eliminado
+    empty:
+      title: Aún no hay elementos guardados
+      description: Selecciona texto en una página web y haz clic en Guardar para verlo aquí.
+      searchDescription: Ningún elemento guardado coincide con esta búsqueda.
+    types:
+      selection: Selección
+      paragraph: Párrafo
+      subtitle: Subtítulo
+      customAction: Acción personalizada
   setAPIKeyWarning:
     please: Configura la clave API en
     page: página
@@ -989,6 +1008,10 @@ speak:
 action:
   copy: Copiar
   copied: Copiado
+  saveItem: Guardar
+  saveItemSaved: Guardado
+  saveItemSuccess: Guardado
+  saveItemFailed: No se pudo guardar
   regenerate: Regenerar
   viewContextDetails: Contexto
   saveToNotebase: Guardar en Notebase
