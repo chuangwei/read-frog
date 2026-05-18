@@ -1,5 +1,4 @@
 import { useAtom } from "jotai"
-import { i18n } from "#imports"
 import { Label } from "@/components/ui/base-ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/base-ui/radio-group"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
@@ -35,8 +34,8 @@ export default function SiteControlMode() {
   return (
     <ConfigCard
       id="site-control-mode"
-      title={i18n.t("options.siteControl.mode.title")}
-      description={i18n.t("options.siteControl.mode.description")}
+      title="扩展激活模式"
+      description="使用黑名单模式可以在特定网站上禁用扩展，或使用白名单模式限制扩展仅在特定网站上运行。"
     >
       <RadioGroup
         value={siteControl.mode}
@@ -51,13 +50,13 @@ export default function SiteControlMode() {
         <div className="flex items-center space-x-2">
           <RadioGroupItem value="blacklist" id="mode-blacklist" />
           <Label htmlFor="mode-blacklist" className="cursor-pointer">
-            {i18n.t("options.siteControl.mode.blacklist")}
+            仅在列出的站点禁止
           </Label>
         </div>
         <div className="flex items-center space-x-2">
           <RadioGroupItem value="whitelist" id="mode-whitelist" />
           <Label htmlFor="mode-whitelist" className="cursor-pointer">
-            {i18n.t("options.siteControl.mode.whitelist")}
+            仅在列出的站点运行
           </Label>
         </div>
       </RadioGroup>
@@ -65,8 +64,8 @@ export default function SiteControlMode() {
         patterns={patterns}
         onAddPattern={addPattern}
         onRemovePattern={removePattern}
-        placeholderText={i18n.t("options.siteControl.patterns.enterUrlPattern")}
-        tableHeaderText={i18n.t("options.siteControl.patterns.urlPattern")}
+        placeholderText="输入 URL 模式（例如 example.com）"
+        tableHeaderText="URL 模式"
         className="mt-6"
       />
     </ConfigCard>

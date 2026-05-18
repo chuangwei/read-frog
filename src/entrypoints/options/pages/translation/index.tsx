@@ -1,4 +1,3 @@
-import { i18n } from "#imports"
 import { PageLayout } from "../../components/page-layout"
 import { AIContentAware } from "./ai-content-aware"
 import { AutoTranslateLanguages } from "./auto-translate-languages"
@@ -18,7 +17,7 @@ import { TranslationMode } from "./translation-mode"
 
 export function TranslationPage() {
   return (
-    <PageLayout title={i18n.t("options.translation.title")} innerClassName="*:border-b [&>*:last-child]:border-b-0">
+    <PageLayout title="翻译" innerClassName="*:border-b [&>*:last-child]:border-b-0">
       <TranslationMode />
       <TranslateRange />
       <PageTranslationShortcut />

@@ -1,12 +1,11 @@
 import { RiTranslate } from "@remixicon/react"
-import { i18n } from "#imports"
 import { SelectionPopover } from "@/components/ui/selection-popover"
 import { SelectionToolbarTooltip } from "../../components/selection-tooltip"
 import { useSelectionTranslationPopover } from "./provider"
 
 export function TranslateButton() {
   const { prepareToolbarOpen } = useSelectionTranslationPopover()
-  const triggerLabel = i18n.t("action.translation")
+  const triggerLabel = "翻译"
 
   return (
     <SelectionToolbarTooltip

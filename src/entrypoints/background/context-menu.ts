@@ -1,6 +1,6 @@
 import type { Browser } from "#imports"
 import type { Config } from "@/types/config/config"
-import { browser, i18n, storage } from "#imports"
+import { browser, storage } from "#imports"
 import { ANALYTICS_FEATURE, ANALYTICS_SURFACE } from "@/types/analytics"
 import { createFeatureUsageContext } from "@/utils/analytics"
 import { CONFIG_STORAGE_KEY } from "@/utils/constants/config"
@@ -98,13 +98,13 @@ async function updateContextMenuItems(config: Config) {
   if (translateEnabled) {
     browser.contextMenus.create({
       id: MENU_ID_TRANSLATE,
-      title: i18n.t("contextMenu.translate"),
+      title: "翻译",
       contexts: ["page"],
     })
 
     browser.contextMenus.create({
       id: MENU_ID_SELECTION_TRANSLATE,
-      title: i18n.t("contextMenu.translateSelection"),
+      title: "翻译“%s”",
       contexts: ["selection"],
     })
 
@@ -151,8 +151,8 @@ async function updateTranslateMenuTitle(tabId: number, enabled?: boolean) {
 
     await browser.contextMenus.update(MENU_ID_TRANSLATE, {
       title: isTranslated
-        ? i18n.t("contextMenu.showOriginal")
-        : i18n.t("contextMenu.translate"),
+        ? "显示原文"
+        : "翻译",
     })
   }
   catch {

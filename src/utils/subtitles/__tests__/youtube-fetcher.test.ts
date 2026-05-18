@@ -73,7 +73,7 @@ describe("youtube subtitles fetcher", () => {
       }
     }
 
-    await expect(fetcher.fetch()).rejects.toThrow("subtitles.errors.noSubtitlesFound")
+    await expect(fetcher.fetch()).rejects.toThrow("当前视频没有字幕")
 
     fetcher.cleanup()
   })

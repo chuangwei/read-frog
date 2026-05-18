@@ -1,6 +1,5 @@
 import { deepmerge } from "deepmerge-ts"
 import { useAtom } from "jotai"
-import { i18n } from "#imports"
 import { HelpTooltip } from "@/components/help-tooltip"
 import { Field, FieldContent, FieldLabel } from "@/components/ui/base-ui/field"
 import { Switch } from "@/components/ui/base-ui/switch"
@@ -14,8 +13,8 @@ export function CustomTranslationStyleSwitch() {
     <Field orientation="horizontal">
       <FieldContent className="self-center">
         <FieldLabel htmlFor="custom-style-toggle">
-          {i18n.t("options.translation.translationStyle.useCustomStyle")}
-          <HelpTooltip>{i18n.t("options.translation.translationStyle.useCustomStyleDescription")}</HelpTooltip>
+          使用自定义 CSS 样式
+          <HelpTooltip>支持任意 CSS，包括修改字体、动画、多语言差异化样式</HelpTooltip>
         </FieldLabel>
       </FieldContent>
       <Switch

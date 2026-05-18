@@ -1,7 +1,6 @@
 import { RiTranslate } from "@remixicon/react"
 import { IconVolume } from "@tabler/icons-react"
 import { useAtom } from "jotai"
-import { i18n } from "#imports"
 import { Switch } from "@/components/ui/base-ui/switch"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
 import { ConfigCard } from "../../components/config-card"
@@ -30,14 +29,14 @@ export function SelectionToolbarFeatureToggles() {
   return (
     <ConfigCard
       id="selection-toolbar-feature-toggles"
-      title={i18n.t("options.floatingButtonAndToolbar.selectionToolbar.featureToggles.title")}
-      description={i18n.t("options.floatingButtonAndToolbar.selectionToolbar.featureToggles.description")}
+      title="功能开关"
+      description="选择在选择工具栏中显示哪些内置功能"
     >
       <div className="w-full flex flex-col gap-3">
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-2 text-sm">
             <RiTranslate className="size-4 text-muted-foreground" />
-            {i18n.t("options.floatingButtonAndToolbar.selectionToolbar.featureToggles.translate")}
+            翻译
           </span>
           <Switch
             checked={features.translate.enabled}
@@ -48,7 +47,7 @@ export function SelectionToolbarFeatureToggles() {
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-2 text-sm">
               <IconVolume className="size-4 text-muted-foreground" />
-              {i18n.t("options.floatingButtonAndToolbar.selectionToolbar.featureToggles.speak")}
+              朗读
             </span>
             <Switch
               checked={features.speak.enabled}

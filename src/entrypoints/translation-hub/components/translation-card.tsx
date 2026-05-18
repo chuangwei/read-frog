@@ -3,13 +3,13 @@ import { useMutation } from "@tanstack/react-query"
 import { useAtom, useAtomValue, useSetAtom } from "jotai"
 import { useEffect, useEffectEvent, useRef } from "react"
 import { toast } from "sonner"
-import { i18n } from "#imports"
 import ProviderIcon from "@/components/provider-icon"
 import { useTheme } from "@/components/providers/theme-provider"
 import { Button } from "@/components/ui/base-ui/button"
 import { ANALYTICS_FEATURE, ANALYTICS_SURFACE } from "@/types/analytics"
 import { createFeatureUsageContext, trackFeatureAttempt } from "@/utils/analytics"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
+import { getChineseText } from "@/utils/chinese-text"
 import { getProviderConfigById } from "@/utils/config/helpers"
 import { PROVIDER_ITEMS } from "@/utils/constants/providers"
 import { executeTranslate } from "@/utils/host/translate/execute-translate"
@@ -84,7 +84,7 @@ export function TranslationCard({ providerId, isExpanded, onExpandedChange }: Tr
   const handleCopy = () => {
     if (mutation.data) {
       void navigator.clipboard.writeText(mutation.data)
-      toast.success(i18n.t("translationHub.copiedToClipboard"))
+      toast.success("翻译已复制到剪贴板！")
     }
   }
 
@@ -133,7 +133,7 @@ export function TranslationCard({ providerId, isExpanded, onExpandedChange }: Tr
               size="icon"
               onClick={requestTranslation}
               className="h-7 w-7"
-              title={i18n.t("translationHub.retryTranslation")}
+              title="重试翻译"
             >
               <Icon icon="tabler:refresh" className="h-3.5 w-3.5" />
             </Button>
@@ -144,7 +144,7 @@ export function TranslationCard({ providerId, isExpanded, onExpandedChange }: Tr
               size="icon"
               onClick={handleCopy}
               className="h-7 w-7"
-              title={i18n.t("translationHub.copyTranslation")}
+              title="复制翻译"
             >
               <Icon icon="tabler:copy" className="h-3.5 w-3.5" />
             </Button>
@@ -155,8 +155,8 @@ export function TranslationCard({ providerId, isExpanded, onExpandedChange }: Tr
               size="icon"
               onClick={() => onExpandedChange(!isExpanded)}
               className="h-7 w-7"
-              title={i18n.t(isExpanded ? "translationHub.collapseCard" : "translationHub.expandCard")}
-              aria-label={i18n.t(isExpanded ? "translationHub.collapseCard" : "translationHub.expandCard")}
+              title={getChineseText(isExpanded ? "translationHub.collapseCard" : "translationHub.expandCard")}
+              aria-label={getChineseText(isExpanded ? "translationHub.collapseCard" : "translationHub.expandCard")}
               aria-expanded={isExpanded}
             >
               <Icon icon={isExpanded ? "tabler:chevron-up" : "tabler:chevron-down"} className="h-3.5 w-3.5" />
@@ -167,7 +167,7 @@ export function TranslationCard({ providerId, isExpanded, onExpandedChange }: Tr
             size="icon"
             onClick={handleRemove}
             className="h-7 w-7"
-            title={i18n.t("translationHub.deleteCard")}
+            title="删除卡片"
           >
             <Icon icon="tabler:x" className="h-3.5 w-3.5" />
           </Button>
@@ -181,10 +181,10 @@ export function TranslationCard({ providerId, isExpanded, onExpandedChange }: Tr
                 <div>
                   <div className="flex items-center space-x-2 text-destructive mb-1">
                     <Icon icon="tabler:alert-circle" className="h-4 w-4" />
-                    <span className="text-sm font-medium">{i18n.t("translationHub.translationFailed")}</span>
+                    <span className="text-sm font-medium">翻译失败</span>
                   </div>
                   <p className="text-sm text-muted-foreground">
-                    {mutation.error instanceof Error ? mutation.error.message : i18n.t("translationHub.translationFailedFallback")}
+                    {mutation.error instanceof Error ? mutation.error.message : "翻译失败"}
                   </p>
                 </div>
               )

@@ -1,10 +1,10 @@
 import type { APIProviderTypes } from "@/types/config/provider"
 import { useAtom, useSetAtom } from "jotai"
-import { i18n } from "#imports"
 import ProviderIcon from "@/components/provider-icon"
 import { useTheme } from "@/components/providers/theme-provider"
 import { DialogContent, DialogHeader, DialogTitle } from "@/components/ui/base-ui/dialog"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
+import { getChineseText } from "@/utils/chinese-text"
 import { API_PROVIDER_ITEMS, PROVIDER_GROUPS } from "@/utils/constants/providers"
 import { selectedProviderIdAtom } from "./atoms"
 import { addProvider } from "./utils"
@@ -21,13 +21,13 @@ export default function AddProviderDialog({ onClose }: { onClose: () => void }) 
   return (
     <DialogContent className="md:max-w-2xl lg:max-w-4xl xl:max-w-5xl max-h-[90vh] overflow-y-auto">
       <DialogHeader>
-        <DialogTitle>{i18n.t("options.apiProviders.dialog.title")}</DialogTitle>
+        <DialogTitle>添加新提供商</DialogTitle>
       </DialogHeader>
       {Object.entries(PROVIDER_GROUPS).map(([groupKey, group]) => (
         <ProviderButtonGroup
           key={groupKey}
-          groupTitle={i18n.t(`options.apiProviders.dialog.groups.${groupKey as keyof typeof PROVIDER_GROUPS}.title`)}
-          groupDescription={i18n.t(`options.apiProviders.dialog.groups.${groupKey as keyof typeof PROVIDER_GROUPS}.description`)}
+          groupTitle={getChineseText(`options.apiProviders.dialog.groups.${groupKey as keyof typeof PROVIDER_GROUPS}.title`)}
+          groupDescription={getChineseText(`options.apiProviders.dialog.groups.${groupKey as keyof typeof PROVIDER_GROUPS}.description`)}
           providerTypes={group.types}
           handleAddProvider={handleAddProvider}
         />

@@ -1,5 +1,4 @@
 import { useAtom } from "jotai"
-import { i18n } from "#imports"
 import { Switch } from "@/components/ui/base-ui/switch"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
 import { ConfigCard } from "../../components/config-card"
@@ -12,8 +11,8 @@ export function InputTranslationToggle() {
   return (
     <ConfigCard
       id="input-translation-toggle"
-      title={i18n.t("options.inputTranslation.toggle.title")}
-      description={i18n.t("options.inputTranslation.toggle.description")}
+      title="启用三连空格翻译"
+      description="在任意输入框中快速按3次空格键即可翻译其内容"
     >
       <div className="w-full flex justify-end">
         <Switch

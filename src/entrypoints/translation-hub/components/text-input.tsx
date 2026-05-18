@@ -1,5 +1,4 @@
 import { useAtom, useAtomValue, useSetAtom } from "jotai"
-import { i18n } from "#imports"
 import { Button } from "@/components/ui/base-ui/button"
 import { Textarea } from "@/components/ui/base-ui/textarea"
 import { inputTextAtom, sourceLangCodeAtom, targetLangCodeAtom, translateRequestAtom } from "../atoms"
@@ -36,7 +35,7 @@ export function TextInput() {
         value={value}
         onChange={e => setValue(e.target.value)}
         onKeyDown={handleKeyDown}
-        placeholder={i18n.t("translationHub.inputPlaceholder")}
+        placeholder="输入要翻译的文本..."
         className="h-96 min-h-0 resize-none px-4 py-3 text-lg!"
         style={{ userSelect: "text" }}
       />
@@ -47,7 +46,7 @@ export function TextInput() {
         size="sm"
         className="absolute bottom-3 right-3"
       >
-        {i18n.t("translationHub.translate")}
+        翻译
         <span className="ml-1.5 text-xs">⌘↵</span>
       </Button>
     </div>

@@ -1,12 +1,12 @@
-import { i18n } from "#imports"
 import { PromptConfigurator } from "@/components/prompt-configurator"
+import { getChineseText } from "@/utils/chinese-text"
 import { getTokenCellText, WEB_PAGE_PROMPT_TOKENS } from "@/utils/constants/prompt"
 import { promptAtoms } from "./atoms"
 
 export function PersonalizedPrompts() {
   const insertCells = WEB_PAGE_PROMPT_TOKENS.map(token => ({
     text: getTokenCellText(token),
-    description: i18n.t(`options.translation.personalizedPrompts.editPrompt.promptCellInput.${token}`),
+    description: getChineseText(`options.translation.personalizedPrompts.editPrompt.promptCellInput.${token}`),
   }))
 
   return (
@@ -14,18 +14,18 @@ export function PersonalizedPrompts() {
       id="personalized-prompts"
       promptAtoms={promptAtoms}
       insertCells={insertCells}
-      title={i18n.t("options.translation.personalizedPrompts.title")}
+      title="个性化 Prompt"
       description={(
         <p>
-          {i18n.t("options.translation.personalizedPrompts.description")}
+          自定义不同类型的 Prompt，可以在翻译时自行调整 Prompt 类型。Prompt 表示以用户身份发送给 LLM 的文本。
           {" "}
           <a
-            href={i18n.t("options.translation.personalizedPrompts.communityPromptsUrl")}
+            href="https://github.com/mengxi-ream/read-frog/discussions/820"
             target="_blank"
             rel="noreferrer noopener"
             className="text-link hover:underline"
           >
-            {i18n.t("options.translation.personalizedPrompts.communityPrompts")}
+            获取或分享社区 Prompt
           </a>
         </p>
       )}

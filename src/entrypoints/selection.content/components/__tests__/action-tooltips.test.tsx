@@ -85,7 +85,7 @@ describe("selection action tooltips", () => {
 
     const { tooltip, positioner } = await openTooltip(trigger!)
 
-    expect(tooltip).toHaveTextContent("action.copy")
+    expect(tooltip).toHaveTextContent("复制")
     expect(positioner).toHaveClass("z-50")
   })
 
@@ -96,12 +96,12 @@ describe("selection action tooltips", () => {
     expect(trigger).toBeTruthy()
 
     const { tooltip: initialTooltip } = await openTooltip(trigger!)
-    expect(initialTooltip).toHaveTextContent("action.copy")
+    expect(initialTooltip).toHaveTextContent("复制")
 
     fireEvent.click(trigger!)
 
     await waitFor(() => {
-      expect(document.querySelector("[data-slot='tooltip-content']")).toHaveTextContent("action.copied")
+      expect(document.querySelector("[data-slot='tooltip-content']")).toHaveTextContent("已复制")
     })
 
     expect(writeTextMock).toHaveBeenCalledWith("Copied text")
@@ -115,7 +115,7 @@ describe("selection action tooltips", () => {
 
     const { tooltip, positioner } = await openTooltip(trigger!)
 
-    expect(tooltip).toHaveTextContent("action.speak")
+    expect(tooltip).toHaveTextContent("朗读")
     expect(positioner).toHaveClass("z-50")
   })
 
@@ -127,7 +127,7 @@ describe("selection action tooltips", () => {
 
     const { tooltip, positioner } = await openTooltip(trigger!)
 
-    expect(tooltip).toHaveTextContent("action.regenerate")
+    expect(tooltip).toHaveTextContent("重新生成")
     expect(positioner).toHaveClass("z-50")
   })
 
@@ -141,7 +141,7 @@ describe("selection action tooltips", () => {
 
     const { tooltip, positioner } = await openTooltip(trigger!)
 
-    expect(tooltip).toHaveTextContent("action.viewContextDetails")
+    expect(tooltip).toHaveTextContent("上下文")
     expect(positioner).toHaveClass("z-50")
   })
 
@@ -152,12 +152,12 @@ describe("selection action tooltips", () => {
     expect(trigger).toBeTruthy()
 
     const { tooltip: initialTooltip } = await openTooltip(trigger!)
-    expect(initialTooltip).toHaveTextContent("action.speak")
+    expect(initialTooltip).toHaveTextContent("朗读")
 
     fireEvent.click(trigger!)
 
     await waitFor(() => {
-      expect(document.querySelector("[data-slot='tooltip-content']")).toHaveTextContent("action.speak")
+      expect(document.querySelector("[data-slot='tooltip-content']")).toHaveTextContent("朗读")
     })
   })
 
@@ -169,12 +169,12 @@ describe("selection action tooltips", () => {
     expect(trigger).toBeTruthy()
 
     const { tooltip: initialTooltip } = await openTooltip(trigger!)
-    expect(initialTooltip).toHaveTextContent("action.regenerate")
+    expect(initialTooltip).toHaveTextContent("重新生成")
 
     fireEvent.click(trigger!)
 
     await waitFor(() => {
-      expect(document.querySelector("[data-slot='tooltip-content']")).toHaveTextContent("action.regenerate")
+      expect(document.querySelector("[data-slot='tooltip-content']")).toHaveTextContent("重新生成")
     })
 
     expect(onRegenerate).toHaveBeenCalledTimes(1)
@@ -189,12 +189,12 @@ describe("selection action tooltips", () => {
     expect(trigger).toBeTruthy()
 
     const { tooltip: initialTooltip } = await openTooltip(trigger!)
-    expect(initialTooltip).toHaveTextContent("action.viewContextDetails")
+    expect(initialTooltip).toHaveTextContent("上下文")
 
     fireEvent.click(trigger!)
 
     await waitFor(() => {
-      expect(document.querySelector("[data-slot='tooltip-content']")).toHaveTextContent("action.viewContextDetails")
+      expect(document.querySelector("[data-slot='tooltip-content']")).toHaveTextContent("上下文")
     })
   })
 

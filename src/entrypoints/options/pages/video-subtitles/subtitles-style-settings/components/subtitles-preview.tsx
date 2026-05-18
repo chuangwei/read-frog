@@ -1,6 +1,5 @@
 import { useAtomValue } from "jotai"
 import { Activity } from "react"
-import { i18n } from "#imports"
 import { GradientBackground } from "@/components/gradient-background"
 import { Label } from "@/components/ui/base-ui/label"
 import { MainSubtitle, TranslationSubtitle } from "@/entrypoints/subtitles.content/ui/subtitle-lines"
@@ -25,7 +24,7 @@ export function SubtitlesPreview() {
   return (
     <div className="mb-4">
       <Label className="mb-2 block text-sm font-medium">
-        {i18n.t("options.videoSubtitles.style.preview")}
+        预览
       </Label>
       <GradientBackground>
         <div className="relative w-fit min-w-full h-fit min-h-32 rounded-lg overflow-hidden flex items-center justify-center p-4">

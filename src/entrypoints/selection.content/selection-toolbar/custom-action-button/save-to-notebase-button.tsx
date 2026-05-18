@@ -2,7 +2,6 @@ import type { SelectionToolbarCustomAction } from "@/types/config/selection-tool
 import { useMutation, useQuery } from "@tanstack/react-query"
 import { useAtomValue } from "jotai"
 import { toast } from "sonner"
-import { i18n } from "#imports"
 import { Button } from "@/components/ui/base-ui/button"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
 import { authClient } from "@/utils/auth/auth-client"
@@ -69,32 +68,32 @@ function SaveToNotebaseButtonEnabled({
       suppressToast: true,
     },
     onSuccess: () => {
-      toast.success(i18n.t("action.saveToNotebaseSuccess"), {
+      toast.success("已保存到笔记库", {
         description: connection?.tableNameSnapshot,
       })
     },
     onError: (error: unknown) => {
       if (isORPCUnauthorizedError(error)) {
-        toast.error(i18n.t("action.saveToNotebaseLoginRequired"))
+        toast.error("请先在 readfrog.app 登录后再保存到笔记库")
         return
       }
 
       if (isORPCForbiddenError(error)) {
-        toast.error(i18n.t("action.saveToNotebaseBetaRequired"))
+        toast.error("当前账号尚未加入 Notebase Beta")
         return
       }
 
       if (isORPCNotFoundError(error)) {
-        toast.error(i18n.t("action.saveToNotebaseTableUnavailable"))
+        toast.error("选中的笔记库已不可用")
         return
       }
 
       if (isORPCValidationError(error)) {
-        toast.error(i18n.t("action.saveToNotebaseConnectionInvalid"))
+        toast.error("当前笔记库连接已经过期，请到 Custom AI Actions 中刷新并修复映射")
         return
       }
 
-      toast.error(i18n.t("action.saveToNotebaseFailed"), {
+      toast.error("保存到笔记库失败", {
         description: error instanceof Error ? error.message : undefined,
       })
     },
@@ -118,12 +117,12 @@ function SaveToNotebaseButtonEnabled({
     const { cells, resolvedMappings } = buildNotebaseRowCells(action, schemaQuery.data, result)
     const validMappingCount = resolvedMappings.filter(mapping => mapping.status === "valid").length
     if (validMappingCount === 0) {
-      toast.error(i18n.t("action.saveToNotebaseNoMappings"))
+      toast.error("至少添加一个有效映射后才能保存")
       return
     }
 
     if (resolvedMappings.some(mapping => mapping.status !== "valid")) {
-      toast.error(i18n.t("action.saveToNotebaseConnectionInvalid"))
+      toast.error("当前笔记库连接已经过期，请到 Custom AI Actions 中刷新并修复映射")
       return
     }
 
@@ -149,7 +148,7 @@ function SaveToNotebaseButtonEnabled({
     || hasInvalidMappings
     || !hasValidMappings
   const disabledTitle = !betaStatusQuery.isPending && !isBetaAllowed
-    ? i18n.t("action.saveToNotebaseBetaRequired")
+    ? "当前账号尚未加入 Notebase Beta"
     : undefined
 
   return (
@@ -161,7 +160,7 @@ function SaveToNotebaseButtonEnabled({
       title={disabledTitle}
       onClick={handleSave}
     >
-      {saveMutation.isPending ? i18n.t("action.saveToNotebaseSaving") : i18n.t("action.saveToNotebase")}
+      {saveMutation.isPending ? "保存中..." : "保存到笔记库"}
     </Button>
   )
 }

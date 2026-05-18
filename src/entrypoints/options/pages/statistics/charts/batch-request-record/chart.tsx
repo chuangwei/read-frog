@@ -8,7 +8,6 @@ import {
   XAxis,
   YAxis,
 } from "recharts"
-import { i18n } from "#imports"
 import { Card, CardContent } from "@/components/ui/base-ui/card"
 import {
 
@@ -145,11 +144,11 @@ function getChartConfig() {
   return {
     originalRequest: {
       color: "var(--color-chart-2)",
-      label: i18n.t("options.statistics.batchRequest.originalRequestCount"),
+      label: "原始请求数量",
     },
     batchRequest: {
       color: "var(--color-chart-1)",
-      label: i18n.t("options.statistics.batchRequest.batchRequestCount"),
+      label: "批量请求数量",
     },
   } satisfies ChartConfig
 }

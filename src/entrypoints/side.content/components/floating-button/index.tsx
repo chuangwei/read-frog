@@ -3,7 +3,7 @@ import { IconLock, IconLockOpen, IconSettings, IconX } from "@tabler/icons-react
 import { useAtom, useAtomValue } from "jotai"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
-import { browser, i18n } from "#imports"
+import { browser } from "#imports"
 import readFrogLogo from "@/assets/icons/read-frog.png?url&no-inline"
 import {
   DropdownMenu,
@@ -68,15 +68,15 @@ const floatingButtonControlOffsetClassNames = {
 function FirefoxSidebarHelpToast() {
   return (
     <span>
-      {i18n.t("sidePanel.firefoxUserActionHint")}
+      在 Firefox 中，请从浏览器侧边栏打开陪读蛙。
       {" "}
       <a
-        href={i18n.t("sidePanel.firefoxUserActionHelpUrl")}
+        href="https://support.mozilla.org/zh-CN/kb/use-sidebar-access-tools-and-vertical-tabs"
         target="_blank"
         rel="noopener noreferrer"
         className="text-primary underline underline-offset-2"
       >
-        {i18n.t("sidePanel.firefoxUserActionHelpText")}
+        查看 Firefox 侧边栏说明
       </a>
     </span>
   )
@@ -481,13 +481,13 @@ function FloatingButtonCloseMenu({
           onMouseDown={e => e.stopPropagation()}
           onClick={handleDisableForSite}
         >
-          {i18n.t("options.floatingButtonAndToolbar.floatingButton.closeMenu.disableForSite")}
+          当前网站禁用
         </DropdownMenuItem>
         <DropdownMenuItem
           onMouseDown={e => e.stopPropagation()}
           onClick={handleDisableGlobally}
         >
-          {i18n.t("options.floatingButtonAndToolbar.floatingButton.closeMenu.disableGlobally")}
+          全局禁用
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

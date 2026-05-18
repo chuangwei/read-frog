@@ -1,6 +1,5 @@
 import type { FloatingButtonClickAction as FloatingButtonClickActionValue } from "@/types/config/floating-button"
 import { useAtom } from "jotai"
-import { i18n } from "#imports"
 import {
   Select,
   SelectContent,
@@ -14,8 +13,8 @@ import { configFieldsAtomMap } from "@/utils/atoms/config"
 import { ConfigCard } from "../../components/config-card"
 
 const items = [
-  { value: "panel", label: i18n.t("options.floatingButtonAndToolbar.floatingButton.clickAction.panel") },
-  { value: "translate", label: i18n.t("options.floatingButtonAndToolbar.floatingButton.clickAction.translate") },
+  { value: "panel", label: "打开侧边栏" },
+  { value: "translate", label: "切换页面翻译" },
 ] satisfies Array<{ value: FloatingButtonClickActionValue, label: string }>
 
 export function FloatingButtonClickAction() {
@@ -26,8 +25,8 @@ export function FloatingButtonClickAction() {
   return (
     <ConfigCard
       id="floating-button-click-action"
-      title={i18n.t("options.floatingButtonAndToolbar.floatingButton.clickAction.title")}
-      description={i18n.t("options.floatingButtonAndToolbar.floatingButton.clickAction.description")}
+      title="点击行为"
+      description="选择点击悬浮按钮时执行的操作"
     >
       <div className="w-full flex justify-end">
         <Select

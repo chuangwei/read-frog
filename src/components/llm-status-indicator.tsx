@@ -1,5 +1,3 @@
-import { i18n } from "#imports"
-
 interface LLMStatusIndicatorProps {
   hasLLMProvider: boolean
   featureName: string
@@ -11,8 +9,8 @@ export function LLMStatusIndicator({ hasLLMProvider, featureName }: LLMStatusInd
       <div className={`size-2 rounded-full ${hasLLMProvider ? "bg-green-500" : "bg-orange-400"}`} />
       <span className="text-xs">
         {hasLLMProvider
-          ? i18n.t("options.translation.llmProviderConfigured", [featureName])
-          : i18n.t("options.translation.llmProviderNotConfigured", [featureName])}
+          ? `已为${featureName}选择 LLM 提供商`
+          : `没有为${featureName}选择 LLM 提供商`}
       </span>
     </div>
   )

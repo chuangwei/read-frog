@@ -1,5 +1,4 @@
 import { useAtom } from "jotai"
-import { i18n } from "#imports"
 import { Switch } from "@/components/ui/base-ui/switch"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
 import { ConfigCard } from "../../components/config-card"
@@ -12,8 +11,8 @@ export function FloatingButtonGlobalToggle() {
   return (
     <ConfigCard
       id="floating-button-toggle"
-      title={i18n.t("options.floatingButtonAndToolbar.floatingButton.globalToggle.title")}
-      description={i18n.t("options.floatingButtonAndToolbar.floatingButton.globalToggle.description")}
+      title="启用悬浮按钮"
+      description="在网页上显示悬浮按钮，快速访问陪读蛙功能"
     >
       <div className="w-full flex justify-end">
         <Switch

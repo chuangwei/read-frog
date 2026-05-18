@@ -2,7 +2,6 @@ import { IconAlertCircle } from "@tabler/icons-react"
 import { useAtomValue, useSetAtom } from "jotai"
 import { useState } from "react"
 import { toast } from "sonner"
-import { i18n } from "#imports"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -39,11 +38,11 @@ export function RecoveryFallback({ error, onRecovered }: RecoveryFallbackProps) 
     setIsResetting(true)
     try {
       await setConfig(DEFAULT_CONFIG)
-      toast.success(i18n.t("errorRecovery.resetSuccess"))
+      toast.success("恢复完成，设置已重置")
       onRecovered()
     }
     catch {
-      toast.error(i18n.t("errorRecovery.resetFailed"))
+      toast.error("恢复失败，无法重置设置")
     }
     finally {
       setIsResetting(false)
@@ -54,62 +53,62 @@ export function RecoveryFallback({ error, onRecovered }: RecoveryFallbackProps) 
     <div className="w-full min-h-full p-4 md:p-6">
       <div className="mx-auto max-w-xl rounded-xl border bg-card p-4 md:p-6 space-y-4">
         <div className="space-y-2">
-          <h2 className="text-lg font-semibold">{i18n.t("errorRecovery.title")}</h2>
-          <p className="text-sm text-muted-foreground">{i18n.t("errorRecovery.description")}</p>
+          <h2 className="text-lg font-semibold">应用发生异常</h2>
+          <p className="text-sm text-muted-foreground">已进入恢复模式。你可以先导出当前设置作为备份，再重置设置后重试。</p>
         </div>
 
         {error?.message && (
           <Alert variant="destructive">
             <IconAlertCircle />
-            <AlertTitle>{i18n.t("errorRecovery.errorDetails")}</AlertTitle>
+            <AlertTitle>错误详情</AlertTitle>
             <AlertDescription>{error.message}</AlertDescription>
           </Alert>
         )}
 
         <div className="flex flex-col gap-2">
-          <p className="text-sm font-medium">{i18n.t("errorRecovery.backupTitle")}</p>
+          <p className="text-sm font-medium">先备份当前设置（推荐）</p>
           <div className="flex flex-wrap gap-2">
             <Button
               variant="outline"
               onClick={() => exportConfig(true)}
               disabled={isExporting || isResetting}
             >
-              {i18n.t("errorRecovery.exportWithApiKeys")}
+              导出（包含 API Keys）
             </Button>
             <Button
               variant="outline"
               onClick={() => exportConfig(false)}
               disabled={isExporting || isResetting}
             >
-              {i18n.t("errorRecovery.exportWithoutApiKeys")}
+              导出（不包含 API Keys）
             </Button>
           </div>
         </div>
 
         <div className="flex flex-col gap-2">
-          <p className="text-sm font-medium">{i18n.t("errorRecovery.recoveryTitle")}</p>
+          <p className="text-sm font-medium">恢复选项</p>
           <Button onClick={() => window.location.reload()}>
-            {i18n.t("errorRecovery.refreshPage")}
+            刷新页面
           </Button>
           <AlertDialog>
             <AlertDialogTrigger render={<Button variant="destructive" disabled={isExporting || isResetting} />}>
-              {i18n.t("errorRecovery.resetAction")}
+              重置为默认设置
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
-                <AlertDialogTitle>{i18n.t("errorRecovery.resetDialog.title")}</AlertDialogTitle>
+                <AlertDialogTitle>确认重置设置？</AlertDialogTitle>
                 <AlertDialogDescription>
-                  {i18n.t("errorRecovery.resetDialog.description")}
+                  这会用默认设置覆盖当前设置。
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>{i18n.t("errorRecovery.resetDialog.cancel")}</AlertDialogCancel>
+                <AlertDialogCancel>取消</AlertDialogCancel>
                 <AlertDialogAction
                   variant="destructive"
                   onClick={handleResetConfig}
                   disabled={isResetting}
                 >
-                  {i18n.t("errorRecovery.resetDialog.confirm")}
+                  重置
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>

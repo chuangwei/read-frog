@@ -1,4 +1,4 @@
-import { browser, i18n } from "#imports"
+import { browser } from "#imports"
 import { EXTENSION_VERSION } from "@/utils/constants/app"
 
 const EDGE_VERSION_RE = /Edg(?:e|A|iOS)?\/([\d.]+)/i
@@ -55,12 +55,11 @@ function getOS(): string {
 }
 
 function getUILang(): string {
-  const uiLang = browser.i18n.getUILanguage?.()
-  return uiLang || globalThis.navigator?.language || "unknown"
+  return globalThis.navigator?.language || "unknown"
 }
 
 export async function setupUninstallSurvey() {
-  const surveyUrl = i18n.t("uninstallSurveyUrl") as string
+  const surveyUrl = "https://tally.so/r/3E9XDL" as string
   const browserType = import.meta.env.BROWSER
 
   const url = new URL(surveyUrl)

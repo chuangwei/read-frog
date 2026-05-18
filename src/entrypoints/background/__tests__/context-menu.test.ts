@@ -1,6 +1,6 @@
 import type { Config } from "@/types/config/config"
 import { beforeEach, describe, expect, it, vi } from "vitest"
-import { browser, i18n, storage } from "#imports"
+import { browser, storage } from "#imports"
 
 const sendMessageMock = vi.fn()
 const ensureInitializedConfigMock = vi.fn()
@@ -45,12 +45,6 @@ describe("background context menu", () => {
     storage.watch = vi.fn()
     storage.getItem = vi.fn().mockResolvedValue({ enabled: true })
     storage.setItem = vi.fn().mockResolvedValue(undefined)
-
-    i18n.t = vi.fn((key: string) => ({
-      "contextMenu.translate": "Translate",
-      "contextMenu.translateSelection": "Translate \"%s\"",
-      "contextMenu.showOriginal": "Show Original",
-    })[key] ?? key) as typeof i18n.t
   })
 
   it("creates page and selection menu items when the context menu is enabled", async () => {
@@ -63,16 +57,16 @@ describe("background context menu", () => {
     expect(browser.contextMenus.removeAll).toHaveBeenCalledOnce()
     expect(browser.contextMenus.create).toHaveBeenNthCalledWith(1, {
       id: MENU_ID_TRANSLATE,
-      title: "Translate",
+      title: "翻译",
       contexts: ["page"],
     })
     expect(browser.contextMenus.create).toHaveBeenNthCalledWith(2, {
       id: MENU_ID_SELECTION_TRANSLATE,
-      title: "Translate \"%s\"",
+      title: "翻译“%s”",
       contexts: ["selection"],
     })
     expect(browser.contextMenus.update).toHaveBeenCalledWith(MENU_ID_TRANSLATE, {
-      title: "Show Original",
+      title: "显示原文",
     })
   })
 

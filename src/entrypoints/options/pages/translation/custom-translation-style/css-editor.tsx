@@ -9,7 +9,6 @@
 
 import { useAtom } from "jotai"
 import { Activity, useMemo, useState } from "react"
-import { i18n } from "#imports"
 import { Button } from "@/components/ui/base-ui/button"
 import { Field, FieldLabel } from "@/components/ui/base-ui/field"
 import { CSSCodeEditor } from "@/components/ui/css-code-editor"
@@ -65,17 +64,17 @@ export function CSSEditor() {
       <Field>
         <div className="flex items-start justify-between">
           <FieldLabel htmlFor="css-editor" data-invalid>
-            {i18n.t("options.translation.translationStyle.cssEditor")}
+            CSS 编辑器
           </FieldLabel>
           <a href={`${env.WXT_WEBSITE_URL}/docs/custom-css`} className="text-xs text-link hover:opacity-90" target="_blank" rel="noreferrer">
-            {i18n.t("options.apiProviders.howToConfigure")}
+            如何配置?
           </a>
         </div>
         <CSSCodeEditor
           value={cssInput}
           onChange={setCssInput}
           hasError={hasSyntaxError || hasLengthError}
-          placeholder={i18n.t("options.translation.translationStyle.customCSS.editor.placeholder")}
+          placeholder={"/* 示例：自定义颜色和背景样式 */\n[data-read-frog-custom-translation-style='custom'] {\n  color: #414535;\n  background-color: light-dark(#F2E3BC, #C19875);\n  padding: 2px 4px;\n  border-radius: 4px;\n}"}
           className="min-h-[200px] max-h-[400px] overflow-y-auto"
         />
         {/* Show syntax errors */}
@@ -114,8 +113,8 @@ export function CSSEditor() {
           </div>
           <Button onClick={handleSave} disabled={isValidating || hasSyntaxError || hasLengthError || !hasChanges}>
             {hasChanges
-              ? i18n.t("options.translation.translationStyle.customCSS.editor.saveButton")
-              : i18n.t("options.translation.translationStyle.customCSS.editor.savedButton")}
+              ? "保存"
+              : "已保存"}
           </Button>
         </div>
       </Field>
@@ -125,20 +124,20 @@ export function CSSEditor() {
 
 function getValidationMessage(isValidating: boolean, hasSyntaxError: boolean, hasLengthError: boolean, hasChanges: boolean) {
   if (isValidating) {
-    return i18n.t("options.translation.translationStyle.customCSS.editor.validation.validating")
+    return "验证中..."
   }
 
   if (hasSyntaxError) {
-    return i18n.t("options.translation.translationStyle.customCSS.editor.validation.syntaxError")
+    return "CSS 存在语法错误"
   }
 
   if (hasLengthError) {
-    return i18n.t("options.translation.translationStyle.customCSS.editor.validation.tooLong")
+    return "CSS 过长"
   }
 
   if (!hasChanges) {
-    return i18n.t("options.translation.translationStyle.customCSS.editor.validation.saved")
+    return "所有更改已保存"
   }
 
-  return i18n.t("options.translation.translationStyle.customCSS.editor.validation.valid")
+  return "CSS 有效"
 }

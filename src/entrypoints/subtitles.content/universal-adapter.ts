@@ -4,7 +4,6 @@ import type { SubtitlesFetcher } from "@/utils/subtitles/fetchers/types"
 import type { SubtitlesVideoContext } from "@/utils/subtitles/processor/translator"
 import type { SubtitlesFragment } from "@/utils/subtitles/types"
 import { toast } from "sonner"
-import { i18n } from "#imports"
 import { ANALYTICS_FEATURE, ANALYTICS_SURFACE } from "@/types/analytics"
 import { createFeatureUsageContext, trackFeatureUsed } from "@/utils/analytics"
 import { getProviderConfigById } from "@/utils/config/helpers"
@@ -138,7 +137,7 @@ export class UniversalVideoAdapter {
     ) as HTMLVideoElement | null
 
     if (!video) {
-      toast.error(i18n.t("subtitles.errors.videoNotFound"))
+      toast.error("视频元素未找到")
       return
     }
 
@@ -156,12 +155,12 @@ export class UniversalVideoAdapter {
     }
 
     if (!await this.subtitlesFetcher.hasAvailableSubtitles()) {
-      throw new OverlaySubtitlesError(i18n.t("subtitles.errors.noSubtitlesFound"))
+      throw new OverlaySubtitlesError("当前视频没有字幕")
     }
 
     const subtitles = await this.subtitlesFetcher.fetch()
     if (subtitles.length === 0) {
-      throw new OverlaySubtitlesError(i18n.t("subtitles.errors.noSubtitlesFound"))
+      throw new OverlaySubtitlesError("当前视频没有字幕")
     }
 
     this.sourceVideoId = currentVideoId
@@ -267,7 +266,7 @@ export class UniversalVideoAdapter {
     const container = await waitForElement(this.config.selectors.controlsBar)
     if (!container) {
       if (!this.config.embedded)
-        toast.error(i18n.t("subtitles.errors.controlsBarNotFound"))
+        toast.error("控制栏未找到")
       return
     }
 

@@ -1,7 +1,6 @@
 import type { PreloadConfig as PreloadConfigType } from "@/types/config/translate"
 import { useAtom } from "jotai"
 import { toast } from "sonner"
-import { i18n } from "#imports"
 import { HelpTooltip } from "@/components/help-tooltip"
 import { Field, FieldContent, FieldGroup, FieldLabel } from "@/components/ui/base-ui/field"
 import { Input } from "@/components/ui/base-ui/input"
@@ -16,8 +15,8 @@ export function PreloadConfig() {
   return (
     <ConfigCard
       id="preload-config"
-      title={i18n.t("options.translation.preloadConfig.title")}
-      description={i18n.t("options.translation.preloadConfig.description")}
+      title="预翻译范围"
+      description="控制视口下方多少内容会被预先翻译，以节省 API 费用"
     >
       <FieldGroup>
         <PreloadNumberSelector property="margin" />
@@ -29,12 +28,12 @@ export function PreloadConfig() {
 
 const propertyInfo = {
   margin: {
-    label: () => i18n.t("options.translation.preloadConfig.margin.title"),
-    description: () => i18n.t("options.translation.preloadConfig.margin.description"),
+    label: () => "预加载距离（像素）",
+    description: () => "距离视口多远时开始翻译内容。较小的值可节省 API 费用，但滚动时可能会有延迟。",
   },
   threshold: {
-    label: () => i18n.t("options.translation.preloadConfig.threshold.title"),
-    description: () => i18n.t("options.translation.preloadConfig.threshold.description"),
+    label: () => "可见度阈值",
+    description: () => "触发翻译所需的元素可见度百分比（0-1）。较高的值会延迟翻译，直到更多元素可见。",
   },
 }
 

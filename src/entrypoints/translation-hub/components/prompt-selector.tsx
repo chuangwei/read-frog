@@ -1,5 +1,4 @@
 import { useAtom, useAtomValue } from "jotai"
-import { i18n } from "#imports"
 import {
   Select,
   SelectContent,
@@ -37,18 +36,18 @@ export function PromptSelector() {
       }}
     >
       <SelectTrigger className="w-36">
-        <SelectValue placeholder={i18n.t("translatePrompt.title")}>
+        <SelectValue placeholder="AI 翻译风格">
           <span className="truncate">
             {promptId
-              ? patterns.find(p => p.id === promptId)?.name ?? i18n.t("options.translation.personalizedPrompts.default")
-              : i18n.t("options.translation.personalizedPrompts.default")}
+              ? patterns.find(p => p.id === promptId)?.name ?? "通用"
+              : "通用"}
           </span>
         </SelectValue>
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
           <SelectItem value={DEFAULT_TRANSLATE_PROMPT_ID}>
-            {i18n.t("options.translation.personalizedPrompts.default")}
+            通用
           </SelectItem>
           {patterns.map(prompt => (
             <SelectItem key={prompt.id} value={prompt.id}>

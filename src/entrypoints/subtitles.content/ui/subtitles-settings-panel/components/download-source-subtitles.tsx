@@ -1,7 +1,6 @@
 import { IconDownload, IconLoader2 } from "@tabler/icons-react"
 import { useState } from "react"
 import { toast } from "sonner"
-import { i18n } from "#imports"
 import { Button } from "@/components/ui/base-ui/button"
 import { useSubtitlesUI } from "../../subtitles-ui-context"
 import { SubtitlesSettingsItem } from "./subtitles-settings-item"
@@ -10,7 +9,7 @@ export function DownloadSourceSubtitles() {
   const [isDownloading, setIsDownloading] = useState(false)
   const { downloadSourceSubtitles } = useSubtitlesUI()
   const buttonId = "read-frog-download-source-subtitles"
-  const title = i18n.t("subtitles.actions.downloadSource")
+  const title = "下载原字幕"
 
   const downloadSubtitles = async () => {
     if (isDownloading) {

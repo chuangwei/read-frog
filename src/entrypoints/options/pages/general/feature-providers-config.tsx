@@ -2,14 +2,14 @@ import type { ProviderConfig } from "@/types/config/provider"
 import type { FeatureKey } from "@/utils/constants/feature-providers"
 import { useAtomValue, useSetAtom } from "jotai"
 import { useMemo } from "react"
-import { i18n } from "#imports"
 import ProviderSelector from "@/components/llm-providers/provider-selector"
 import { Field, FieldLabel } from "@/components/ui/base-ui/field"
 import { isAPIProviderConfig, isLLMProviderConfig, isPureAPIProvider } from "@/types/config/provider"
 import { configAtom, configFieldsAtomMap, writeConfigAtom } from "@/utils/atoms/config"
 import { featureProviderConfigAtom } from "@/utils/atoms/provider"
+import { getChineseText } from "@/utils/chinese-text"
 import { filterEnabledProvidersConfig, getProviderConfigById } from "@/utils/config/helpers"
-import { buildFeatureProviderPatch, FEATURE_PROVIDER_DEFS, getFeatureLabelI18nKey } from "@/utils/constants/feature-providers"
+import { buildFeatureProviderPatch, FEATURE_PROVIDER_DEFS, getFeatureLabelKey } from "@/utils/constants/feature-providers"
 import { ConfigCard } from "../../components/config-card"
 import { SetApiKeyWarning } from "../../components/set-api-key-warning"
 
@@ -39,7 +39,7 @@ function FeatureProviderField({ featureKey }: {
   return (
     <Field>
       <FieldLabel nativeLabel={false} render={<div className="flex flex-wrap" />}>
-        {i18n.t(getFeatureLabelI18nKey(featureKey))}
+        {getChineseText(getFeatureLabelKey(featureKey))}
         {needsApiKeyWarning(providerConfig) && <SetApiKeyWarning />}
       </FieldLabel>
       <ProviderSelector
@@ -71,7 +71,7 @@ function CustomActionProviderFields() {
   return (
     <>
       <p className="text-sm font-medium text-muted-foreground">
-        {i18n.t("options.general.featureProviders.customActions")}
+        自定义 AI 指令
       </p>
       {customActions.map((action) => {
         const currentProviderConfig = getProviderConfigById(providersConfig, action.providerId) ?? null
@@ -99,7 +99,7 @@ function CustomActionProviderFields() {
                 })
               }}
               className="w-full"
-              placeholder={i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.form.selectProvider")}
+              placeholder="选择提供商"
             />
           </Field>
         )
@@ -112,8 +112,8 @@ export default function FeatureProvidersConfig() {
   return (
     <ConfigCard
       id="feature-providers"
-      title={i18n.t("options.general.featureProviders.title")}
-      description={i18n.t("options.general.featureProviders.description")}
+      title="功能提供商"
+      description="为每个功能选择使用的提供商"
     >
       <div className="space-y-4">
         <FeatureProviderField

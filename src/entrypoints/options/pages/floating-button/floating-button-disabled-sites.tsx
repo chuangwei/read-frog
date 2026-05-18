@@ -1,5 +1,4 @@
 import { useAtom } from "jotai"
-import { i18n } from "#imports"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
 import { ConfigCard } from "../../components/config-card"
 import { PatternsTable } from "../../components/patterns-table"
@@ -29,15 +28,15 @@ export function FloatingButtonDisabledSites() {
   return (
     <ConfigCard
       id="floating-button-disabled-sites"
-      title={i18n.t("options.floatingButtonAndToolbar.floatingButton.disabledSites.title")}
-      description={i18n.t("options.floatingButtonAndToolbar.floatingButton.disabledSites.description")}
+      title="悬浮按钮禁用网站"
+      description="配置需要禁用悬浮按钮的网站"
     >
       <PatternsTable
         patterns={disabledFloatingButtonPatterns}
         onAddPattern={addPattern}
         onRemovePattern={removePattern}
-        placeholderText={i18n.t("options.floatingButtonAndToolbar.floatingButton.disabledSites.enterUrlPattern")}
-        tableHeaderText={i18n.t("options.floatingButtonAndToolbar.floatingButton.disabledSites.urlPattern")}
+        placeholderText="输入网址模式"
+        tableHeaderText="网址模式"
       />
     </ConfigCard>
   )

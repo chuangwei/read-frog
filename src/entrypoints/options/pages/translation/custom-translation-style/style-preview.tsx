@@ -1,7 +1,6 @@
 import { LANG_CODE_ISO6391_OPTIONS } from "@read-frog/definitions"
 import { useAtomValue } from "jotai"
 import { useEffect, useRef, useState } from "react"
-import { i18n } from "#imports"
 import { Field, FieldLabel } from "@/components/ui/base-ui/field"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/base-ui/select"
 import { Textarea } from "@/components/ui/base-ui/textarea"
@@ -29,7 +28,7 @@ export function StylePreview() {
         <div className="grid grid-cols-2 gap-4">
           <Field>
             <FieldLabel htmlFor="language-select">
-              {i18n.t("options.translation.translationStyle.stylePreviewLanguage")}
+              语言
             </FieldLabel>
             <Select
               value={language}
@@ -55,7 +54,7 @@ export function StylePreview() {
 
           <Field>
             <FieldLabel htmlFor="dir-select">
-              {i18n.t("options.translation.translationStyle.stylePreviewDirection")}
+              方向
             </FieldLabel>
             <Select value={dir} onValueChange={value => setDir(value as "ltr" | "rtl")}>
               <SelectTrigger id="dir-select" className="w-full">
@@ -75,7 +74,7 @@ export function StylePreview() {
       {translationNodeStyle.isCustom && (
         <Field>
           <FieldLabel htmlFor="preview-text">
-            {i18n.t("options.translation.translationStyle.stylePreviewTranslatedText")}
+            翻译的文本
           </FieldLabel>
           <Textarea
             id="preview-text"
@@ -88,7 +87,7 @@ export function StylePreview() {
 
       <Field>
         <FieldLabel>
-          {i18n.t("options.translation.translationStyle.preview")}
+          预览
         </FieldLabel>
         <div id="style-preview" className="w-full flex flex-col gap-2 p-4 border rounded-md">
           <span className={CONTENT_WRAPPER_CLASS} lang={language} dir={dir}>

@@ -4,11 +4,11 @@ import { IconLanguage, IconRefresh, IconSettings, IconSubtitles } from "@tabler/
 import { deepmerge } from "deepmerge-ts"
 import { useAtom } from "jotai"
 import { Activity, use } from "react"
-import { i18n } from "#imports"
 import { Button } from "@/components/ui/base-ui/button"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/base-ui/select"
 import { Slider } from "@/components/ui/base-ui/slider"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
+import { getChineseText } from "@/utils/chinese-text"
 import {
   DEFAULT_BACKGROUND_OPACITY,
   DEFAULT_DISPLAY_MODE,
@@ -111,7 +111,7 @@ function TextStyleGroup({ icon, title, textStyle, onChange, onReset, portalConta
   return (
     <SettingsGroup icon={icon} title={title} onReset={onReset}>
       <SliderRow
-        label={i18n.t("options.videoSubtitles.style.fontScale")}
+        label="字体大小"
         value={textStyle.fontScale}
         display={`${textStyle.fontScale}%`}
         min={MIN_FONT_SCALE}
@@ -120,7 +120,7 @@ function TextStyleGroup({ icon, title, textStyle, onChange, onReset, portalConta
         onChange={v => onChange({ fontScale: v })}
       />
 
-      <SettingRow label={i18n.t("options.videoSubtitles.style.color")}>
+      <SettingRow label="颜色">
         <input
           type="color"
           value={textStyle.color}
@@ -129,7 +129,7 @@ function TextStyleGroup({ icon, title, textStyle, onChange, onReset, portalConta
         />
       </SettingRow>
 
-      <SettingRow label={i18n.t("options.videoSubtitles.style.fontFamily")}>
+      <SettingRow label="字体">
         <Select value={textStyle.fontFamily} onValueChange={v => v && onChange({ fontFamily: v as SubtitlesFontFamily })}>
           <SelectTrigger size="sm" className={SELECT_TRIGGER_CLASS}>
             <SelectValue>{textStyle.fontFamily}</SelectValue>
@@ -145,7 +145,7 @@ function TextStyleGroup({ icon, title, textStyle, onChange, onReset, portalConta
       </SettingRow>
 
       <SliderRow
-        label={i18n.t("options.videoSubtitles.style.fontWeight")}
+        label="字体粗细"
         value={textStyle.fontWeight}
         display={String(textStyle.fontWeight)}
         min={MIN_FONT_WEIGHT}
@@ -177,38 +177,38 @@ export function StyleView() {
     <div className="min-h-[calc(100cqh-6rem)] px-3 pb-4 pt-3">
       <SettingsGroup
         icon={<IconSettings className="size-3.5" />}
-        title={i18n.t("options.videoSubtitles.style.generalSettings")}
+        title="通用设置"
         onReset={() => updateStyle({
           displayMode: DEFAULT_DISPLAY_MODE,
           translationPosition: DEFAULT_TRANSLATION_POSITION,
           container: { backgroundOpacity: DEFAULT_BACKGROUND_OPACITY },
         })}
       >
-        <SettingRow label={i18n.t("options.videoSubtitles.style.displayMode.title")}>
+        <SettingRow label="显示模式">
           <Select value={displayMode} onValueChange={(v: SubtitlesDisplayMode | null) => v && updateStyle({ displayMode: v })}>
             <SelectTrigger size="sm" className={SELECT_TRIGGER_CLASS}>
-              <SelectValue>{i18n.t(`options.videoSubtitles.style.displayMode.${displayMode}`)}</SelectValue>
+              <SelectValue>{getChineseText(`options.videoSubtitles.style.displayMode.${displayMode}`)}</SelectValue>
             </SelectTrigger>
             <SelectContent container={portalContainer} className={SELECT_CONTENT_CLASS}>
               <SelectGroup>
-                <SelectItem value="bilingual">{i18n.t("options.videoSubtitles.style.displayMode.bilingual")}</SelectItem>
-                <SelectItem value="originalOnly">{i18n.t("options.videoSubtitles.style.displayMode.originalOnly")}</SelectItem>
-                <SelectItem value="translationOnly">{i18n.t("options.videoSubtitles.style.displayMode.translationOnly")}</SelectItem>
+                <SelectItem value="bilingual">双语模式</SelectItem>
+                <SelectItem value="originalOnly">仅原文</SelectItem>
+                <SelectItem value="translationOnly">仅译文</SelectItem>
               </SelectGroup>
             </SelectContent>
           </Select>
         </SettingRow>
 
         <Activity mode={displayMode === "bilingual" ? "visible" : "hidden"}>
-          <SettingRow label={i18n.t("options.videoSubtitles.style.translationPosition.title")}>
+          <SettingRow label="译文位置">
             <Select value={translationPosition} onValueChange={(v: SubtitlesTranslationPosition | null) => v && updateStyle({ translationPosition: v })}>
               <SelectTrigger size="sm" className={SELECT_TRIGGER_CLASS}>
-                <SelectValue>{i18n.t(`options.videoSubtitles.style.translationPosition.${translationPosition}`)}</SelectValue>
+                <SelectValue>{getChineseText(`options.videoSubtitles.style.translationPosition.${translationPosition}`)}</SelectValue>
               </SelectTrigger>
               <SelectContent container={portalContainer} className={SELECT_CONTENT_CLASS}>
                 <SelectGroup>
-                  <SelectItem value="above">{i18n.t("options.videoSubtitles.style.translationPosition.above")}</SelectItem>
-                  <SelectItem value="below">{i18n.t("options.videoSubtitles.style.translationPosition.below")}</SelectItem>
+                  <SelectItem value="above">上方</SelectItem>
+                  <SelectItem value="below">下方</SelectItem>
                 </SelectGroup>
               </SelectContent>
             </Select>
@@ -216,7 +216,7 @@ export function StyleView() {
         </Activity>
 
         <SliderRow
-          label={i18n.t("options.videoSubtitles.style.backgroundOpacity")}
+          label="背景透明度"
           value={container.backgroundOpacity}
           display={`${container.backgroundOpacity}%`}
           min={MIN_BACKGROUND_OPACITY}
@@ -228,7 +228,7 @@ export function StyleView() {
 
       <TextStyleGroup
         icon={<IconSubtitles className="size-3.5" />}
-        title={i18n.t("options.videoSubtitles.style.mainSubtitle")}
+        title="主字幕"
         textStyle={config.style.main}
         onChange={patch => updateStyle({ main: patch })}
         onReset={() => updateStyle({ main: DEFAULT_TEXT_STYLE })}
@@ -237,7 +237,7 @@ export function StyleView() {
 
       <TextStyleGroup
         icon={<IconLanguage className="size-3.5" />}
-        title={i18n.t("options.videoSubtitles.style.translationSubtitle")}
+        title="翻译字幕"
         textStyle={config.style.translation}
         onChange={patch => updateStyle({ translation: patch })}
         onReset={() => updateStyle({ translation: DEFAULT_TEXT_STYLE })}

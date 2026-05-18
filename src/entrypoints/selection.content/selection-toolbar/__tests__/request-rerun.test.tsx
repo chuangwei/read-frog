@@ -443,7 +443,7 @@ describe("selection toolbar requests", () => {
     setSelectionState(store, { text: "Selected text" })
     const view = renderWithProviders(<TranslateButton />, store)
 
-    fireEvent.click(screen.getByRole("button", { name: "action.translation" }))
+    fireEvent.click(screen.getByRole("button", { name: "翻译" }))
 
     await waitFor(() => {
       expect(translateTextCoreMock).toHaveBeenCalledTimes(1)
@@ -511,11 +511,11 @@ describe("selection toolbar requests", () => {
     setSelectionState(store, { text: "Selected text" })
     renderWithProviders(<TranslateButton />, store)
 
-    const trigger = screen.getByRole("button", { name: "action.translation" })
+    const trigger = screen.getByRole("button", { name: "翻译" })
     await openTooltip(trigger)
 
     const tooltip = document.querySelector("[data-slot='tooltip-content']")
-    expect(tooltip).toHaveTextContent("action.translation")
+    expect(tooltip).toHaveTextContent("翻译")
     expect(tooltip).toHaveClass("pointer-events-none")
 
     fireEvent.mouseLeave(trigger)
@@ -534,7 +534,7 @@ describe("selection toolbar requests", () => {
     setSelectionState(store, { text: "Selected text" })
     renderWithProviders(<TranslateButton />, store)
 
-    fireEvent.click(screen.getByRole("button", { name: "action.translation" }))
+    fireEvent.click(screen.getByRole("button", { name: "翻译" }))
 
     await waitFor(() => {
       expect(screen.getByTestId("selection-popover-content")).toHaveAttribute("data-final-focus", "false")
@@ -555,7 +555,7 @@ describe("selection toolbar requests", () => {
     setSelectionState(store, { text: "Selected text" })
     renderWithProviders(<TranslateButton />, store)
 
-    fireEvent.click(screen.getByRole("button", { name: "action.translation" }))
+    fireEvent.click(screen.getByRole("button", { name: "翻译" }))
 
     await waitFor(() => {
       expect(translateTextCoreMock).toHaveBeenCalledTimes(1)
@@ -602,7 +602,7 @@ describe("selection toolbar requests", () => {
     })
     renderWithProviders(<SelectionToolbar />, store)
 
-    const toolbarTranslateButton = document.querySelector<HTMLButtonElement>("button[aria-label='action.translation']")
+    const toolbarTranslateButton = document.querySelector<HTMLButtonElement>("button[aria-label='翻译']")
     if (!toolbarTranslateButton) {
       throw new Error("Selection toolbar translate trigger is missing")
     }
@@ -682,7 +682,7 @@ describe("selection toolbar requests", () => {
       store.set(configAtom, updatedConfig)
     })
 
-    fireEvent.click(screen.getByRole("button", { name: "action.translation" }))
+    fireEvent.click(screen.getByRole("button", { name: "翻译" }))
 
     await waitFor(() => {
       expect(streamBackgroundTextMock).toHaveBeenCalledTimes(1)
@@ -724,7 +724,7 @@ describe("selection toolbar requests", () => {
     setSelectionState(store, { text: "Selected text" })
     renderWithProviders(<TranslateButton />, store)
 
-    fireEvent.click(screen.getByRole("button", { name: "action.translation" }))
+    fireEvent.click(screen.getByRole("button", { name: "翻译" }))
 
     await waitFor(() => {
       expect(getOrCreateWebPageContextMock).toHaveBeenCalled()
@@ -758,10 +758,10 @@ describe("selection toolbar requests", () => {
     setSelectionState(store, { text: "Selected text" })
     renderWithProviders(<TranslateButton />, store)
 
-    fireEvent.click(screen.getByRole("button", { name: "action.translation" }))
+    fireEvent.click(screen.getByRole("button", { name: "翻译" }))
 
     const alert = await screen.findByRole("alert")
-    expect(alert).toHaveTextContent("translationHub.translationFailed")
+    expect(alert).toHaveTextContent("翻译失败")
     expect(alert).toHaveTextContent("Standard translation failed")
     expect(toastErrorMock).not.toHaveBeenCalled()
 
@@ -790,11 +790,11 @@ describe("selection toolbar requests", () => {
     setSelectionState(store, { text: "Selected text" })
     renderWithProviders(<TranslateButton />, store)
 
-    fireEvent.click(screen.getByRole("button", { name: "action.translation" }))
+    fireEvent.click(screen.getByRole("button", { name: "翻译" }))
 
     const alert = await screen.findByRole("alert")
-    expect(alert).toHaveTextContent("translationHub.translationFailed")
-    expect(alert).toHaveTextContent("options.floatingButtonAndToolbar.selectionToolbar.errors.providerUnavailable")
+    expect(alert).toHaveTextContent("翻译失败")
+    expect(alert).toHaveTextContent("所选提供商不可用")
     expect(translateTextCoreMock).not.toHaveBeenCalled()
     expect(streamBackgroundTextMock).not.toHaveBeenCalled()
   })
@@ -808,7 +808,7 @@ describe("selection toolbar requests", () => {
     setSelectionState(store, { text: "Selected text" })
     renderWithProviders(<TranslateButton />, store)
 
-    fireEvent.click(screen.getByRole("button", { name: "action.translation" }))
+    fireEvent.click(screen.getByRole("button", { name: "翻译" }))
 
     await waitFor(() => {
       expect(translateTextCoreMock).toHaveBeenCalledTimes(1)
@@ -939,7 +939,7 @@ describe("selection toolbar requests", () => {
     })
 
     expect(toastErrorMock).toHaveBeenCalledWith(
-      "options.floatingButtonAndToolbar.selectionToolbar.errors.missingSelection",
+      "没有可用的选中文本",
     )
     expect(translateTextCoreMock).not.toHaveBeenCalled()
   })
@@ -1061,7 +1061,7 @@ describe("selection toolbar requests", () => {
     })
 
     expect(toastErrorMock).toHaveBeenCalledWith(
-      "options.floatingButtonAndToolbar.selectionToolbar.errors.missingSelection",
+      "没有可用的选中文本",
     )
     expect(streamBackgroundStructuredObjectMock).not.toHaveBeenCalled()
 
@@ -1328,8 +1328,8 @@ describe("selection toolbar requests", () => {
     fireEvent.click(screen.getByRole("button", { name: actionName }))
 
     const alert = await screen.findByRole("alert")
-    expect(alert).toHaveTextContent("options.floatingButtonAndToolbar.selectionToolbar.errors.customActionFailed")
-    expect(alert).toHaveTextContent("options.floatingButtonAndToolbar.selectionToolbar.errors.missingSelection")
+    expect(alert).toHaveTextContent("自定义操作失败")
+    expect(alert).toHaveTextContent("没有可用的选中文本")
     expect(streamBackgroundStructuredObjectMock).not.toHaveBeenCalled()
 
     const { sendMessage } = await import("@/utils/message")
@@ -1367,7 +1367,7 @@ describe("selection toolbar requests", () => {
     fireEvent.click(screen.getByRole("button", { name: actionName }))
 
     const alert = await screen.findByRole("alert")
-    expect(alert).toHaveTextContent("options.floatingButtonAndToolbar.selectionToolbar.errors.customActionFailed")
+    expect(alert).toHaveTextContent("自定义操作失败")
     expect(alert).toHaveTextContent("Structured output failed")
 
     fireEvent.click(screen.getByRole("button", { name: "Regenerate" }))

@@ -1,7 +1,6 @@
 import { Icon } from "@iconify/react"
 import { deepmerge } from "deepmerge-ts"
 import { useAtom } from "jotai"
-import { i18n } from "#imports"
 import { Button } from "@/components/ui/base-ui/button"
 import { Card } from "@/components/ui/base-ui/card"
 import { Label } from "@/components/ui/base-ui/label"
@@ -31,7 +30,7 @@ export function TranslationSubtitlesStyle() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Icon icon="tabler:language" className="size-4" />
-          <Label className="text-sm font-semibold">{i18n.t("options.videoSubtitles.style.translationSubtitle")}</Label>
+          <Label className="text-sm font-semibold">翻译字幕</Label>
         </div>
         <Tooltip>
           <TooltipTrigger
@@ -39,7 +38,7 @@ export function TranslationSubtitlesStyle() {
           >
             <Icon icon="tabler:refresh" />
           </TooltipTrigger>
-          <TooltipContent>{i18n.t("options.videoSubtitles.style.reset")}</TooltipContent>
+          <TooltipContent>重置为默认</TooltipContent>
         </Tooltip>
       </div>
 

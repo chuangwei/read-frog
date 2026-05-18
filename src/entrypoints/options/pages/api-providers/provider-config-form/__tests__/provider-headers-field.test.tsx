@@ -8,9 +8,6 @@ import { formOpts, useAppForm } from "../form"
 import { ProviderHeadersField } from "../provider-headers-field"
 
 vi.mock("#imports", () => ({
-  i18n: {
-    t: (key: string) => key,
-  },
 }))
 
 vi.mock("@/components/help-tooltip", () => ({
@@ -185,7 +182,7 @@ describe("providerHeadersField", () => {
       await Promise.resolve()
     })
 
-    expect(screen.getByText("options.apiProviders.form.invalidJson")).toBeInTheDocument()
+    expect(screen.getByText("JSON 格式无效")).toBeInTheDocument()
     expect(screen.getByLabelText("persisted-headers")).toHaveTextContent("null")
   })
 
@@ -201,7 +198,7 @@ describe("providerHeadersField", () => {
       await Promise.resolve()
     })
 
-    expect(screen.getByText("options.apiProviders.form.invalidJson")).toBeInTheDocument()
+    expect(screen.getByText("JSON 格式无效")).toBeInTheDocument()
     expect(screen.getByLabelText("persisted-headers")).toHaveTextContent("null")
   })
 
@@ -217,7 +214,7 @@ describe("providerHeadersField", () => {
       await Promise.resolve()
     })
 
-    expect(screen.getByText("options.apiProviders.form.invalidJson")).toBeInTheDocument()
+    expect(screen.getByText("JSON 格式无效")).toBeInTheDocument()
     expect(screen.getByLabelText("persisted-headers")).toHaveTextContent("null")
   })
 

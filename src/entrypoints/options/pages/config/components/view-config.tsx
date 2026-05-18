@@ -3,7 +3,6 @@ import type { buttonVariants } from "@/components/ui/base-ui/button"
 import type { Config } from "@/types/config/config"
 import { Icon } from "@iconify/react"
 import { useState } from "react"
-import { i18n } from "#imports"
 import { Button } from "@/components/ui/base-ui/button"
 import { ScrollArea } from "@/components/ui/base-ui/scroll-area"
 import { CONFIG_SCHEMA_VERSION } from "@/utils/constants/config"
@@ -23,7 +22,7 @@ export function ViewConfig(
         <Icon
           icon={isExpanded ? "tabler:chevron-up" : "tabler:chevron-down"}
         />
-        {isExpanded ? i18n.t("options.config.sync.viewConfig.collapse") : i18n.t("options.config.sync.viewConfig.expand")}
+        {isExpanded ? "收起配置" : "展开配置"}
       </Button>
 
       {isExpanded && (

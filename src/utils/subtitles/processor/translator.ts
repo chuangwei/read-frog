@@ -4,7 +4,6 @@ import type { ProviderConfig } from "@/types/config/provider"
 import type { SubtitlePromptContext } from "@/types/content"
 import { LANG_CODE_TO_EN_NAME } from "@read-frog/definitions"
 import { APICallError } from "ai"
-import { i18n } from "#imports"
 import { isLLMProviderConfig } from "@/types/config/provider"
 import { getProviderConfigById } from "@/utils/config/helpers"
 import { getLocalConfig } from "@/utils/config/storage"
@@ -19,21 +18,21 @@ function toFriendlyErrorMessage(error: unknown): string {
   if (error instanceof APICallError) {
     switch (error.statusCode) {
       case 429:
-        return i18n.t("subtitles.errors.aiRateLimited")
+        return "请求过于频繁，请稍后再试"
       case 401:
       case 403:
-        return i18n.t("subtitles.errors.aiAuthFailed")
+        return "API 认证失败，请检查您的 API 密钥"
       case 500:
       case 502:
       case 503:
-        return i18n.t("subtitles.errors.aiServiceUnavailable")
+        return "翻译服务暂时不可用"
     }
   }
 
   const message = error instanceof Error ? error.message : String(error)
 
   if (message.includes("No Response") || message.includes("Empty response")) {
-    return i18n.t("subtitles.errors.aiNoResponse")
+    return "AI 服务未响应，使用原文显示"
   }
 
   return message

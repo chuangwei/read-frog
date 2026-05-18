@@ -7,7 +7,6 @@ import {
 } from "@read-frog/definitions"
 import { camelCase } from "case-anything"
 import { useMemo } from "react"
-import { i18n } from "#imports"
 import { Button } from "@/components/ui/base-ui/button"
 import {
   Combobox,
@@ -17,6 +16,7 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "@/components/ui/base-ui/combobox"
+import { getChineseText } from "@/utils/chinese-text"
 
 interface LanguageItem {
   value: LangCodeISO6393
@@ -26,7 +26,7 @@ interface LanguageItem {
 function getLanguageItems(): LanguageItem[] {
   return langCodeISO6393Schema.options.map(code => ({
     value: code,
-    label: `${i18n.t(`languages.${camelCase(code)}` as Parameters<typeof i18n.t>[0])} (${LANG_CODE_TO_LOCALE_NAME[code]})`,
+    label: `${getChineseText(`languages.${camelCase(code)}`)} (${LANG_CODE_TO_LOCALE_NAME[code]})`,
   }))
 }
 
@@ -69,7 +69,7 @@ export function MultiLanguageCombobox({
         <Icon icon="tabler:chevron-down" className="text-muted-foreground" />
       </ComboboxPrimitive.Trigger>
       <ComboboxContent align="end" className="w-fit">
-        <ComboboxInput showTrigger={false} placeholder={i18n.t("translationHub.searchLanguages")} />
+        <ComboboxInput showTrigger={false} placeholder="搜索语言..." />
         <ComboboxList>
           {(item: LanguageItem) => (
             <ComboboxItem key={item.value} value={item}>
@@ -77,7 +77,7 @@ export function MultiLanguageCombobox({
             </ComboboxItem>
           )}
         </ComboboxList>
-        <ComboboxEmpty>{i18n.t("translationHub.noLanguagesFound")}</ComboboxEmpty>
+        <ComboboxEmpty>未找到语言</ComboboxEmpty>
       </ComboboxContent>
     </Combobox>
   )

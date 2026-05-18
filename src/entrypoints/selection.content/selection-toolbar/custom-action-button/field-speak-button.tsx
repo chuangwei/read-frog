@@ -1,7 +1,6 @@
 import { IconLoader2, IconPlayerStopFilled, IconVolume } from "@tabler/icons-react"
 import { useAtomValue } from "jotai"
 import { useCallback } from "react"
-import { i18n } from "#imports"
 import { buttonVariants } from "@/components/ui/base-ui/button"
 import { useTextToSpeech } from "@/hooks/use-text-to-speech"
 import { ANALYTICS_SURFACE } from "@/types/analytics"
@@ -36,10 +35,10 @@ export function FieldSpeakButton({
   }, [disabled, handlePress, isFetching, isPlaying, play, stop, text, ttsConfig])
 
   const tooltipText = isFetching
-    ? i18n.t("speak.fetchingAudio")
+    ? "正在获取音频..."
     : isPlaying
-      ? i18n.t("action.playing")
-      : i18n.t("action.speak")
+      ? "播放中"
+      : "朗读"
 
   const icon = isFetching
     ? <IconLoader2 className="animate-spin" />

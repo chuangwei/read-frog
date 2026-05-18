@@ -2,7 +2,6 @@ import type { TranslatePromptObj } from "@/types/config/translate"
 import { Icon } from "@iconify/react/dist/iconify.js"
 import { useAtom, useAtomValue } from "jotai"
 import { useState } from "react"
-import { i18n } from "#imports"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/base-ui/alert-dialog"
 import { Button } from "@/components/ui/base-ui/button"
 import { usePromptAtoms } from "./context"
@@ -40,21 +39,21 @@ export function DeletePrompt({
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>
-            {i18n.t("options.translation.personalizedPrompts.deletePrompt.title")}
+            删除 Prompt
             {" "}
             :
             {" "}
             {originPrompt.name}
           </AlertDialogTitle>
           <AlertDialogDescription>
-            {i18n.t("options.translation.personalizedPrompts.deletePrompt.description")}
+            确认删除该 Prompt
             {" "}
             ?
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>{i18n.t("options.translation.personalizedPrompts.deletePrompt.cancel")}</AlertDialogCancel>
-          <AlertDialogAction onClick={deletePrompt}>{i18n.t("options.translation.personalizedPrompts.deletePrompt.confirm")}</AlertDialogAction>
+          <AlertDialogCancel>取消</AlertDialogCancel>
+          <AlertDialogAction onClick={deletePrompt}>确认</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

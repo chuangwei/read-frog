@@ -1,12 +1,12 @@
 import type { APIProviderConfig, LLMProviderTypes, ProviderSpecificSettingField } from "@/types/config/provider"
 import { useStore } from "@tanstack/react-form"
 import { useEffect, useEffectEvent, useMemo, useState } from "react"
-import { i18n } from "#imports"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/base-ui/field"
 import { Input } from "@/components/ui/base-ui/input"
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
 import { getProviderSpecificSettingFields, isLLMProvider, PROVIDER_SPECIFIC_SETTINGS_SCHEMAS } from "@/types/config/provider"
 import { compactObject } from "@/types/utils"
+import { getChineseText } from "@/utils/chinese-text"
 import { withForm } from "./form"
 
 function getProviderSpecificSettings(providerConfig: APIProviderConfig) {
@@ -66,7 +66,7 @@ export const ProviderSpecificSettingsField = withForm({
 
     const renderField = (def: ProviderSpecificSettingField) => {
       const fieldId = `${def.key}-${providerConfig.id}`
-      const fieldLabel = i18n.t(`options.apiProviders.form.providerSettingLabels.${def.labelKey}` as Parameters<typeof i18n.t>[0])
+      const fieldLabel = getChineseText(`options.apiProviders.form.providerSettingLabels.${def.labelKey}`)
       const fieldValue = localSettings[def.key]
       return (
         <Field key={fieldId}>

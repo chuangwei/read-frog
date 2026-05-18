@@ -1,6 +1,5 @@
 import type { AllProviderTypes, APIProviderTypes, LLMProviderModels, ProviderConfig, ProvidersConfig } from "@/types/config/provider"
 import type { Theme } from "@/types/config/theme"
-import { i18n } from "#imports"
 import customProviderLogo from "@/assets/providers/custom-provider.svg?url&no-inline"
 import deeplxLogoDark from "@/assets/providers/deeplx-dark.svg?url&no-inline"
 import deeplxLogoLight from "@/assets/providers/deeplx-light.svg?url&no-inline"
@@ -323,7 +322,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "siliconflow": {
     id: "siliconflow-default",
     name: PROVIDER_ITEMS.siliconflow.name,
-    description: i18n.t("options.apiProviders.providers.description.siliconflow"),
+    description: "面向中国和国际模型的高性能推理平台",
     enabled: true,
     provider: "siliconflow",
     baseURL: "https://api.siliconflow.cn/v1",
@@ -332,7 +331,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "tensdaq": {
     id: "tensdaq-default",
     name: PROVIDER_ITEMS.tensdaq.name,
-    description: i18n.t("options.apiProviders.providers.description.tensdaq"),
+    description: "革命性竞价 AI MaaS 平台，价格由市场供需决定，告别高成本固定定价",
     enabled: true,
     provider: "tensdaq",
     baseURL: "https://tensdaq-api.x-aio.com/v1",
@@ -341,7 +340,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "ai302": {
     id: "ai302-default",
     name: PROVIDER_ITEMS.ai302.name,
-    description: i18n.t("options.apiProviders.providers.description.ai302"),
+    description: "提供最新、全面的模型和按量付费 API",
     enabled: true,
     provider: "ai302",
     baseURL: "https://api.302.ai/v1",
@@ -350,7 +349,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "openai-compatible": {
     id: "openai-compatible-default",
     name: PROVIDER_ITEMS["openai-compatible"].name,
-    description: i18n.t("options.apiProviders.providers.description.openaiCompatible"),
+    description: "OpenAI API 兼容的第三方",
     enabled: true,
     provider: "openai-compatible",
     baseURL: "https://api.example.com/v1",
@@ -359,7 +358,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "openai": {
     id: "openai-default",
     name: PROVIDER_ITEMS.openai.name,
-    description: i18n.t("options.apiProviders.providers.description.openai"),
+    description: "提供 GPT-4o 等模型",
     enabled: true,
     provider: "openai",
     model: DEFAULT_LLM_PROVIDER_MODELS.openai,
@@ -367,7 +366,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "deepseek": {
     id: "deepseek-default",
     name: PROVIDER_ITEMS.deepseek.name,
-    description: i18n.t("options.apiProviders.providers.description.deepseek"),
+    description: "推荐在中国使用",
     enabled: true,
     provider: "deepseek",
     model: DEFAULT_LLM_PROVIDER_MODELS.deepseek,
@@ -375,7 +374,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "google": {
     id: "google-default",
     name: PROVIDER_ITEMS.google.name,
-    description: i18n.t("options.apiProviders.providers.description.google"),
+    description: "具有先进推理能力的谷歌旗舰 AI 模型",
     enabled: true,
     provider: "google",
     model: DEFAULT_LLM_PROVIDER_MODELS.google,
@@ -383,7 +382,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "anthropic": {
     id: "anthropic-default",
     name: PROVIDER_ITEMS.anthropic.name,
-    description: i18n.t("options.apiProviders.providers.description.anthropic"),
+    description: "以安全性和推理能力著称的 Claude 模型",
     enabled: true,
     provider: "anthropic",
     model: DEFAULT_LLM_PROVIDER_MODELS.anthropic,
@@ -391,7 +390,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "xai": {
     id: "xai-default",
     name: PROVIDER_ITEMS.xai.name,
-    description: i18n.t("options.apiProviders.providers.description.xai"),
+    description: "马斯克的 AI 公司，提供具有实时数据访问能力的 Grok 模型",
     enabled: true,
     provider: "xai",
     model: DEFAULT_LLM_PROVIDER_MODELS.xai,
@@ -399,7 +398,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "deeplx": {
     id: "deeplx-default",
     name: PROVIDER_ITEMS.deeplx.name,
-    description: i18n.t("options.apiProviders.providers.description.deeplx"),
+    description: "非官方 DeepL API",
     enabled: true,
     provider: "deeplx",
     baseURL: "https://api.deeplx.org/{{apiKey}}/translate",
@@ -407,14 +406,14 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "deepl": {
     id: "deepl-default",
     name: PROVIDER_ITEMS.deepl.name,
-    description: i18n.t("options.apiProviders.providers.description.deepl"),
+    description: "官方 DeepL API",
     enabled: true,
     provider: "deepl",
   },
   "bedrock": {
     id: "bedrock-default",
     name: PROVIDER_ITEMS.bedrock.name,
-    description: i18n.t("options.apiProviders.providers.description.bedrock"),
+    description: "面向企业级基础模型的 AWS 托管服务",
     enabled: true,
     provider: "bedrock",
     model: DEFAULT_LLM_PROVIDER_MODELS.bedrock,
@@ -423,7 +422,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "groq": {
     id: "groq-default",
     name: PROVIDER_ITEMS.groq.name,
-    description: i18n.t("options.apiProviders.providers.description.groq"),
+    description: "专注于超高速 LLM 推理速度的专用硬件",
     enabled: true,
     provider: "groq",
     model: DEFAULT_LLM_PROVIDER_MODELS.groq,
@@ -431,7 +430,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "deepinfra": {
     id: "deepinfra-default",
     name: PROVIDER_ITEMS.deepinfra.name,
-    description: i18n.t("options.apiProviders.providers.description.deepinfra"),
+    description: "面向热门开源模型的经济高效云推理",
     enabled: true,
     provider: "deepinfra",
     model: DEFAULT_LLM_PROVIDER_MODELS.deepinfra,
@@ -439,7 +438,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "mistral": {
     id: "mistral-default",
     name: PROVIDER_ITEMS.mistral.name,
-    description: i18n.t("options.apiProviders.providers.description.mistral"),
+    description: "专注于高效多语言模型的欧洲 AI 公司",
     enabled: true,
     provider: "mistral",
     model: DEFAULT_LLM_PROVIDER_MODELS.mistral,
@@ -447,7 +446,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "togetherai": {
     id: "togetherai-default",
     name: PROVIDER_ITEMS.togetherai.name,
-    description: i18n.t("options.apiProviders.providers.description.togetherai"),
+    description: "用于运行和微调开源模型的协作平台",
     enabled: true,
     provider: "togetherai",
     model: DEFAULT_LLM_PROVIDER_MODELS.togetherai,
@@ -455,7 +454,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "cohere": {
     id: "cohere-default",
     name: PROVIDER_ITEMS.cohere.name,
-    description: i18n.t("options.apiProviders.providers.description.cohere"),
+    description: "具有强大多语言和 RAG 能力的企业级 AI",
     enabled: true,
     provider: "cohere",
     model: DEFAULT_LLM_PROVIDER_MODELS.cohere,
@@ -463,7 +462,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "fireworks": {
     id: "fireworks-default",
     name: PROVIDER_ITEMS.fireworks.name,
-    description: i18n.t("options.apiProviders.providers.description.fireworks"),
+    description: "面向开源模型的生产就绪推理平台",
     enabled: true,
     provider: "fireworks",
     model: DEFAULT_LLM_PROVIDER_MODELS.fireworks,
@@ -471,7 +470,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "cerebras": {
     id: "cerebras-default",
     name: PROVIDER_ITEMS.cerebras.name,
-    description: i18n.t("options.apiProviders.providers.description.cerebras"),
+    description: "超快速 AI 推理，适合快速翻译和文本分析",
     enabled: true,
     provider: "cerebras",
     model: DEFAULT_LLM_PROVIDER_MODELS.cerebras,
@@ -479,7 +478,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "replicate": {
     id: "replicate-default",
     name: PROVIDER_ITEMS.replicate.name,
-    description: i18n.t("options.apiProviders.providers.description.replicate"),
+    description: "访问多样化开源模型，适合专业翻译任务",
     enabled: true,
     provider: "replicate",
     model: DEFAULT_LLM_PROVIDER_MODELS.replicate,
@@ -487,7 +486,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "perplexity": {
     id: "perplexity-default",
     name: PROVIDER_ITEMS.perplexity.name,
-    description: i18n.t("options.apiProviders.providers.description.perplexity"),
+    description: "实时知识增强 AI，提供语境化翻译和阅读辅助",
     enabled: true,
     provider: "perplexity",
     model: DEFAULT_LLM_PROVIDER_MODELS.perplexity,
@@ -495,7 +494,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "vercel": {
     id: "vercel-default",
     name: PROVIDER_ITEMS.vercel.name,
-    description: i18n.t("options.apiProviders.providers.description.vercel"),
+    description: "针对网页内容翻译和分析优化的 AI 模型",
     enabled: true,
     provider: "vercel",
     model: DEFAULT_LLM_PROVIDER_MODELS.vercel,
@@ -503,7 +502,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "openrouter": {
     id: "openrouter-default",
     name: PROVIDER_ITEMS.openrouter.name,
-    description: i18n.t("options.apiProviders.providers.description.openrouter"),
+    description: "多个 LLM 提供商的统一接口，按使用量付费",
     enabled: true,
     provider: "openrouter",
     model: DEFAULT_LLM_PROVIDER_MODELS.openrouter,
@@ -511,7 +510,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "ollama": {
     id: "ollama-default",
     name: PROVIDER_ITEMS.ollama.name,
-    description: i18n.t("options.apiProviders.providers.description.ollama"),
+    description: "在本地机器上运行大语言模型，确保完全隐私",
     enabled: true,
     provider: "ollama",
     baseURL: "http://127.0.0.1:11434/api",
@@ -520,7 +519,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "volcengine": {
     id: "volcengine-default",
     name: PROVIDER_ITEMS.volcengine.name,
-    description: i18n.t("options.apiProviders.providers.description.volcengine"),
+    description: "字节跳动旗下云平台，提供豆包系列大模型",
     enabled: true,
     provider: "volcengine",
     baseURL: "https://ark.cn-beijing.volces.com/api/v3",
@@ -529,7 +528,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "minimax": {
     id: "minimax-default",
     name: PROVIDER_ITEMS.minimax.name,
-    description: i18n.t("options.apiProviders.providers.description.minimax"),
+    description: "MiniMax AI平台，提供先进的MiniMax-M2系列大模型",
     enabled: true,
     provider: "minimax",
     baseURL: "https://api.minimaxi.com/anthropic/v1",
@@ -538,7 +537,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "alibaba": {
     id: "alibaba-default",
     name: PROVIDER_ITEMS.alibaba.name,
-    description: i18n.t("options.apiProviders.providers.description.alibaba"),
+    description: "阿里云通义千问系列模型，具备先进的推理和多语言能力",
     enabled: true,
     provider: "alibaba",
     baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1",
@@ -547,7 +546,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "moonshotai": {
     id: "moonshotai-default",
     name: PROVIDER_ITEMS.moonshotai.name,
-    description: i18n.t("options.apiProviders.providers.description.moonshotai"),
+    description: "月之暗面Kimi系列模型，具备强大的推理和长上下文能力",
     enabled: true,
     provider: "moonshotai",
     model: DEFAULT_LLM_PROVIDER_MODELS.moonshotai,
@@ -555,7 +554,7 @@ export const DEFAULT_PROVIDER_CONFIG = {
   "huggingface": {
     id: "huggingface-default",
     name: PROVIDER_ITEMS.huggingface.name,
-    description: i18n.t("options.apiProviders.providers.description.huggingface"),
+    description: "Hugging Face推理API，提供数千种开源模型访问",
     enabled: true,
     provider: "huggingface",
     model: DEFAULT_LLM_PROVIDER_MODELS.huggingface,

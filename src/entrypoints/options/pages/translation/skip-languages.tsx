@@ -5,7 +5,6 @@ import {
   LANG_CODE_TO_LOCALE_NAME,
 } from "@read-frog/definitions"
 import { useAtom } from "jotai"
-import { i18n } from "#imports"
 import { HelpTooltip } from "@/components/help-tooltip"
 import { MultiLanguageCombobox } from "@/components/multi-language-combobox"
 import { Button } from "@/components/ui/base-ui/button"
@@ -19,8 +18,8 @@ export function SkipLanguages() {
     <div className="py-6 flex flex-col gap-y-4">
       <ConfigCard
         id="skip-languages"
-        title={i18n.t("options.translation.skipLanguages.title")}
-        description={i18n.t("options.translation.skipLanguages.description")}
+        title="基于语言的自动跳过"
+        description="当检测到指定语言时自动跳过段落翻译"
         className="py-0"
       >
         <div className="flex flex-col gap-4">
@@ -40,8 +39,8 @@ function TargetLanguageSkipToggle() {
     <Field orientation="horizontal">
       <FieldContent className="self-center">
         <FieldLabel htmlFor="target-language-skip-toggle">
-          {i18n.t("options.translation.skipLanguages.targetLanguageSkip")}
-          <HelpTooltip>{i18n.t("options.translation.skipLanguages.targetLanguageSkipDescription")}</HelpTooltip>
+          跳过目标语言
+          <HelpTooltip>翻译前预检测段落是否已是目标语言；命中时不发送翻译请求。关闭后仍保留译文与原文相同则不显示的后置保护。</HelpTooltip>
         </FieldLabel>
       </FieldContent>
       <Switch
@@ -75,7 +74,7 @@ function SkipLanguagesSelector() {
               skipLanguages: languages,
             },
           })}
-        buttonLabel={i18n.t("options.translation.skipLanguages.selectLanguages")}
+        buttonLabel="选择语言"
       />
     </div>
   )

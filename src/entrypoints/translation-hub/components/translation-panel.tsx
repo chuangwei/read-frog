@@ -1,6 +1,5 @@
 import { Icon } from "@iconify/react"
 import { useAtomValue, useSetAtom } from "jotai"
-import { i18n } from "#imports"
 import {
   Empty,
   EmptyDescription,
@@ -23,9 +22,9 @@ export function TranslationPanel() {
           <EmptyMedia variant="icon">
             <Icon icon="tabler:language-off" className="size-6" />
           </EmptyMedia>
-          <EmptyTitle>{i18n.t("translationHub.noServicesSelected")}</EmptyTitle>
+          <EmptyTitle>未选择翻译服务</EmptyTitle>
           <EmptyDescription>
-            {i18n.t("translationHub.noServicesDescription")}
+            请在上方选择翻译服务以查看翻译结果。
           </EmptyDescription>
         </EmptyHeader>
       </Empty>

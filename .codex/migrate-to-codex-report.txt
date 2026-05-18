@@ -1,0 +1,32 @@
+Migration inventory:
+  active: instruction files - 1 found
+    - AGENTS.md
+  active: skills - 13 found
+    - adversarial-review
+    - ai-sdk
+    - find-skills
+    - frontend-design
+    - jotai
+    - migration-scripts
+    - react
+    - skills
+    - vercel-composition-patterns
+    - vercel-react-best-practices
+    - web-design-guidelines
+    - webext-core
+    - wxt
+  active: command sources - 5 found
+    provider: source command (5)
+      - add-provider
+      - create-pr
+      - fix-github-issue
+      - prepare-pr
+      - update-ai-sdk-models
+  inactive: subagents - none found
+Migration surfaces:
+  active: AGENTS.md - 1 instruction file(s) found.
+  inactive: skills - Not selected by CLI flags.
+  inactive: MCP config - No settings or MCP config found.
+  inactive: subagents - Not selected by CLI flags.
+Migration report:
+  rewritten: AGENTS.md - Existing Codex instructions already present at AGENTS.md.

@@ -2,7 +2,6 @@ import { Icon } from "@iconify/react/dist/iconify.js"
 import { useMutation, useQuery } from "@tanstack/react-query"
 import { useAtomValue } from "jotai"
 import { toast } from "sonner"
-import { i18n } from "#imports"
 import { Button } from "@/components/ui/base-ui/button"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/base-ui/empty"
 import { ConfigCard } from "@/entrypoints/options/components/config-card"
@@ -22,13 +21,13 @@ export function ConfigBackup() {
   return (
     <ConfigCard
       id="config-backup"
-      title={i18n.t("options.config.backup.title")}
-      description={i18n.t("options.config.backup.description", [MAX_BACKUPS_COUNT])}
+      title="配置备份"
+      description={`如果配置发生变化，每小时会自动创建备份。您可以在这里恢复之前的配置。（最多 ${MAX_BACKUPS_COUNT} 个备份）`}
     >
       <div className="space-y-4">
         {isPending && (
           <div className="text-center text-muted-foreground py-8">
-            {i18n.t("options.config.backup.loading")}
+            正在加载备份...
           </div>
         )}
 
@@ -64,14 +63,14 @@ function Toolbar() {
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ["config-backups"] })
-      toast.success(i18n.t("options.config.backup.backupSuccess"))
+      toast.success("备份创建成功")
     },
   })
   return (
     <div className="flex justify-end">
       <Button disabled={isBackingUp} onClick={() => backupConfig()}>
         <Icon icon="tabler:plus" />
-        {i18n.t("options.config.backup.backupNow")}
+        立即备份
       </Button>
     </div>
   )
@@ -85,7 +84,7 @@ function EmptyState() {
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ["config-backups"] })
-      toast.success(i18n.t("options.config.backup.backupSuccess"))
+      toast.success("备份创建成功")
     },
   })
   return (
@@ -94,14 +93,14 @@ function EmptyState() {
         <EmptyMedia variant="icon">
           <Icon icon="tabler:file-off" />
         </EmptyMedia>
-        <EmptyTitle>{i18n.t("options.config.backup.empty.title")}</EmptyTitle>
+        <EmptyTitle>暂无可用备份</EmptyTitle>
         <EmptyDescription>
-          {i18n.t("options.config.backup.empty.description")}
+          如果配置发生变化，每小时会自动创建备份。
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <Button variant="outline" size="sm" disabled={isBackingUp} onClick={() => backupConfig()}>
-          {i18n.t("options.config.backup.backupNow")}
+          立即备份
         </Button>
       </EmptyContent>
     </Empty>

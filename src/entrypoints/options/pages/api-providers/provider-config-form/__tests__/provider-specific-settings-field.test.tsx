@@ -8,9 +8,6 @@ import { formOpts, useAppForm } from "../form"
 import { ProviderSpecificSettingsField } from "../provider-specific-settings-field"
 
 vi.mock("#imports", () => ({
-  i18n: {
-    t: (key: string) => key,
-  },
 }))
 
 function ProviderSpecificSettingsFieldHarness({
@@ -49,7 +46,7 @@ describe("providerSpecificSettingsField", () => {
   it("renders Bedrock settings from Zod metadata and persists changes", async () => {
     render(<ProviderSpecificSettingsFieldHarness />)
 
-    const regionInput = screen.getByLabelText("options.apiProviders.form.providerSettingLabels.region")
+    const regionInput = screen.getByLabelText("区域")
     expect(regionInput).toHaveValue("us-east-1")
 
     fireEvent.change(regionInput, { target: { value: "us-west-2" } })
@@ -65,7 +62,7 @@ describe("providerSpecificSettingsField", () => {
   it("does not render or write settings for providers without provider-specific schemas", async () => {
     render(<ProviderSpecificSettingsFieldHarness initialConfig={DEFAULT_PROVIDER_CONFIG.openai} />)
 
-    expect(screen.queryByLabelText("options.apiProviders.form.providerSettingLabels.region")).not.toBeInTheDocument()
+    expect(screen.queryByLabelText("区域")).not.toBeInTheDocument()
 
     await act(async () => {
       vi.advanceTimersByTime(500)

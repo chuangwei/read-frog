@@ -1,5 +1,4 @@
 import { Icon } from "@iconify/react"
-import { i18n } from "#imports"
 import { UserAccount } from "@/components/user-account"
 import { openOptionsPage } from "@/utils/navigation"
 import { version } from "../../../package.json"
@@ -51,7 +50,7 @@ function App() {
         >
           <Icon icon="tabler:settings" className="size-4" strokeWidth={1.6} />
           <span className="text-[13px] font-medium">
-            {i18n.t("popup.options")}
+            选项
           </span>
         </button>
         <span className="text-sm text-neutral-500 dark:text-neutral-400">

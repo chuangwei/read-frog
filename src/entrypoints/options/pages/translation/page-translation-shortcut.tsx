@@ -1,5 +1,4 @@
 import { useAtom } from "jotai"
-import { i18n } from "#imports"
 import { ShortcutKeyRecorder } from "@/components/shortcut-key-recorder"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
 import { DEFAULT_AUTO_TRANSLATE_SHORTCUT_KEY } from "@/utils/constants/translate"
@@ -20,7 +19,7 @@ export function PageTranslationShortcut() {
   }
 
   return (
-    <ConfigCard id="page-translation-shortcut" title={i18n.t("options.translation.pageTranslationShortcut.title")} description={i18n.t("options.translation.pageTranslationShortcut.description")}>
+    <ConfigCard id="page-translation-shortcut" title="网页翻译快捷键" description="自定义翻译整个网页的快捷键">
       <ShortcutKeyRecorder shortcutKey={shortcut} onChange={updateShortcut} />
     </ConfigCard>
   )

@@ -1,4 +1,4 @@
-import { i18n } from "#imports"
+import { getChineseText } from "@/utils/chinese-text"
 import { extractAISDKErrorMessage } from "@/utils/error/extract-message"
 
 export interface SelectionToolbarInlineError {
@@ -17,18 +17,18 @@ export function isAbortError(error: unknown) {
 
 function getErrorTitle(kind: SelectionToolbarErrorKind) {
   return kind === "translate"
-    ? i18n.t("translationHub.translationFailed")
-    : i18n.t("options.floatingButtonAndToolbar.selectionToolbar.errors.customActionFailed")
+    ? "翻译失败"
+    : "自定义操作失败"
 }
 
 function getErrorFallbackDescription(kind: SelectionToolbarErrorKind) {
   return kind === "translate"
-    ? i18n.t("translationHub.translationFailedFallback")
-    : i18n.t("options.floatingButtonAndToolbar.selectionToolbar.errors.customActionFailedFallback")
+    ? "翻译失败"
+    : "自定义操作请求失败"
 }
 
 function getPrecheckErrorDescription(code: SelectionToolbarPrecheckErrorCode) {
-  return i18n.t(`options.floatingButtonAndToolbar.selectionToolbar.errors.${code}` as never)
+  return getChineseText(`options.floatingButtonAndToolbar.selectionToolbar.errors.${code}`)
 }
 
 function toErrorDescription(kind: SelectionToolbarErrorKind, error: unknown) {

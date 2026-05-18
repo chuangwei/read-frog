@@ -5,7 +5,6 @@ import {
   LANG_CODE_TO_LOCALE_NAME,
 } from "@read-frog/definitions"
 import { useAtom } from "jotai"
-import { i18n } from "#imports"
 import { MultiLanguageCombobox } from "@/components/multi-language-combobox"
 import { Button } from "@/components/ui/base-ui/button"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
@@ -16,8 +15,8 @@ export function AutoTranslateLanguages() {
     <div className="py-6 flex flex-col gap-y-4">
       <ConfigCard
         id="auto-translate-languages"
-        title={i18n.t("options.translation.autoTranslateLanguages.title")}
-        description={i18n.t("options.translation.autoTranslateLanguages.description")}
+        title="基于语言的自动翻译"
+        description="当检测到指定语言时自动翻译页面内容"
         className="py-0"
       >
         <AutoTranslateLanguagesSelector />
@@ -42,7 +41,7 @@ function AutoTranslateLanguagesSelector() {
               autoTranslateLanguages: languages,
             },
           })}
-        buttonLabel={i18n.t("options.translation.autoTranslateLanguages.selectLanguages")}
+        buttonLabel="选择语言"
       />
     </div>
   )

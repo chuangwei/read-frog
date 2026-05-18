@@ -1,6 +1,5 @@
 import { useAtom, useAtomValue } from "jotai"
 import { useMemo } from "react"
-import { i18n } from "#imports"
 import { HelpTooltip } from "@/components/help-tooltip"
 import ProviderSelector from "@/components/llm-providers/provider-selector"
 import { isTranslateProvider } from "@/types/config/provider"
@@ -19,9 +18,9 @@ export default function TranslateProviderField() {
   return (
     <div className="flex items-center justify-between gap-2">
       <span className="text-[13px] font-medium flex items-center gap-1.5">
-        {i18n.t("translateService.title")}
+        翻译服务
         <HelpTooltip>
-          {i18n.t("translateService.description")}
+          仅用于翻译网页内容
         </HelpTooltip>
       </span>
       <ProviderSelector

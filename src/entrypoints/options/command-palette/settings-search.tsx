@@ -1,7 +1,6 @@
 import { useAtom } from "jotai"
 import { useEffect, useMemo, useRef } from "react"
 import { useLocation, useNavigate } from "react-router"
-import { i18n } from "#imports"
 import {
   Command,
   CommandDialog,
@@ -11,6 +10,7 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/base-ui/command"
+import { getChineseText } from "@/utils/chinese-text"
 import { commandPaletteOpenAtom } from "./atoms"
 import { SEARCH_ITEMS } from "./search-items"
 import {
@@ -19,10 +19,8 @@ import {
   scrollToSectionWhenReady,
 } from "./section-scroll"
 
-type SearchI18nKey = Parameters<typeof i18n.t>[0]
-
 function tSearchKey(key: string) {
-  return i18n.t(key as SearchI18nKey)
+  return getChineseText(key)
 }
 
 export function SettingsSearch() {
@@ -90,13 +88,13 @@ export function SettingsSearch() {
     <CommandDialog
       open={open}
       onOpenChange={setOpen}
-      title={i18n.t("options.commandPalette.placeholder")}
-      description={i18n.t("options.commandPalette.placeholder")}
+      title="搜索设置..."
+      description="搜索设置..."
     >
       <Command>
-        <CommandInput placeholder={i18n.t("options.commandPalette.placeholder")} />
+        <CommandInput placeholder="搜索设置..." />
         <CommandList>
-          <CommandEmpty>{i18n.t("options.commandPalette.noResults")}</CommandEmpty>
+          <CommandEmpty>未找到设置</CommandEmpty>
           {Array.from(groupedItems.entries(), ([pageKey, items]) => (
             <CommandGroup key={pageKey} heading={tSearchKey(pageKey)}>
               {items.map(item => (

@@ -1,6 +1,4 @@
-import type { GeneratedI18nStructure } from "#i18n"
-
-type I18nKey = keyof GeneratedI18nStructure
+type TranslationKey = string
 
 export interface SearchItem {
   sectionId: string
@@ -13,9 +11,9 @@ export interface SearchItem {
 const IS_FIREFOX = import.meta.env.BROWSER === "firefox"
 
 type SearchItemDefinition = Omit<SearchItem, "titleKey" | "descriptionKey" | "pageKey"> & {
-  titleKey: I18nKey
-  descriptionKey?: I18nKey
-  pageKey: I18nKey
+  titleKey: TranslationKey
+  descriptionKey?: TranslationKey
+  pageKey: TranslationKey
 }
 
 const TTS_SEARCH_ITEMS: SearchItemDefinition[] = !IS_FIREFOX

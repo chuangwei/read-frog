@@ -13,7 +13,6 @@ import { useStore } from "@tanstack/react-form"
 import { useQuery } from "@tanstack/react-query"
 import { dequal } from "dequal"
 import { useEffect, useMemo } from "react"
-import { i18n } from "#imports"
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/base-ui/alert"
 import { Button } from "@/components/ui/base-ui/button"
 import {
@@ -31,6 +30,7 @@ import {
 } from "@/components/ui/base-ui/select"
 import { env } from "@/env"
 import { authClient } from "@/utils/auth/auth-client"
+import { getChineseText } from "@/utils/chinese-text"
 import {
   createNotebaseMapping,
   isNotebaseMappingCompatible,
@@ -43,7 +43,6 @@ import { isORPCForbiddenError, useNotebaseBetaStatus } from "@/utils/notebase-be
 import { orpc } from "@/utils/orpc/client"
 import { withForm } from "./form"
 
-type NotebaseI18nKey = Parameters<typeof i18n.t>[0]
 type NotebaseTableItem = CustomTableListOutput[number]
 type NotebaseColumn = CustomTableGetSchemaOutput["columns"][number]
 
@@ -53,7 +52,7 @@ interface SelectItemData<T> {
 }
 
 function t(key: string) {
-  return i18n.t(`options.floatingButtonAndToolbar.selectionToolbar.customActions.form.notebase.${key}` as NotebaseI18nKey)
+  return getChineseText(`options.floatingButtonAndToolbar.selectionToolbar.customActions.form.notebase.${key}`)
 }
 
 function getMappingStatusMessage(status: ReturnType<typeof resolveNotebaseMappings>[number]["status"]) {

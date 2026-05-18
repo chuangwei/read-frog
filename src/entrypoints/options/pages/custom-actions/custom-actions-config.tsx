@@ -1,4 +1,3 @@
-import { i18n } from "#imports"
 import { Badge } from "@/components/ui/base-ui/badge"
 import { ConfigCard } from "../../components/config-card"
 import { EntityEditorLayout } from "../../components/entity-editor-layout"
@@ -11,11 +10,11 @@ export function CustomActionsConfig() {
       id="custom-actions"
       title={(
         <span className="inline-flex items-center gap-2">
-          {i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.title")}
+          自定义 AI 指令
           <Badge variant="secondary" className="text-xs font-medium">Public Beta</Badge>
         </span>
       )}
-      description={i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.description")}
+      description="为划词添加你自己的结构化 AI 操作"
       className="lg:flex-col"
     >
       <EntityEditorLayout list={<CustomActionCardList />} editor={<CustomActionConfigForm />} />

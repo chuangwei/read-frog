@@ -1,6 +1,6 @@
 import { IconSettings } from "@tabler/icons-react"
 import { useAtom, useAtomValue } from "jotai"
-import { browser, i18n } from "#imports"
+import { browser } from "#imports"
 import ProviderIcon from "@/components/provider-icon"
 import { useTheme } from "@/components/providers/theme-provider"
 import { Button } from "@/components/ui/base-ui/button"
@@ -48,25 +48,25 @@ export function TranslationServiceDropdown() {
         onValueChange={setSelectedIds}
       >
         <SelectTrigger className="min-w-52">
-          <SelectValue placeholder={i18n.t("translateService.selectServices")}>
+          <SelectValue placeholder="选择服务">
             {selectedIds.length > 0
               ? (
                   <div className="flex items-center gap-2">
-                    <span>{i18n.t("translateService.translationProviders")}</span>
+                    <span>翻译服务</span>
                     <span className="text-xs bg-primary text-primary-foreground px-1.5 py-0.5 rounded-full">
                       {selectedIds.length}
                     </span>
                   </div>
                 )
               : (
-                  <span className="text-muted-foreground">{i18n.t("translateService.selectServices")}</span>
+                  <span className="text-muted-foreground">选择服务</span>
                 )}
           </SelectValue>
         </SelectTrigger>
         <SelectContent>
           {aiProviders.length > 0 && (
             <SelectGroup>
-              <SelectLabel>{i18n.t("translateService.aiTranslator")}</SelectLabel>
+              <SelectLabel>AI 翻译</SelectLabel>
               {aiProviders.map(({ id, name, provider }) => (
                 <SelectItem key={id} value={id}>
                   <ProviderIcon logo={PROVIDER_ITEMS[provider].logo(theme)} name={name} size="sm" />
@@ -76,7 +76,7 @@ export function TranslationServiceDropdown() {
           )}
           {(nonAPIProviders.length > 0 || pureAPIProviders.length > 0) && (
             <SelectGroup>
-              <SelectLabel>{i18n.t("translateService.normalTranslator")}</SelectLabel>
+              <SelectLabel>普通翻译</SelectLabel>
               {nonAPIProviders.map(({ id, name, provider }) => (
                 <SelectItem key={id} value={id}>
                   <ProviderIcon logo={PROVIDER_ITEMS[provider].logo(theme)} name={name} size="sm" />
@@ -92,7 +92,7 @@ export function TranslationServiceDropdown() {
         </SelectContent>
       </Select>
 
-      <Button variant="outline" size="icon" onClick={handleConfigureAPI} title={i18n.t("translateService.configureAPI")}>
+      <Button variant="outline" size="icon" onClick={handleConfigureAPI} title="配置 API">
         <IconSettings />
       </Button>
     </div>

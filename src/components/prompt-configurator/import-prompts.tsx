@@ -3,7 +3,6 @@ import { Icon } from "@iconify/react/dist/iconify.js"
 import { useAtom } from "jotai"
 import { useId } from "react"
 import { toast } from "sonner"
-import { i18n } from "#imports"
 import { Button } from "@/components/ui/base-ui/button"
 import { Input } from "@/components/ui/base-ui/input"
 import { Label } from "@/components/ui/base-ui/label"
@@ -38,7 +37,7 @@ export function ImportPrompts() {
         return
       const promptConfig = await analysisJSONFile(files[0])
       injectPrompts(promptConfig)
-      toast.success(`${i18n.t("options.translation.personalizedPrompts.importSuccess")} !`)
+      toast.success(`${"导入成功"} !`)
     }
     catch (error) {
       if (error instanceof Error) {
@@ -58,7 +57,7 @@ export function ImportPrompts() {
     <Button variant="outline" className="p-0">
       <Label htmlFor={inputId} className="w-full px-3">
         <Icon icon="tabler:file-import" className="size-4" />
-        {i18n.t("options.translation.personalizedPrompts.import")}
+        导入
       </Label>
       <Input
         type="file"

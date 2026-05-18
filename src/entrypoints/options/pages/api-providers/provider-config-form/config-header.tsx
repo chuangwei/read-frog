@@ -1,5 +1,4 @@
 import type { APIProviderTypes } from "@/types/config/provider"
-import { i18n } from "#imports"
 import ProviderIcon from "@/components/provider-icon"
 import { useTheme } from "@/components/providers/theme-provider"
 import { env } from "@/env"
@@ -22,7 +21,7 @@ export function ConfigHeader({ providerType }: { providerType: APIProviderTypes 
       </a>
       {tutorialUrl && (
         <a href={tutorialUrl} className="text-xs text-link hover:opacity-90" target="_blank" rel="noreferrer">
-          {i18n.t("options.apiProviders.howToConfigure")}
+          如何配置?
         </a>
       )}
     </div>

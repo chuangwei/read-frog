@@ -2,7 +2,6 @@ import type { SubtitlesFontFamily, SubtitleTextStyle } from "@/types/config/subt
 import { deepmerge } from "deepmerge-ts"
 import { useAtom } from "jotai"
 import { useEffect, useState } from "react"
-import { i18n } from "#imports"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/base-ui/field"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/base-ui/select"
 import { Slider } from "@/components/ui/base-ui/slider"
@@ -48,7 +47,7 @@ export function SubtitlesTextStyleForm({ type }: SubtitlesTextStyleFormProps) {
     <FieldGroup>
       <Field className={FIELD_ROW_CLASS_NAME}>
         <div className={FIELD_ROW_CONTENT_CLASS_NAME}>
-          <FieldLabel className={FIELD_LABEL_CLASS_NAME}>{i18n.t("options.videoSubtitles.style.fontFamily")}</FieldLabel>
+          <FieldLabel className={FIELD_LABEL_CLASS_NAME}>字体</FieldLabel>
           <div className="min-w-0 @xs/field-group:min-w-0">
             <Select
               value={textStyle.fontFamily}
@@ -78,7 +77,7 @@ export function SubtitlesTextStyleForm({ type }: SubtitlesTextStyleFormProps) {
 
       <Field className={FIELD_ROW_CLASS_NAME}>
         <div className={FIELD_ROW_CONTENT_CLASS_NAME}>
-          <FieldLabel className={FIELD_LABEL_CLASS_NAME}>{i18n.t("options.videoSubtitles.style.fontScale")}</FieldLabel>
+          <FieldLabel className={FIELD_LABEL_CLASS_NAME}>字体大小</FieldLabel>
           <div className="flex min-w-0 items-center gap-2">
             <Slider
               min={MIN_FONT_SCALE}
@@ -99,7 +98,7 @@ export function SubtitlesTextStyleForm({ type }: SubtitlesTextStyleFormProps) {
 
       <Field className={FIELD_ROW_CLASS_NAME}>
         <div className={FIELD_ROW_CONTENT_CLASS_NAME}>
-          <FieldLabel className={FIELD_LABEL_CLASS_NAME}>{i18n.t("options.videoSubtitles.style.fontWeight")}</FieldLabel>
+          <FieldLabel className={FIELD_LABEL_CLASS_NAME}>字体粗细</FieldLabel>
           <div className="flex min-w-0 items-center gap-2">
             <Slider
               min={MIN_FONT_WEIGHT}
@@ -117,7 +116,7 @@ export function SubtitlesTextStyleForm({ type }: SubtitlesTextStyleFormProps) {
 
       <Field className={FIELD_ROW_CLASS_NAME}>
         <div className={FIELD_ROW_CONTENT_CLASS_NAME}>
-          <FieldLabel className={FIELD_LABEL_CLASS_NAME}>{i18n.t("options.videoSubtitles.style.color")}</FieldLabel>
+          <FieldLabel className={FIELD_LABEL_CLASS_NAME}>颜色</FieldLabel>
           <div className="flex min-w-0 @xs/field-group:justify-end">
             <input
               type="color"

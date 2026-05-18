@@ -8,7 +8,6 @@ import {
 } from "@read-frog/definitions"
 import { useAtom } from "jotai"
 import { Activity } from "react"
-import { i18n } from "#imports"
 import { Checkbox } from "@/components/ui/base-ui/checkbox"
 import { Label } from "@/components/ui/base-ui/label"
 import {
@@ -65,14 +64,14 @@ export function InputTranslationLanguages() {
 
   const getDisplayLabel = (value: InputTranslationLang) => {
     if (value === "sourceCode") {
-      const label = i18n.t("options.inputTranslation.languages.sourceCode")
+      const label = "网页源语言"
       if (language.sourceCode === "auto") {
         return `${label} (auto)`
       }
       return `${label} (${langCodeLabel(language.sourceCode)})`
     }
     if (value === "targetCode") {
-      const label = i18n.t("options.inputTranslation.languages.targetCode")
+      const label = "翻译目标语言"
       return `${label} (${langCodeLabel(language.targetCode)})`
     }
     return langCodeLabel(value)
@@ -93,8 +92,8 @@ export function InputTranslationLanguages() {
   return (
     <ConfigCard
       id="input-translation-languages"
-      title={i18n.t("options.inputTranslation.languages.title")}
-      description={i18n.t("options.inputTranslation.languages.description")}
+      title="翻译语言"
+      description="选择输入翻译的源语言和目标语言"
     >
       <div className="flex flex-col gap-4 min-w-0 w-full">
         <div className="flex flex-col items-end gap-1 min-w-0 w-full">
@@ -133,7 +132,7 @@ export function InputTranslationLanguages() {
             onCheckedChange={handleEnableCycleChange}
           />
           <Label htmlFor="enable-cycle" className="text-sm font-normal cursor-pointer">
-            {i18n.t("options.inputTranslation.languages.enableCycle")}
+            每次翻译时交换方向
           </Label>
         </div>
       </div>

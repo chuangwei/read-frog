@@ -1,6 +1,5 @@
 import { deepmerge } from "deepmerge-ts"
 import { useAtom } from "jotai"
-import { i18n } from "#imports"
 import { Field, FieldContent, FieldLabel } from "@/components/ui/base-ui/field"
 import {
   Select,
@@ -12,6 +11,7 @@ import {
 } from "@/components/ui/base-ui/select"
 import { Switch } from "@/components/ui/base-ui/switch"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
+import { getChineseText } from "@/utils/chinese-text"
 import { HOTKEY_ICONS, HOTKEYS } from "@/utils/constants/hotkeys"
 import { ConfigCard } from "../../components/config-card"
 
@@ -23,14 +23,14 @@ export function NodeTranslationHotkey() {
   return (
     <ConfigCard
       id="node-translation-hotkey"
-      title={i18n.t("options.translation.nodeTranslationHotkey.title")}
-      description={i18n.t("options.translation.nodeTranslationHotkey.description")}
+      title="悬停或长按翻译快捷键"
+      description="自定义悬停翻译的修饰键，或使用鼠标长按翻译段落"
     >
       <div className="flex flex-col gap-4">
         <Field orientation="horizontal">
           <FieldContent className="self-center">
             <FieldLabel htmlFor="node-translation-hotkey-toggle">
-              {i18n.t("options.translation.nodeTranslationHotkey.enable")}
+              启用
             </FieldLabel>
           </FieldContent>
           <Switch
@@ -58,7 +58,7 @@ export function NodeTranslationHotkey() {
             <SelectValue render={<span />}>
               {HOTKEY_ICONS[translateConfig.node.hotkey]}
               {" "}
-              {i18n.t(`hotkey.${translateConfig.node.hotkey}`)}
+              {getChineseText(`hotkey.${translateConfig.node.hotkey}`)}
             </SelectValue>
           </SelectTrigger>
           <SelectContent>
@@ -67,7 +67,7 @@ export function NodeTranslationHotkey() {
                 <SelectItem key={item} value={item}>
                   {HOTKEY_ICONS[item]}
                   {" "}
-                  {i18n.t(`hotkey.${item}`)}
+                  {getChineseText(`hotkey.${item}`)}
                 </SelectItem>
               ))}
             </SelectGroup>

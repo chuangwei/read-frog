@@ -1,7 +1,6 @@
 import type { TranslatePromptObj } from "@/types/config/translate"
 import { useAtom, useAtomValue } from "jotai"
 import { Activity, useId } from "react"
-import { i18n } from "#imports"
 import { Badge } from "@/components/ui/base-ui/badge"
 import {
   Card,
@@ -38,7 +37,7 @@ export function PromptGrid({
   // Construct virtual default prompt object from code constant
   const defaultPrompt: TranslatePromptObj = {
     id: DEFAULT_TRANSLATE_PROMPT_ID,
-    name: i18n.t("options.translation.personalizedPrompts.default"),
+    name: "通用",
     systemPrompt: DEFAULT_TRANSLATE_SYSTEM_PROMPT,
     prompt: DEFAULT_TRANSLATE_PROMPT,
   }
@@ -64,7 +63,7 @@ export function PromptGrid({
 
   return (
     <div
-      aria-label={i18n.t("options.translation.personalizedPrompts.title")}
+      aria-label="个性化 Prompt"
       className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 max-h-96 overflow-auto p-2 select-none"
     >
       {
@@ -111,7 +110,7 @@ export function PromptGrid({
                     </Label>
                     <Activity mode={isActive ? "visible" : "hidden"}>
                       <Badge className="bg-primary">
-                        {i18n.t("options.translation.personalizedPrompts.current")}
+                        正在使用
                       </Badge>
                     </Activity>
                   </div>

@@ -8,9 +8,6 @@ import { formOpts, useAppForm } from "../form"
 import { TranslateModelSelector } from "../translate-model-selector"
 
 vi.mock("#imports", () => ({
-  i18n: {
-    t: (key: string) => key,
-  },
 }))
 
 vi.mock("../components/provider-options-recommendation-trigger", () => ({

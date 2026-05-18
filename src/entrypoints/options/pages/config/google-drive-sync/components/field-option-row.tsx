@@ -1,5 +1,5 @@
 import { Icon } from "@iconify/react"
-import { i18n } from "#imports"
+import { getChineseText } from "@/utils/chinese-text"
 import { cn } from "@/utils/styles/utils"
 import { formatValue } from "./utils"
 
@@ -50,7 +50,7 @@ export function FieldOptionRow({ type, value, isSelected, fieldKey, showFieldKey
     >
       <div className="flex items-center">
         <span className={cn("px-2 py-0.5 rounded mr-2 shrink-0", text, badge)}>
-          {i18n.t(label)}
+          {getChineseText(label)}
         </span>
         {showFieldKey && (
           <>

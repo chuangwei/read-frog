@@ -1,11 +1,10 @@
-import type { GeneratedI18nStructure } from "#i18n"
 import type { SelectionToolbarCustomAction } from "@/types/config/selection-toolbar"
-import { i18n } from "#imports"
+import { getChineseText } from "@/utils/chinese-text"
 import { getRandomUUID } from "@/utils/crypto-polyfill"
 import { createOutputSchemaField } from "./custom-action"
 
 const T_PREFIX = "options.floatingButtonAndToolbar.selectionToolbar.customActions.templates"
-type I18nKey = keyof GeneratedI18nStructure
+type TranslationKey = string
 
 export interface CustomActionTemplate {
   id: string
@@ -16,8 +15,8 @@ export interface CustomActionTemplate {
 }
 
 type CustomActionTemplateDefinition = Omit<CustomActionTemplate, "nameKey" | "descriptionKey"> & {
-  nameKey: I18nKey
-  descriptionKey: I18nKey
+  nameKey: TranslationKey
+  descriptionKey: TranslationKey
 }
 
 export const CUSTOM_ACTION_TEMPLATES: CustomActionTemplate[] = [
@@ -28,20 +27,20 @@ export const CUSTOM_ACTION_TEMPLATES: CustomActionTemplate[] = [
     icon: "tabler:book-2",
     createAction: (providerId: string): SelectionToolbarCustomAction => ({
       id: getRandomUUID(),
-      name: i18n.t(`${T_PREFIX}.dictionary.name`),
+      name: getChineseText(`${T_PREFIX}.dictionary.name`),
       enabled: true,
       icon: "tabler:book-2",
       providerId,
-      systemPrompt: i18n.t(`${T_PREFIX}.dictionary.systemPrompt`),
-      prompt: i18n.t(`${T_PREFIX}.dictionary.prompt`),
+      systemPrompt: getChineseText(`${T_PREFIX}.dictionary.systemPrompt`),
+      prompt: getChineseText(`${T_PREFIX}.dictionary.prompt`),
       outputSchema: [
-        createOutputSchemaField(i18n.t(`${T_PREFIX}.dictionary.fieldTerm`), "string", i18n.t(`${T_PREFIX}.dictionary.fieldTermDescription`), "dictionary-term", true),
-        createOutputSchemaField(i18n.t(`${T_PREFIX}.dictionary.fieldPhonetic`), "string", i18n.t(`${T_PREFIX}.dictionary.fieldPhoneticDescription`), "dictionary-phonetic"),
-        createOutputSchemaField(i18n.t(`${T_PREFIX}.dictionary.fieldPartOfSpeech`), "string", i18n.t(`${T_PREFIX}.dictionary.fieldPartOfSpeechDescription`), "dictionary-part-of-speech"),
-        createOutputSchemaField(i18n.t(`${T_PREFIX}.dictionary.fieldDefinition`), "string", i18n.t(`${T_PREFIX}.dictionary.fieldDefinitionDescription`), "dictionary-definition"),
-        createOutputSchemaField(i18n.t(`${T_PREFIX}.dictionary.fieldParagraphs`), "string", i18n.t(`${T_PREFIX}.dictionary.fieldParagraphsDescription`), "dictionary-context", true),
-        createOutputSchemaField(i18n.t(`${T_PREFIX}.dictionary.fieldParagraphsTranslation`), "string", i18n.t(`${T_PREFIX}.dictionary.fieldParagraphsTranslationDescription`), "dictionary-context-translation"),
-        createOutputSchemaField(i18n.t(`${T_PREFIX}.dictionary.fieldDifficulty`), "string", i18n.t(`${T_PREFIX}.dictionary.fieldDifficultyDescription`), "dictionary-difficulty"),
+        createOutputSchemaField(getChineseText(`${T_PREFIX}.dictionary.fieldTerm`), "string", getChineseText(`${T_PREFIX}.dictionary.fieldTermDescription`), "dictionary-term", true),
+        createOutputSchemaField(getChineseText(`${T_PREFIX}.dictionary.fieldPhonetic`), "string", getChineseText(`${T_PREFIX}.dictionary.fieldPhoneticDescription`), "dictionary-phonetic"),
+        createOutputSchemaField(getChineseText(`${T_PREFIX}.dictionary.fieldPartOfSpeech`), "string", getChineseText(`${T_PREFIX}.dictionary.fieldPartOfSpeechDescription`), "dictionary-part-of-speech"),
+        createOutputSchemaField(getChineseText(`${T_PREFIX}.dictionary.fieldDefinition`), "string", getChineseText(`${T_PREFIX}.dictionary.fieldDefinitionDescription`), "dictionary-definition"),
+        createOutputSchemaField(getChineseText(`${T_PREFIX}.dictionary.fieldParagraphs`), "string", getChineseText(`${T_PREFIX}.dictionary.fieldParagraphsDescription`), "dictionary-context", true),
+        createOutputSchemaField(getChineseText(`${T_PREFIX}.dictionary.fieldParagraphsTranslation`), "string", getChineseText(`${T_PREFIX}.dictionary.fieldParagraphsTranslationDescription`), "dictionary-context-translation"),
+        createOutputSchemaField(getChineseText(`${T_PREFIX}.dictionary.fieldDifficulty`), "string", getChineseText(`${T_PREFIX}.dictionary.fieldDifficultyDescription`), "dictionary-difficulty"),
       ],
     }),
   },
@@ -52,15 +51,15 @@ export const CUSTOM_ACTION_TEMPLATES: CustomActionTemplate[] = [
     icon: "tabler:pencil-check",
     createAction: (providerId: string): SelectionToolbarCustomAction => ({
       id: getRandomUUID(),
-      name: i18n.t(`${T_PREFIX}.improveWriting.name`),
+      name: getChineseText(`${T_PREFIX}.improveWriting.name`),
       enabled: true,
       icon: "tabler:pencil-check",
       providerId,
-      systemPrompt: i18n.t(`${T_PREFIX}.improveWriting.systemPrompt`),
-      prompt: i18n.t(`${T_PREFIX}.improveWriting.prompt`),
+      systemPrompt: getChineseText(`${T_PREFIX}.improveWriting.systemPrompt`),
+      prompt: getChineseText(`${T_PREFIX}.improveWriting.prompt`),
       outputSchema: [
-        createOutputSchemaField(i18n.t(`${T_PREFIX}.improveWriting.fieldErrorAnalysis`), "string", i18n.t(`${T_PREFIX}.improveWriting.fieldErrorAnalysisDescription`)),
-        createOutputSchemaField(i18n.t(`${T_PREFIX}.improveWriting.fieldImprovedVersion`), "string", i18n.t(`${T_PREFIX}.improveWriting.fieldImprovedVersionDescription`)),
+        createOutputSchemaField(getChineseText(`${T_PREFIX}.improveWriting.fieldErrorAnalysis`), "string", getChineseText(`${T_PREFIX}.improveWriting.fieldErrorAnalysisDescription`)),
+        createOutputSchemaField(getChineseText(`${T_PREFIX}.improveWriting.fieldImprovedVersion`), "string", getChineseText(`${T_PREFIX}.improveWriting.fieldImprovedVersionDescription`)),
       ],
     }),
   },
@@ -71,14 +70,14 @@ export const CUSTOM_ACTION_TEMPLATES: CustomActionTemplate[] = [
     icon: "tabler:sparkles",
     createAction: (providerId: string): SelectionToolbarCustomAction => ({
       id: getRandomUUID(),
-      name: i18n.t(`${T_PREFIX}.blank.name`),
+      name: getChineseText(`${T_PREFIX}.blank.name`),
       enabled: true,
       icon: "tabler:sparkles",
       providerId,
       systemPrompt: "",
       prompt: "",
       outputSchema: [
-        createOutputSchemaField(i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.form.defaultFieldName")),
+        createOutputSchemaField("结果"),
       ],
     }),
   },

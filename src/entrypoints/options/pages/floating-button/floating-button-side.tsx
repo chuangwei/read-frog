@@ -1,6 +1,5 @@
 import type { FloatingButtonSide as FloatingButtonSideValue } from "@/types/config/floating-button"
 import { useAtom } from "jotai"
-import { i18n } from "#imports"
 import {
   Select,
   SelectContent,
@@ -14,8 +13,8 @@ import { configFieldsAtomMap } from "@/utils/atoms/config"
 import { ConfigCard } from "../../components/config-card"
 
 const items = [
-  { value: "right", label: i18n.t("options.floatingButtonAndToolbar.floatingButton.side.right") },
-  { value: "left", label: i18n.t("options.floatingButtonAndToolbar.floatingButton.side.left") },
+  { value: "right", label: "右侧" },
+  { value: "left", label: "左侧" },
 ] satisfies Array<{ value: FloatingButtonSideValue, label: string }>
 
 export function FloatingButtonSide() {
@@ -26,8 +25,8 @@ export function FloatingButtonSide() {
   return (
     <ConfigCard
       id="floating-button-side"
-      title={i18n.t("options.floatingButtonAndToolbar.floatingButton.side.title")}
-      description={i18n.t("options.floatingButtonAndToolbar.floatingButton.side.description")}
+      title="按钮位置"
+      description="选择悬浮按钮停靠在页面的哪一侧"
     >
       <div className="w-full flex justify-end">
         <Select

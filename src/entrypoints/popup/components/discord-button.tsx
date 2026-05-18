@@ -1,5 +1,4 @@
 import { Icon } from "@iconify/react"
-import { i18n } from "#imports"
 import { Button } from "@/components/ui/base-ui/button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/base-ui/tooltip"
 
@@ -18,7 +17,7 @@ export function DiscordButton() {
         <Icon icon="logos:discord-icon" />
       </TooltipTrigger>
       <TooltipContent className="max-w-[200px] text-wrap">
-        {i18n.t("popup.discord.tooltip")}
+        加入 Discord 与开发者交流，抢先体验新功能
       </TooltipContent>
     </Tooltip>
   )

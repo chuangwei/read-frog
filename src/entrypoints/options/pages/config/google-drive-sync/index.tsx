@@ -2,7 +2,6 @@ import { Icon } from "@iconify/react"
 import { useAtomValue, useSetAtom } from "jotai"
 import { Activity, useState } from "react"
 import { toast } from "sonner"
-import { i18n } from "#imports"
 import { Button } from "@/components/ui/base-ui/button"
 import { useGoogleDriveAuth } from "@/hooks/use-google-drive-auth"
 import { resolutionsAtom, unresolvedConfigsAtom } from "@/utils/atoms/google-drive-sync"
@@ -32,16 +31,16 @@ export function GoogleDriveSyncCard() {
     }
     else if (result.status === "success") {
       const messages = {
-        "uploaded": i18n.t("options.config.sync.googleDrive.syncSuccess.uploaded"),
-        "downloaded": i18n.t("options.config.sync.googleDrive.syncSuccess.downloaded"),
-        "same-changes": i18n.t("options.config.sync.googleDrive.syncSuccess.sameChanges"),
-        "no-change": i18n.t("options.config.sync.googleDrive.syncSuccess.noChange"),
+        "uploaded": "本地配置已上传至云端",
+        "downloaded": "已应用远程配置",
+        "same-changes": "本地和远程修改一致，已同步",
+        "no-change": "已是最新状态",
       } as const
       toast.success(messages[result.action])
     }
     else {
       logger.error("Google Drive sync error", result.error)
-      toast.error(i18n.t("options.config.sync.googleDrive.syncError"), {
+      toast.error("同步失败，请重试", {
         description: result.error.message,
       })
     }
@@ -52,17 +51,17 @@ export function GoogleDriveSyncCard() {
   const handleLogout = async () => {
     await clearAccessToken()
     void invalidateAuthData()
-    toast.success(i18n.t("options.config.sync.googleDrive.logoutSuccess"))
+    toast.success("已登出 Google 账号")
   }
 
   const handleDialogClose = (success: boolean) => {
     setIsOpen(false)
     setResolutions({})
     if (success) {
-      toast.success(i18n.t("options.config.sync.googleDrive.syncSuccess.unresolved"))
+      toast.success("冲突已解决并同步至本地和云端")
     }
     else {
-      toast.error(i18n.t("options.config.sync.googleDrive.syncError"))
+      toast.error("同步失败，请重试")
     }
   }
 
@@ -74,10 +73,10 @@ export function GoogleDriveSyncCard() {
     <>
       <ConfigCard
         id="google-drive-sync"
-        title={i18n.t("options.config.sync.googleDrive.title")}
+        title="Google Drive 云端同步"
         description={(
           <div className="flex flex-col gap-2">
-            {i18n.t("options.config.sync.googleDrive.description")}
+            远端配置较新时下载，本地配置较新时上传
             <Activity mode={authData?.isAuthenticated ? "visible" : "hidden"}>
               <div className="flex items-center gap-2 text-sm">
                 {authData?.userInfo?.picture && (
@@ -98,13 +97,13 @@ export function GoogleDriveSyncCard() {
               >
                 <Icon icon="logos:google-drive" className="size-4" />
                 {isSyncing
-                  ? i18n.t("options.config.sync.googleDrive.syncing")
-                  : i18n.t("options.config.sync.googleDrive.sync")}
+                  ? "同步中..."
+                  : "同步到 Google Drive"}
               </Button>
             </div>
             <Activity mode={lastSyncTime ? "visible" : "hidden"}>
               <span className="text-xs text-muted-foreground">
-                {i18n.t("options.config.sync.googleDrive.lastSyncTime")}
+                最后同步时间
                 :
                 {" "}
                 {lastSyncTime && formatLastSyncTime(lastSyncTime)}
@@ -113,7 +112,7 @@ export function GoogleDriveSyncCard() {
           </div>
           <Activity mode={authData?.isAuthenticated ? "visible" : "hidden"}>
             <Button variant="outline" onClick={handleLogout}>
-              {i18n.t("options.config.sync.googleDrive.logout")}
+              登出账号
             </Button>
           </Activity>
         </div>

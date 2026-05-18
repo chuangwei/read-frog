@@ -1,7 +1,6 @@
 import { Icon } from "@iconify/react"
 import { useAtom, useSetAtom } from "jotai"
 import { Activity } from "react"
-import { i18n } from "#imports"
 import { Button } from "@/components/ui/base-ui/button"
 import { ConfigurePrompt } from "./configure-prompt"
 import { usePromptAtoms } from "./context"
@@ -37,7 +36,7 @@ export function PromptList() {
             }}
           >
             <Icon icon="tabler:x" className="size-4" />
-            {i18n.t("options.translation.personalizedPrompts.exportPrompt.cancel")}
+            取消
           </Button>
           <ExportPrompts />
         </Activity>
@@ -49,7 +48,7 @@ export function PromptList() {
             disabled={patterns.length === 0}
           >
             <Icon icon="tabler:file-import" className="size-4" />
-            {i18n.t("options.translation.personalizedPrompts.export")}
+            导出
           </Button>
           <ConfigurePrompt />
         </Activity>

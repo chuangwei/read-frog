@@ -1,7 +1,6 @@
 import type { BatchQueueConfig } from "@/types/config/translate"
 import { useAtom } from "jotai"
 import { toast } from "sonner"
-import { i18n } from "#imports"
 import { HelpTooltip } from "@/components/help-tooltip"
 import { Field, FieldContent, FieldGroup, FieldLabel } from "@/components/ui/base-ui/field"
 import { Input } from "@/components/ui/base-ui/input"
@@ -17,8 +16,8 @@ export function SubtitlesRequestBatch() {
   return (
     <ConfigCard
       id="subtitles-request-batch"
-      title={i18n.t("options.videoSubtitles.batchQueueConfig.title")}
-      description={i18n.t("options.videoSubtitles.batchQueueConfig.description")}
+      title="字幕批量翻译"
+      description="配置批量翻译时的字符数限制和最大段落数量（仅对大语言模型翻译有效）"
     >
       <FieldGroup>
         <SubtitlesBatchNumberSelector property="maxCharactersPerBatch" />
@@ -30,12 +29,12 @@ export function SubtitlesRequestBatch() {
 
 const propertyInfo = {
   maxCharactersPerBatch: {
-    label: i18n.t("options.videoSubtitles.batchQueueConfig.maxCharactersPerBatch.title"),
-    description: i18n.t("options.videoSubtitles.batchQueueConfig.maxCharactersPerBatch.description"),
+    label: "最大字符数",
+    description: "每个批量请求允许的最大字符数，用于控制单次翻译的内容量",
   },
   maxItemsPerBatch: {
-    label: i18n.t("options.videoSubtitles.batchQueueConfig.maxItemsPerBatch.title"),
-    description: i18n.t("options.videoSubtitles.batchQueueConfig.maxItemsPerBatch.description"),
+    label: "最大段落数",
+    description: "每个批量翻译的最大段落数，用于控制单次翻译的内容量",
   },
 }
 

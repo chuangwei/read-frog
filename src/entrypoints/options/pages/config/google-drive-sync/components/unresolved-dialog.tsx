@@ -2,7 +2,6 @@ import { Icon } from "@iconify/react"
 import { useAtomValue, useSetAtom } from "jotai"
 import { Activity, useMemo, useState } from "react"
 import { toast } from "sonner"
-import { i18n } from "#imports"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/base-ui/alert"
 import {
   AlertDialog,
@@ -98,10 +97,10 @@ function DialogContent({ onResolved, onCancelled }: DialogContentProps) {
       <AlertDialogHeader>
         <AlertDialogTitle className="flex items-center gap-2">
           <Icon icon="mdi:alert" className="size-5 text-yellow-500" />
-          {i18n.t("options.config.sync.googleDrive.unresolved.title")}
+          配置同步解决
         </AlertDialogTitle>
         <AlertDialogDescription>
-          {i18n.t("options.config.sync.googleDrive.unresolved.description")}
+          本地与云端配置存在差异，请选择每个字段要保留的版本。
         </AlertDialogDescription>
       </AlertDialogHeader>
 
@@ -113,19 +112,19 @@ function DialogContent({ onResolved, onCancelled }: DialogContentProps) {
                 ? (
                     <span className="flex items-center gap-1 text-red-600 dark:text-red-400">
                       <Icon icon="tabler:alert-circle-filled" className="size-4" />
-                      {i18n.t("options.config.sync.googleDrive.unresolved.configInvalid")}
+                      配置无效
                     </span>
                   )
                 : (
                     <span className="flex items-center gap-1 text-green-600 dark:text-green-400">
                       <Icon icon="tabler:circle-check-filled" className="size-4" />
-                      {i18n.t("options.config.sync.googleDrive.unresolved.configValid")}
+                      配置有效
                     </span>
                   ))
             : (
                 <span className="flex items-center gap-1 text-gray-600 dark:text-gray-400">
                   <Icon icon="tabler:circle-dashed-check" className="size-4" />
-                  {i18n.t("options.config.sync.googleDrive.unresolved.resolveToContinue")}
+                  解决冲突后继续
                 </span>
               )}
         </div>
@@ -137,7 +136,7 @@ function DialogContent({ onResolved, onCancelled }: DialogContentProps) {
             disabled={isConfirming}
           >
             <Icon icon="mdi:check-all" className="size-4 mr-1 text-green-600 dark:text-green-400" />
-            {i18n.t("options.config.sync.googleDrive.unresolved.useAllLocal")}
+            全选本地
           </Button>
           <Button
             size="sm"
@@ -146,7 +145,7 @@ function DialogContent({ onResolved, onCancelled }: DialogContentProps) {
             disabled={isConfirming}
           >
             <Icon icon="mdi:check-all" className="size-4 mr-1 text-blue-600 dark:text-blue-400" />
-            {i18n.t("options.config.sync.googleDrive.unresolved.useAllRemote")}
+            全选远端
           </Button>
         </div>
       </div>
@@ -156,10 +155,10 @@ function DialogContent({ onResolved, onCancelled }: DialogContentProps) {
         <Alert variant="destructive">
           <Icon icon="tabler:alert-circle-filled" className="size-4" />
           <AlertTitle>
-            {i18n.t("options.config.sync.googleDrive.unresolved.validationAlert.title")}
+            合并后的配置存在验证错误
           </AlertTitle>
           <AlertDescription>
-            <p>{i18n.t("options.config.sync.googleDrive.unresolved.validationAlert.description")}</p>
+            <p>请调整下方差异以修复：</p>
             <ul className="list-disc list-inside text-xs">
               {status.validationError.issues.slice(0, 5).map(issue => (
                 <li key={`${issue.path.join(".")}-${issue.message}`}>
@@ -170,9 +169,7 @@ function DialogContent({ onResolved, onCancelled }: DialogContentProps) {
               ))}
               {status.validationError.issues.length > 5 && (
                 <li>
-                  {i18n.t("options.config.sync.googleDrive.unresolved.moreErrors", [
-                    status.validationError.issues.length - 5,
-                  ])}
+                  {`...还有 ${status.validationError.issues.length - 5} 个错误`}
                 </li>
               )}
             </ul>
@@ -188,7 +185,7 @@ function DialogContent({ onResolved, onCancelled }: DialogContentProps) {
 
       <AlertDialogFooter>
         <AlertDialogCancel disabled={isConfirming} onClick={handleCancel}>
-          {i18n.t("options.config.sync.googleDrive.unresolved.cancel")}
+          取消
         </AlertDialogCancel>
         <AlertDialogAction
           disabled={!canConfirm}
@@ -198,8 +195,8 @@ function DialogContent({ onResolved, onCancelled }: DialogContentProps) {
           }}
         >
           {isConfirming
-            ? i18n.t("options.config.sync.googleDrive.syncing")
-            : i18n.t("options.config.sync.googleDrive.unresolved.confirm")}
+            ? "同步中..."
+            : "确认同步"}
         </AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>
@@ -218,20 +215,17 @@ function MergeConfigView() {
       <div className="px-4 py-2 flex items-center gap-4 text-xs border-b bg-muted">
         {status.conflictCount > 0 && (
           <span className="text-zinc-700 dark:text-zinc-300">
-            {i18n.t("options.config.sync.googleDrive.unresolved.progress", [
-              status.allResolved ? status.conflictCount : status.resolvedCount,
-              status.conflictCount,
-            ])}
+            {`已解决 ${status.allResolved ? status.conflictCount : status.resolvedCount}/${status.conflictCount} 个更改`}
           </span>
         )}
         <div className="flex items-center gap-4 ml-auto text-zinc-600 dark:text-zinc-400">
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-green-500" />
-            <span>{i18n.t("options.config.sync.googleDrive.unresolved.localValue")}</span>
+            <span>本地值</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-blue-500" />
-            <span>{i18n.t("options.config.sync.googleDrive.unresolved.remoteValue")}</span>
+            <span>远端值</span>
           </div>
         </div>
       </div>

@@ -2,10 +2,10 @@ import type { TranslationNodeStylePreset } from "@/types/config/translate"
 import { deepmerge } from "deepmerge-ts"
 import { useAtom } from "jotai"
 import { Activity } from "react"
-import { i18n } from "#imports"
 import { Field, FieldLabel } from "@/components/ui/base-ui/field"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/base-ui/select"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
+import { getChineseText } from "@/utils/chinese-text"
 import { TRANSLATION_NODE_STYLE } from "@/utils/constants/translation-node-style"
 
 export function PresetStyleSelector() {
@@ -16,7 +16,7 @@ export function PresetStyleSelector() {
     <Activity mode={!translationNodeStyle.isCustom ? "visible" : "hidden"}>
       <Field>
         <FieldLabel htmlFor="preset-style-selector">
-          {i18n.t("options.translation.translationStyle.presetStyle")}
+          预设样式
         </FieldLabel>
         <Select
           value={translationNodeStyle.preset}
@@ -32,14 +32,14 @@ export function PresetStyleSelector() {
         >
           <SelectTrigger id="preset-style-selector" className="w-40">
             <SelectValue>
-              {i18n.t(`options.translation.translationStyle.style.${translationNodeStyle.preset}`)}
+              {getChineseText(`options.translation.translationStyle.style.${translationNodeStyle.preset}`)}
             </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
               {TRANSLATION_NODE_STYLE.map(nodeStyle => (
                 <SelectItem key={nodeStyle} value={nodeStyle}>
-                  {i18n.t(`options.translation.translationStyle.style.${nodeStyle}`)}
+                  {getChineseText(`options.translation.translationStyle.style.${nodeStyle}`)}
                 </SelectItem>
               ))}
             </SelectGroup>

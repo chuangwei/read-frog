@@ -4,7 +4,6 @@ import { syncDataLoaderFeature } from "@headless-tree/core"
 import { useTree } from "@headless-tree/react"
 import { useAtomValue } from "jotai"
 import { useMemo } from "react"
-import { i18n } from "#imports"
 import { Tree, TreeItem, TreeItemLabel } from "@/components/ui/tree"
 import { diffConflictsResultAtom } from "@/utils/atoms/google-drive-sync"
 import { ConflictField } from "./unresolved-field"
@@ -85,8 +84,8 @@ export function JsonTreeView({ resolvedConfig }: { resolvedConfig: Config }) {
 
   const formatFolderLabel = (value: unknown, childrenCount: number): string => {
     const countText = childrenCount === 1
-      ? `${childrenCount} ${i18n.t("options.config.sync.googleDrive.unresolved.item")}`
-      : `${childrenCount} ${i18n.t("options.config.sync.googleDrive.unresolved.items")}`
+      ? `${childrenCount} ${"项"}`
+      : `${childrenCount} ${"项"}`
 
     return Array.isArray(value) ? `[${countText}]` : `{${countText}}`
   }

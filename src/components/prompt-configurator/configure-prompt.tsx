@@ -2,7 +2,6 @@ import type { TranslatePromptObj } from "@/types/config/translate"
 import { Icon } from "@iconify/react"
 import { useAtom, useAtomValue } from "jotai"
 import { useState } from "react"
-import { i18n } from "#imports"
 import { Button } from "@/components/ui/base-ui/button"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/base-ui/field"
 import { Input } from "@/components/ui/base-ui/input"
@@ -47,10 +46,10 @@ export function ConfigurePrompt({
   }
 
   const sheetTitle = isDefault
-    ? i18n.t("options.translation.personalizedPrompts.default")
+    ? "通用"
     : inEdit
-      ? i18n.t("options.translation.personalizedPrompts.editPrompt.title")
-      : i18n.t("options.translation.personalizedPrompts.addPrompt")
+      ? "编辑 Prompt"
+      : "添加 Prompt"
 
   const clearCachePrompt = () => {
     setPrompt({
@@ -90,7 +89,7 @@ export function ConfigurePrompt({
         : (
             <SheetTrigger render={<Button className={className} {...props} />}>
               <Icon icon="tabler:plus" className="size-4" />
-              {i18n.t("options.translation.personalizedPrompts.addPrompt")}
+              添加 Prompt
             </SheetTrigger>
           )}
       <SheetContent className="w-[400px] sm:w-[500px] sm:max-w-none">
@@ -99,7 +98,7 @@ export function ConfigurePrompt({
         </SheetHeader>
         <FieldGroup className="flex-1 overflow-y-auto px-4">
           <Field>
-            <FieldLabel htmlFor="prompt-name">{i18n.t("options.translation.personalizedPrompts.editPrompt.name")}</FieldLabel>
+            <FieldLabel htmlFor="prompt-name">标题</FieldLabel>
             <Input
               id="prompt-name"
               value={prompt.name}
@@ -113,7 +112,7 @@ export function ConfigurePrompt({
             />
           </Field>
           <Field>
-            <FieldLabel htmlFor="system-prompt">{i18n.t("options.translation.personalizedPrompts.editPrompt.systemPrompt")}</FieldLabel>
+            <FieldLabel htmlFor="system-prompt">系统提示词</FieldLabel>
             <QuickInsertableTextarea
               value={prompt.systemPrompt}
               className="min-h-40 max-h-80"
@@ -123,7 +122,7 @@ export function ConfigurePrompt({
             />
           </Field>
           <Field>
-            <FieldLabel htmlFor="prompt">{i18n.t("options.translation.personalizedPrompts.editPrompt.prompt")}</FieldLabel>
+            <FieldLabel htmlFor="prompt">提示词</FieldLabel>
             <QuickInsertableTextarea
               value={prompt.prompt}
               className="max-h-60"
@@ -136,10 +135,10 @@ export function ConfigurePrompt({
         {!isDefault && (
           <SheetFooter>
             <SheetClose render={<Button onClick={configurePrompt} />}>
-              {i18n.t("options.translation.personalizedPrompts.editPrompt.save")}
+              保存
             </SheetClose>
             <SheetClose render={<Button variant="outline" />}>
-              {i18n.t("options.translation.personalizedPrompts.editPrompt.close")}
+              取消
             </SheetClose>
           </SheetFooter>
         )}

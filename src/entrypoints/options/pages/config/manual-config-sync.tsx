@@ -3,7 +3,6 @@ import { useMutation } from "@tanstack/react-query"
 import { useAtomValue, useSetAtom } from "jotai"
 import { useState } from "react"
 import { toast } from "sonner"
-import { i18n } from "#imports"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -33,8 +32,8 @@ export function ManualConfigSync() {
   return (
     <ConfigCard
       id="manual-config-sync"
-      title={i18n.t("options.config.sync.title")}
-      description={i18n.t("options.config.sync.description")}
+      title="手动配置同步"
+      description="手动导入和导出您的配置设置"
     >
       <div className="w-full space-y-4">
         <div className="text-end gap-3 flex justify-end">
@@ -64,7 +63,7 @@ function ImportConfig() {
             reject(new Error("Invalid file content"))
           }
         }
-        reader.onerror = () => reject(new Error(i18n.t("options.config.sync.importError")))
+        reader.onerror = () => reject(new Error("导入失败"))
         reader.readAsText(file)
       })
 
@@ -88,7 +87,7 @@ function ImportConfig() {
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ["config-backups"] })
-      toast.success(i18n.t("options.config.sync.importSuccess"))
+      toast.success("配置导入成功")
     },
   })
 
@@ -105,7 +104,7 @@ function ImportConfig() {
     <Button variant="outline" className="p-0" disabled={isImporting}>
       <Label htmlFor="import-config-file" className="w-full px-3">
         <Icon icon="tabler:file-import" className="size-4" />
-        {i18n.t("options.config.sync.import")}
+        导入配置
       </Label>
       <Input
         type="file"
@@ -126,7 +125,7 @@ function ExportConfig() {
     config,
     schemaVersion: CONFIG_SCHEMA_VERSION,
     onSuccess: () => {
-      toast.success(i18n.t("options.config.sync.exportSuccess"))
+      toast.success("配置导出成功")
     },
   })
 
@@ -134,25 +133,25 @@ function ExportConfig() {
     <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger render={<Button disabled={isExporting} />}>
         <Icon icon="tabler:file-export" className="size-4" />
-        {i18n.t("options.config.sync.export")}
+        导出配置
       </AlertDialogTrigger>
 
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{i18n.t("options.config.sync.exportOptions.title")}</AlertDialogTitle>
+          <AlertDialogTitle>选择导出选项</AlertDialogTitle>
           <AlertDialogDescription>
-            {i18n.t("options.config.sync.exportOptions.description")}
+            请选择是否在导出的配置中包含 API Keys。包含 API Keys 可能会泄露敏感信息，建议仅在安全环境下使用。
           </AlertDialogDescription>
         </AlertDialogHeader>
 
         <AlertDialogFooter className="flex justify-between!">
-          <AlertDialogCancel>{i18n.t("options.config.sync.exportOptions.cancel")}</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <div className="flex gap-2">
             <AlertDialogAction variant="secondary" onClick={() => exportConfig(true, { onSettled: () => setOpen(false) })} disabled={isExporting}>
-              {i18n.t("options.config.sync.exportOptions.includeAPIKeys")}
+              包含 API Keys
             </AlertDialogAction>
             <AlertDialogAction onClick={() => exportConfig(false, { onSettled: () => setOpen(false) })} disabled={isExporting}>
-              {i18n.t("options.config.sync.exportOptions.excludeAPIKeys")}
+              不包含 API Keys
             </AlertDialogAction>
           </div>
         </AlertDialogFooter>

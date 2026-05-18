@@ -1,15 +1,15 @@
 import { deepmerge } from "deepmerge-ts"
 import { useAtom } from "jotai"
-import { i18n } from "#imports"
 import { Field, FieldLabel } from "@/components/ui/base-ui/field"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/base-ui/select"
 import { pageTranslateRangeSchema } from "@/types/config/translate"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
+import { getChineseText } from "@/utils/chinese-text"
 import { ConfigCard } from "../../components/config-card"
 
 export function TranslateRange() {
   return (
-    <ConfigCard id="translate-range" title={i18n.t("options.translation.translateRange.title")} description={i18n.t("options.translation.translateRange.description")}>
+    <ConfigCard id="translate-range" title="翻译范围" description="选择是仅翻译主要内容还是翻译页面上的所有内容。">
       <TranslateRangeSelector />
     </ConfigCard>
   )
@@ -20,7 +20,7 @@ function TranslateRangeSelector() {
   return (
     <Field>
       <FieldLabel nativeLabel={false} render={<div />}>
-        {i18n.t("options.translation.translateRange.title")}
+        翻译范围
       </FieldLabel>
       <Select
         value={translateConfig.page.range}
@@ -34,18 +34,14 @@ function TranslateRangeSelector() {
       >
         <SelectTrigger className="w-full">
           <SelectValue>
-            {i18n.t(
-              `options.translation.translateRange.range.${translateConfig.page.range}`,
-            )}
+            {getChineseText(`options.translation.translateRange.range.${translateConfig.page.range}`)}
           </SelectValue>
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
             {pageTranslateRangeSchema.options.map(range => (
               <SelectItem key={range} value={range}>
-                {i18n.t(
-                  `options.translation.translateRange.range.${range}`,
-                )}
+                {getChineseText(`options.translation.translateRange.range.${range}`)}
               </SelectItem>
             ))}
           </SelectGroup>

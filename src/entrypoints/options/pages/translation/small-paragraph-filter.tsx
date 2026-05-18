@@ -1,6 +1,5 @@
 import { useAtom } from "jotai"
 import { toast } from "sonner"
-import { i18n } from "#imports"
 import { HelpTooltip } from "@/components/help-tooltip"
 import { Field, FieldContent, FieldGroup, FieldLabel } from "@/components/ui/base-ui/field"
 import { Input } from "@/components/ui/base-ui/input"
@@ -15,15 +14,15 @@ export function SmallParagraphFilter() {
   return (
     <ConfigCard
       id="small-paragraph-filter"
-      title={i18n.t("options.translation.smallParagraphFilter.title")}
-      description={i18n.t("options.translation.smallParagraphFilter.description")}
+      title="小段落过滤"
+      description="跳过翻译少于指定字符数或词数的文本节点（0 = 禁用）"
     >
       <FieldGroup>
         <Field orientation="responsive">
           <FieldContent className="self-center">
             <FieldLabel htmlFor="min-characters-per-node">
-              {i18n.t("options.translation.smallParagraphFilter.minCharacters.title")}
-              <HelpTooltip>{i18n.t("options.translation.smallParagraphFilter.minCharacters.description")}</HelpTooltip>
+              最小字符数
+              <HelpTooltip>少于此字符数的文本节点将不会被翻译。字符计数包含空格。</HelpTooltip>
             </FieldLabel>
           </FieldContent>
           <Input
@@ -46,7 +45,7 @@ export function SmallParagraphFilter() {
                 })
               }
               else {
-                toast.error(i18n.t("options.translation.smallParagraphFilter.error", [MIN_CHARACTERS_PER_NODE, MAX_CHARACTERS_PER_NODE]))
+                toast.error(`数值必须在 ${MIN_CHARACTERS_PER_NODE} 到 ${MAX_CHARACTERS_PER_NODE} 之间`)
               }
             }}
           />
@@ -54,8 +53,8 @@ export function SmallParagraphFilter() {
         <Field orientation="responsive">
           <FieldContent className="self-center">
             <FieldLabel htmlFor="min-words-per-node">
-              {i18n.t("options.translation.smallParagraphFilter.minWords.title")}
-              <HelpTooltip>{i18n.t("options.translation.smallParagraphFilter.minWords.description")}</HelpTooltip>
+              最小词数
+              <HelpTooltip>少于此词数的文本节点将不会被翻译。使用 Intl.Segmenter 进行跨语言准确分词。</HelpTooltip>
             </FieldLabel>
           </FieldContent>
           <Input
@@ -78,7 +77,7 @@ export function SmallParagraphFilter() {
                 })
               }
               else {
-                toast.error(i18n.t("options.translation.smallParagraphFilter.error", [MIN_WORDS_PER_NODE, MAX_WORDS_PER_NODE]))
+                toast.error(`数值必须在 ${MIN_WORDS_PER_NODE} 到 ${MAX_WORDS_PER_NODE} 之间`)
               }
             }}
           />

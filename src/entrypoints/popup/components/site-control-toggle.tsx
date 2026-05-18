@@ -1,5 +1,4 @@
 import { useAtomValue, useSetAtom } from "jotai"
-import { i18n } from "#imports"
 import { Switch } from "@/components/ui/base-ui/switch"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
 import { isIgnoreTabAtom } from "../atoms/ignore"
@@ -10,7 +9,7 @@ export function SiteControlToggle() {
   const isInList = useAtomValue(mode === "whitelist" ? isCurrentSiteInWhitelistAtom : isCurrentSiteInBlacklistAtom)
   const toggleSite = useSetAtom(mode === "whitelist" ? toggleCurrentSiteInWhitelistAtom : toggleCurrentSiteInBlacklistAtom)
   const isIgnoreTab = useAtomValue(isIgnoreTabAtom)
-  const label = mode === "whitelist" ? i18n.t("popup.addToWhitelist") : i18n.t("popup.addToBlacklist")
+  const label = mode === "whitelist" ? "在此网站启用扩展" : "在此网站禁用扩展"
 
   return (
     <div className="flex items-center justify-between gap-2">

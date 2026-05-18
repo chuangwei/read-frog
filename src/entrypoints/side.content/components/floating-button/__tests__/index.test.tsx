@@ -15,9 +15,6 @@ vi.mock("#imports", () => ({
       getURL: (path = "") => `chrome-extension://test-extension${path}`,
     },
   },
-  i18n: {
-    t: (key: string) => key,
-  },
 }))
 
 vi.mock("@/utils/atoms/config", () => {
@@ -220,7 +217,7 @@ describe("floatingButton controls", () => {
 
     expect(closeTrigger).toHaveClass("visible")
     expect(closeTrigger).toHaveClass("pointer-events-auto")
-    expect(screen.getByText("options.floatingButtonAndToolbar.floatingButton.closeMenu.disableForSite")).toBeInTheDocument()
+    expect(screen.getByText("当前网站禁用")).toBeInTheDocument()
   })
 
   it("toggles the browser side panel on a normal panel click", () => {
@@ -258,11 +255,11 @@ describe("floatingButton controls", () => {
     expect(toastContent).toBeDefined()
     render(<>{toastContent}</>)
 
-    expect(screen.getByText("sidePanel.firefoxUserActionHint")).toBeInTheDocument()
-    const link = screen.getByRole("link", { name: "sidePanel.firefoxUserActionHelpText" })
+    expect(screen.getByText("在 Firefox 中，请从浏览器侧边栏打开陪读蛙。")).toBeInTheDocument()
+    const link = screen.getByRole("link", { name: "查看 Firefox 侧边栏说明" })
     expect(link).toHaveAttribute(
       "href",
-      "sidePanel.firefoxUserActionHelpUrl",
+      "https://support.mozilla.org/zh-CN/kb/use-sidebar-access-tools-and-vertical-tabs",
     )
     expect(link).toHaveAttribute("target", "_blank")
     expect(link).toHaveAttribute("rel", "noopener noreferrer")

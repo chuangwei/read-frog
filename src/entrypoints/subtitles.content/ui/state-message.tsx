@@ -1,15 +1,14 @@
 import type { SubtitlesState } from "@/utils/subtitles/types"
-import { i18n } from "#imports"
 import { STATE_MESSAGE_CLASS } from "@/utils/constants/subtitles"
 
 const STATE_CONFIG: Record<Exclude<SubtitlesState, "idle">, { color: string, getText: () => string }> = {
   loading: {
     color: "oklch(70% 0.19 250)",
-    getText: () => i18n.t("subtitles.state.loading"),
+    getText: () => "Read Frog 字幕加载中",
   },
   error: {
     color: "oklch(63% 0.24 25)",
-    getText: () => i18n.t("subtitles.state.error"),
+    getText: () => "发生错误",
   },
 }
 

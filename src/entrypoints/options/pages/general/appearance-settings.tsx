@@ -1,6 +1,5 @@
 import type { ThemeMode } from "@/types/config/theme"
 import { Icon } from "@iconify/react"
-import { i18n } from "#imports"
 import { useTheme } from "@/components/providers/theme-provider"
 import {
   Select,
@@ -11,6 +10,7 @@ import {
   SelectValue,
 } from "@/components/ui/base-ui/select"
 import { themeModes } from "@/types/config/theme"
+import { getChineseText } from "@/utils/chinese-text"
 import { ConfigCard } from "../../components/config-card"
 
 const MODE_ICON: Record<ThemeMode, string> = {
@@ -31,8 +31,8 @@ export default function AppearanceSettings() {
   return (
     <ConfigCard
       id="appearance"
-      title={i18n.t("options.general.appearance.title")}
-      description={i18n.t("options.general.appearance.theme")}
+      title="外观"
+      description="主题"
     >
       <div className="w-full flex justify-start md:justify-end">
         <Select
@@ -43,7 +43,7 @@ export default function AppearanceSettings() {
             <SelectValue render={<span />}>
               <span className="flex items-center gap-2">
                 <Icon icon={MODE_ICON[themeMode]} className="size-4" />
-                {i18n.t(MODE_LABEL_KEY[themeMode])}
+                {getChineseText(MODE_LABEL_KEY[themeMode])}
               </span>
             </SelectValue>
           </SelectTrigger>
@@ -53,7 +53,7 @@ export default function AppearanceSettings() {
                 <SelectItem key={mode} value={mode}>
                   <span className="flex items-center gap-2">
                     <Icon icon={MODE_ICON[mode]} className="size-4" />
-                    {i18n.t(MODE_LABEL_KEY[mode])}
+                    {getChineseText(MODE_LABEL_KEY[mode])}
                   </span>
                 </SelectItem>
               ))}

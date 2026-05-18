@@ -1,6 +1,6 @@
 import { semanticVersionSchema } from "@read-frog/definitions"
 import { z } from "zod"
-import { browser, storage } from "#imports"
+import { storage } from "#imports"
 import { logger } from "./logger"
 import { sendMessage } from "./message"
 
@@ -124,10 +124,7 @@ export function resolveBlogLocale(uiLocale?: string | null): BlogLocale {
 }
 
 export function getBlogLocaleFromUILanguage(): BlogLocale {
-  const uiLocale = browser.i18n.getUILanguage?.()
-    || browser.i18n.getMessage?.("@@ui_locale")
-    || globalThis.navigator?.language
-    || DEFAULT_BLOG_LOCALE
+  const uiLocale = globalThis.navigator?.language || DEFAULT_BLOG_LOCALE
 
   return resolveBlogLocale(uiLocale)
 }
