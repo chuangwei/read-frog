@@ -2,7 +2,6 @@ import type { APIProviderConfig } from "@/types/config/provider"
 import { useStore } from "@tanstack/react-form"
 import { useSetAtom } from "jotai"
 import { toast } from "sonner"
-import { i18n } from "#imports"
 import { Checkbox } from "@/components/ui/base-ui/checkbox"
 import { SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/base-ui/select"
 import { isCustomLLMProviderConfig, isLLMProviderConfig, LLM_PROVIDER_MODELS } from "@/types/config/provider"
@@ -45,7 +44,7 @@ export const TranslateModelSelector = withForm({
                 {field => (
                   <field.InputFieldAutoSave
                     formForSubmit={form}
-                    label={i18n.t("options.general.translationConfig.model.title")}
+                    label="模型"
                     labelExtra={(
                       <div className="flex items-center gap-2">
                         {recommendationTrigger}
@@ -71,11 +70,11 @@ export const TranslateModelSelector = withForm({
                 {field => (
                   <field.SelectFieldAutoSave
                     formForSubmit={form}
-                    label={i18n.t("options.general.translationConfig.model.title")}
+                    label="模型"
                     labelExtra={recommendationTrigger}
                   >
                     <SelectTrigger className="w-full">
-                      <SelectValue placeholder={i18n.t("options.apiProviders.form.models.translate.placeholder")} />
+                      <SelectValue placeholder="选择一个模型" />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectGroup>
@@ -129,7 +128,7 @@ export const TranslateModelSelector = withForm({
                   htmlFor="isCustomModel-translate"
                   className="text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
                 >
-                  {i18n.t("options.general.translationConfig.model.enterCustomModel")}
+                  输入自定义模型名称
                 </label>
               </div>
             )}

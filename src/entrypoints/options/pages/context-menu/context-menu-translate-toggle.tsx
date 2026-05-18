@@ -1,5 +1,4 @@
 import { useAtom } from "jotai"
-import { i18n } from "#imports"
 import { Switch } from "@/components/ui/base-ui/switch"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
 import { ConfigCard } from "../../components/config-card"
@@ -12,8 +11,8 @@ export function ContextMenuTranslateToggle() {
   return (
     <ConfigCard
       id="context-menu-translate"
-      title={i18n.t("options.floatingButtonAndToolbar.contextMenu.translate.title")}
-      description={i18n.t("options.floatingButtonAndToolbar.contextMenu.translate.description")}
+      title="启用右键翻译"
+      description="在浏览器右键菜单中添加翻译选项，快速翻译页面或所选文本"
     >
       <div className="w-full flex justify-end">
         <Switch

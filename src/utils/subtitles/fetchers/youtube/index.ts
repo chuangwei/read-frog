@@ -1,7 +1,6 @@
 import type { SubtitlesFragment } from "../../types"
 import type { SubtitlesFetcher } from "../types"
 import type { CaptionTrack, PlayerData, YoutubeTimedText } from "./types"
-import { i18n } from "#imports"
 import { getLocalConfig } from "@/utils/config/storage"
 import {
   ENSURE_SUBTITLES_REQUEST_TYPE,
@@ -71,7 +70,7 @@ export class YoutubeSubtitlesFetcher implements SubtitlesFetcher {
   async fetch(): Promise<SubtitlesFragment[]> {
     const videoId = getYoutubeVideoId()
     if (!videoId) {
-      throw new OverlaySubtitlesError(i18n.t("subtitles.errors.videoNotFound"))
+      throw new OverlaySubtitlesError("视频元素未找到")
     }
 
     const currentHash = await this.computeTrackHash()
@@ -91,7 +90,7 @@ export class YoutubeSubtitlesFetcher implements SubtitlesFetcher {
     }
 
     if (!resolvedTrack) {
-      throw new OverlaySubtitlesError(i18n.t("subtitles.errors.noSubtitlesFound"))
+      throw new OverlaySubtitlesError("当前视频没有字幕")
     }
 
     this.sourceLanguage = resolvedTrack.languageCode
@@ -225,7 +224,7 @@ export class YoutubeSubtitlesFetcher implements SubtitlesFetcher {
     const track = this.selectTrack(playerData) ?? preferredTrack
 
     if (!track) {
-      throw new OverlaySubtitlesError(i18n.t("subtitles.errors.noSubtitlesFound"))
+      throw new OverlaySubtitlesError("当前视频没有字幕")
     }
 
     const events = await this.fetchTrackEvents(track, playerData)
@@ -248,7 +247,7 @@ export class YoutubeSubtitlesFetcher implements SubtitlesFetcher {
     const response = await this.requestPlayerData(videoId)
 
     if (!response.success || !response.data) {
-      throw new OverlaySubtitlesError(i18n.t("subtitles.errors.fetchSubTimeout"))
+      throw new OverlaySubtitlesError("获取 youtube 字幕超时")
     }
 
     let playerData = response.data
@@ -394,16 +393,16 @@ export class YoutubeSubtitlesFetcher implements SubtitlesFetcher {
           switch (status) {
             // Permanent errors - don't retry
             case 403:
-              throw new OverlaySubtitlesError(i18n.t("subtitles.errors.http403"))
+              throw new OverlaySubtitlesError("403 youtube 字幕访问被拒绝")
             case 404:
-              throw new OverlaySubtitlesError(i18n.t("subtitles.errors.http404"))
+              throw new OverlaySubtitlesError("404 未找到 youtube 字幕")
             case 429:
-              throw new OverlaySubtitlesError(i18n.t("subtitles.errors.http429"))
+              throw new OverlaySubtitlesError("429 youtube 字幕接口请求次数过多，请稍后再试")
             // Retryable errors - throw and let retry logic handle
             case 500:
-              throw new Error(`${i18n.t("subtitles.errors.http500")}`)
+              throw new Error(`${"500 youtube 服务器错误"}`)
             default:
-              throw new Error(`${i18n.t("subtitles.errors.httpUnknown", [status])}`)
+              throw new Error(`${`HTTP 错误 ${status}`}`)
           }
         }
 
@@ -427,7 +426,7 @@ export class YoutubeSubtitlesFetcher implements SubtitlesFetcher {
       }
     }
 
-    throw new OverlaySubtitlesError(lastError?.message ?? i18n.t("subtitles.errors.fetchSubTimeout"))
+    throw new OverlaySubtitlesError(lastError?.message ?? "获取 youtube 字幕超时")
   }
 
   private async processRawEvents(events: YoutubeTimedText[]): Promise<SubtitlesFragment[]> {

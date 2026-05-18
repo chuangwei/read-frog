@@ -1,6 +1,5 @@
 import { IconTrash } from "@tabler/icons-react"
 import { useState } from "react"
-import { i18n } from "#imports"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -37,27 +36,27 @@ export function ClearAiSegmentationCache() {
   return (
     <ConfigCard
       id="clear-ai-segmentation-cache"
-      title={i18n.t("options.videoSubtitles.aiSegmentation.clearCacheDialog.title")}
-      description={i18n.t("options.videoSubtitles.aiSegmentation.clearCacheDialog.description")}
+      title="清除 AI 断句缓存"
+      description="这将删除所有已缓存的 AI 断句结果。下次播放启用 AI 断句的视频时，将重新处理字幕。"
     >
       <AlertDialog open={open} onOpenChange={setOpen}>
         <div className="w-full flex justify-end">
           <AlertDialogTrigger render={<Button variant="destructive" disabled={isClearing} />}>
             <IconTrash className="size-4" />
-            {isClearing ? i18n.t("options.videoSubtitles.aiSegmentation.clearing") : i18n.t("options.videoSubtitles.aiSegmentation.clearCache")}
+            {isClearing ? "清除中..." : "清除缓存"}
           </AlertDialogTrigger>
         </div>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>{i18n.t("options.videoSubtitles.aiSegmentation.clearCacheDialog.title")}</AlertDialogTitle>
+            <AlertDialogTitle>清除 AI 断句缓存</AlertDialogTitle>
             <AlertDialogDescription>
-              {i18n.t("options.videoSubtitles.aiSegmentation.clearCacheDialog.description")}
+              这将删除所有已缓存的 AI 断句结果。下次播放启用 AI 断句的视频时，将重新处理字幕。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>{i18n.t("options.videoSubtitles.aiSegmentation.clearCacheDialog.cancel")}</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction variant="destructive" onClick={handleClearCache} disabled={isClearing}>
-              {isClearing ? i18n.t("options.videoSubtitles.aiSegmentation.clearing") : i18n.t("options.videoSubtitles.aiSegmentation.clearCacheDialog.confirm")}
+              {isClearing ? "清除中..." : "确认"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

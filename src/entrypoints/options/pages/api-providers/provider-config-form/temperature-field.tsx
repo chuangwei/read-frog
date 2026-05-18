@@ -1,6 +1,5 @@
 import type { APIProviderConfig } from "@/types/config/provider"
 import { useStore } from "@tanstack/react-form"
-import { i18n } from "#imports"
 import { HelpTooltip } from "@/components/help-tooltip"
 import { isLLMProviderConfig } from "@/types/config/provider"
 import { withForm } from "./form"
@@ -22,8 +21,8 @@ export const TemperatureField = withForm({
             formForSubmit={form}
             label={(
               <div className="flex items-center gap-1.5">
-                <span>{i18n.t("options.apiProviders.form.temperature")}</span>
-                <HelpTooltip>{i18n.t("options.apiProviders.form.temperatureHint")}</HelpTooltip>
+                <span>温度</span>
+                <HelpTooltip>控制响应的随机性。较低的值（0）更确定性，较高的值更具创造性。范围因提供商而异。留空则使用提供商默认值。</HelpTooltip>
               </div>
             )}
             type="number"

@@ -1,7 +1,6 @@
 import type { SelectionToolbarCustomAction } from "@/types/config/selection-toolbar"
 import { useAtom, useAtomValue } from "jotai"
 import { useEffect, useState } from "react"
-import { i18n } from "#imports"
 import { QuickInsertableTextareaFieldAutoSave } from "@/components/form/quick-insertable-textarea-field-auto-save"
 import {
   AlertDialog,
@@ -16,6 +15,7 @@ import {
 } from "@/components/ui/base-ui/alert-dialog"
 import { Button } from "@/components/ui/base-ui/button"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
+import { getChineseText } from "@/utils/chinese-text"
 import {
   getSelectionToolbarCustomActionTokenCellText,
   SELECTION_TOOLBAR_CUSTOM_ACTION_TOKENS,
@@ -41,8 +41,8 @@ export function CustomActionConfigForm() {
     return (
       <div className="flex-1 bg-card rounded-xl p-4 border min-h-[420px] flex items-center justify-center text-sm text-muted-foreground">
         {customActions.length === 0
-          ? i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.empty")
-          : i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.edit")}
+          ? "暂无自定义 AI 指令"
+          : "编辑 AI 指令"}
       </div>
     )
   }
@@ -80,7 +80,7 @@ function CustomActionConfigEditor({ selectedAction }: { selectedAction: Selectio
 
   const customActionInsertCells = SELECTION_TOOLBAR_CUSTOM_ACTION_TOKENS.map(token => ({
     text: getSelectionToolbarCustomActionTokenCellText(token),
-    description: i18n.t(`options.floatingButtonAndToolbar.selectionToolbar.customActions.form.tokens.${token}`),
+    description: getChineseText(`options.floatingButtonAndToolbar.selectionToolbar.customActions.form.tokens.${token}`),
   }))
 
   const [showDeleteDialog, setShowDeleteDialog] = useState(false)
@@ -115,7 +115,7 @@ function CustomActionConfigEditor({ selectedAction }: { selectedAction: Selectio
             {() => (
               <QuickInsertableTextareaFieldAutoSave
                 formForSubmit={form}
-                label={i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.form.systemPrompt")}
+                label="系统提示词"
                 className="min-h-36 max-h-80"
                 insertCells={customActionInsertCells}
               />
@@ -126,7 +126,7 @@ function CustomActionConfigEditor({ selectedAction }: { selectedAction: Selectio
             {() => (
               <QuickInsertableTextareaFieldAutoSave
                 formForSubmit={form}
-                label={i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.form.prompt")}
+                label="提示词"
                 className="min-h-28 max-h-80"
                 insertCells={customActionInsertCells}
               />
@@ -140,16 +140,16 @@ function CustomActionConfigEditor({ selectedAction }: { selectedAction: Selectio
         <div className="flex justify-end mt-8">
           <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
             <AlertDialogTrigger render={<Button type="button" variant="destructive" />}>
-              {i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.form.delete")}
+              删除
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
-                <AlertDialogTitle>{i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.form.deleteDialog.title")}</AlertDialogTitle>
-                <AlertDialogDescription>{i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.form.deleteDialog.description")}</AlertDialogDescription>
+                <AlertDialogTitle>删除自定义 AI 指令？</AlertDialogTitle>
+                <AlertDialogDescription>此操作无法撤销。</AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>{i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.form.deleteDialog.cancel")}</AlertDialogCancel>
-                <AlertDialogAction variant="destructive" onClick={handleDeleteAction}>{i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.form.deleteDialog.confirm")}</AlertDialogAction>
+                <AlertDialogCancel>取消</AlertDialogCancel>
+                <AlertDialogAction variant="destructive" onClick={handleDeleteAction}>删除</AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>

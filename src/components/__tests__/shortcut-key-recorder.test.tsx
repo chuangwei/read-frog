@@ -5,9 +5,6 @@ import { describe, expect, it, vi } from "vitest"
 import { ShortcutKeyRecorder } from "../shortcut-key-recorder"
 
 vi.mock("#imports", () => ({
-  i18n: {
-    t: (key: string) => key,
-  },
 }))
 
 describe("shortcut key recorder", () => {
@@ -16,7 +13,7 @@ describe("shortcut key recorder", () => {
 
     render(<ShortcutKeyRecorder shortcutKey="Alt+E" onChange={onChange} />)
 
-    const input = screen.getByPlaceholderText("shortcutKeySelector.placeholder")
+    const input = screen.getByPlaceholderText("请输入快捷键")
     fireEvent.focus(input)
     fireEvent.keyDown(document, { key: "K", ctrlKey: true, shiftKey: true })
 
@@ -30,7 +27,7 @@ describe("shortcut key recorder", () => {
 
     render(<ShortcutKeyRecorder shortcutKey="Alt+E" onChange={onChange} />)
 
-    const input = screen.getByPlaceholderText("shortcutKeySelector.placeholder")
+    const input = screen.getByPlaceholderText("请输入快捷键")
     fireEvent.focus(input)
     fireEvent.keyDown(document, { key: "£", altKey: true, code: "Digit3" })
 
@@ -44,7 +41,7 @@ describe("shortcut key recorder", () => {
 
     render(<ShortcutKeyRecorder shortcutKey="Alt+E" onChange={onChange} />)
 
-    const input = screen.getByPlaceholderText("shortcutKeySelector.placeholder")
+    const input = screen.getByPlaceholderText("请输入快捷键")
     fireEvent.focus(input)
     fireEvent.keyDown(document, { key: "K" })
 
@@ -64,7 +61,7 @@ describe("shortcut key recorder", () => {
 
     render(<ShortcutKeyRecorder shortcutKey="Alt+E" onChange={onChange} />)
 
-    const input = screen.getByPlaceholderText("shortcutKeySelector.placeholder") as HTMLInputElement
+    const input = screen.getByPlaceholderText("请输入快捷键") as HTMLInputElement
     fireEvent.focus(input)
     fireEvent.keyDown(document, { key: "Escape" })
 
@@ -79,7 +76,7 @@ describe("shortcut key recorder", () => {
 
     render(<ShortcutKeyRecorder shortcutKey="Alt+E" onChange={onChange} />)
 
-    const input = screen.getByPlaceholderText("shortcutKeySelector.placeholder")
+    const input = screen.getByPlaceholderText("请输入快捷键")
 
     fireEvent.focus(input)
     fireEvent.keyDown(document, { key: "Backspace" })

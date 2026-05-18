@@ -1,6 +1,5 @@
 import { useAtom } from "jotai"
 import { useEffect, useState } from "react"
-import { i18n } from "#imports"
 import { Slider } from "@/components/ui/base-ui/slider"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
 import { MAX_SELECTION_OVERLAY_OPACITY, MIN_SELECTION_OVERLAY_OPACITY } from "@/utils/constants/selection"
@@ -18,8 +17,8 @@ export function SelectionToolbarOpacity() {
   return (
     <ConfigCard
       id="selection-toolbar-opacity"
-      title={i18n.t("options.floatingButtonAndToolbar.selectionToolbar.opacity.title")}
-      description={i18n.t("options.floatingButtonAndToolbar.selectionToolbar.opacity.description")}
+      title="透明度"
+      description="调整选择工具栏及其展开内容窗的透明度"
     >
       <div className="w-full flex items-center gap-2">
         <Slider

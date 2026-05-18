@@ -1,4 +1,3 @@
-import { i18n } from "#imports"
 import floatingButtonDemoImage from "@/assets/demo/floating-button.png"
 import { GradientBackground } from "@/components/gradient-background"
 import { PageLayout } from "../../components/page-layout"
@@ -9,11 +8,11 @@ import { FloatingButtonSide } from "./floating-button-side"
 
 export function FloatingButtonPage() {
   return (
-    <PageLayout title={i18n.t("options.overlayTools.floatingButton.title")}>
+    <PageLayout title="悬浮按钮">
       <GradientBackground>
         <img
           src={floatingButtonDemoImage}
-          alt={i18n.t("options.floatingButtonAndToolbar.floatingButtonDemoImageAlt")}
+          alt="悬浮按钮演示"
           className="w-100 h-auto"
         />
       </GradientBackground>

@@ -4,7 +4,6 @@ import { useMutation } from "@tanstack/react-query"
 import { useAtomValue, useSetAtom } from "jotai"
 import { useState } from "react"
 import { toast } from "sonner"
-import { i18n } from "#imports"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -47,12 +46,12 @@ export function BackupConfigItem({ backupId, backupMetadata, backup }: BackupCon
         <ItemTitle>{formatDate(backupMetadata.createdAt)}</ItemTitle>
         <ItemDescription className="text-xs flex flex-wrap items-center gap-x-4">
           <span>
-            {i18n.t("options.config.backup.item.extensionVersion")}
+            扩展版本：
             {" "}
             {backupMetadata.extensionVersion}
           </span>
           <span>
-            {i18n.t("options.config.backup.item.schemaVersion")}
+            配置版本：
             {" "}
             {backup.schemaVersion}
           </span>
@@ -87,7 +86,7 @@ function RestoreButton({ backup }: { backup: ConfigBackup }) {
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ["config-backups"] })
-      toast.success(i18n.t("options.config.backup.restoreSuccess"))
+      toast.success("配置恢复成功")
     },
   })
 
@@ -95,19 +94,19 @@ function RestoreButton({ backup }: { backup: ConfigBackup }) {
     <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger render={<Button variant="outline" size="sm" disabled={isRestoring} />}>
         {isRestoring ? <Spinner /> : <Icon icon="tabler:restore" />}
-        {i18n.t("options.config.backup.item.restore")}
+        恢复
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{i18n.t("options.config.backup.restore.title")}</AlertDialogTitle>
+          <AlertDialogTitle>恢复配置备份？</AlertDialogTitle>
           <AlertDialogDescription>
-            {i18n.t("options.config.backup.restore.description")}
+            如果当前配置与最新备份不同，将自动备份您的当前配置。如果备份数量超过限制，最旧的备份可能会被删除。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>{i18n.t("options.config.backup.restore.cancel")}</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction onClick={() => restoreBackup(backup, { onSettled: () => setOpen(false) })} disabled={isRestoring}>
-            {i18n.t("options.config.backup.restore.confirm")}
+            恢复
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -142,11 +141,11 @@ function MoreOptions({ backupId, backup }: { backupId: string, backup: ConfigBac
         <DropdownMenuContent className="w-40" align="end">
           <DropdownMenuItem onClick={() => setShowExportDialog(true)} disabled={isExporting}>
             <Icon icon="tabler:file-export" />
-            {i18n.t("options.config.backup.item.export")}
+            导出
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => setShowDeleteDialog(true)}>
             <Icon icon="tabler:trash" />
-            {i18n.t("options.config.backup.item.delete")}
+            删除
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -154,13 +153,13 @@ function MoreOptions({ backupId, backup }: { backupId: string, backup: ConfigBac
       <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>{i18n.t("options.config.backup.delete.title")}</AlertDialogTitle>
-            <AlertDialogDescription>{i18n.t("options.config.backup.delete.description")}</AlertDialogDescription>
+            <AlertDialogTitle>删除备份？</AlertDialogTitle>
+            <AlertDialogDescription>您确定要删除此备份吗？此操作无法撤销。</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>{i18n.t("options.config.backup.delete.cancel")}</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction variant="destructive" onClick={() => deleteBackup(backupId, { onSettled: () => setShowDeleteDialog(false) })} disabled={isDeleting}>
-              {i18n.t("options.config.backup.delete.confirm")}
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -169,19 +168,19 @@ function MoreOptions({ backupId, backup }: { backupId: string, backup: ConfigBac
       <AlertDialog open={showExportDialog} onOpenChange={setShowExportDialog}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>{i18n.t("options.config.sync.exportOptions.title")}</AlertDialogTitle>
+            <AlertDialogTitle>选择导出选项</AlertDialogTitle>
             <AlertDialogDescription>
-              {i18n.t("options.config.sync.exportOptions.description")}
+              请选择是否在导出的配置中包含 API Keys。包含 API Keys 可能会泄露敏感信息，建议仅在安全环境下使用。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="flex justify-between!">
-            <AlertDialogCancel>{i18n.t("options.config.sync.exportOptions.cancel")}</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <div className="flex gap-2">
               <AlertDialogAction variant="secondary" onClick={() => exportConfig(true, { onSettled: () => setShowExportDialog(false) })} disabled={isExporting}>
-                {i18n.t("options.config.sync.exportOptions.includeAPIKeys")}
+                包含 API Keys
               </AlertDialogAction>
               <AlertDialogAction onClick={() => exportConfig(false, { onSettled: () => setShowExportDialog(false) })} disabled={isExporting}>
-                {i18n.t("options.config.sync.exportOptions.excludeAPIKeys")}
+                不包含 API Keys
               </AlertDialogAction>
             </div>
           </AlertDialogFooter>

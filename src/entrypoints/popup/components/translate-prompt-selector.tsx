@@ -1,5 +1,4 @@
 import { useAtom, useAtomValue } from "jotai"
-import { i18n } from "#imports"
 import { HelpTooltip } from "@/components/help-tooltip"
 import {
   Select,
@@ -25,16 +24,16 @@ export default function TranslatePromptSelector() {
   const { patterns = [], promptId } = customPromptsConfig
 
   const items = [
-    { value: DEFAULT_TRANSLATE_PROMPT_ID, label: i18n.t("options.translation.personalizedPrompts.default") },
+    { value: DEFAULT_TRANSLATE_PROMPT_ID, label: "通用" },
     ...patterns.map(prompt => ({ value: prompt.id, label: prompt.name })),
   ]
 
   return (
     <div className="flex items-center justify-between gap-2">
       <span className="text-[13px] font-medium flex items-center gap-1.5">
-        {i18n.t("translatePrompt.title")}
+        AI 翻译风格
         <HelpTooltip>
-          {i18n.t("translatePrompt.description")}
+          选择在翻译时使用的 Prompt，可在选项页新增或修改自定义 Prompt
         </HelpTooltip>
       </span>
       <Select

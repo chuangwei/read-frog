@@ -1,7 +1,6 @@
 import type { APIProviderConfig } from "@/types/config/provider"
 import { useStore } from "@tanstack/react-form"
 import { useState } from "react"
-import { i18n } from "#imports"
 import { Checkbox } from "@/components/ui/base-ui/checkbox"
 import { ConnectionTestButton } from "./components/connection-button"
 import { withForm } from "./form"
@@ -42,7 +41,7 @@ export const APIKeyField = withForm({
                 htmlFor={`apiKey-${providerConfig.id}`}
                 className="text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
               >
-                {i18n.t("options.apiProviders.apiKey.showAPIKey")}
+                显示 API Key
               </label>
             </div>
           </div>

@@ -72,6 +72,25 @@ options:
     product: Ürün
   tools:
     translationHub: Çeviri Merkezi
+    savedItems: Kaydedilen Öğeler
+  savedItems:
+    title: Kaydedilen Öğeler
+    description: Seçim araç çubuğundan kaydettiğiniz metinleri okuyun ve yönetin.
+    searchPlaceholder: Kaydedilen metinlerde ara...
+    loading: Kaydedilen öğeler yükleniyor...
+    unknownSource: Bilinmeyen kaynak
+    screenshotAlt: Kaydedilen sayfa ekran görüntüsü
+    delete: Kaydedilen öğeyi sil
+    deleteSuccess: Kaydedilen öğe silindi
+    empty:
+      title: Henüz kaydedilen öğe yok
+      description: Bir web sayfasında metin seçip Kaydet'e tıklayarak buraya ekleyin.
+      searchDescription: Bu aramayla eşleşen kaydedilen öğe yok.
+    types:
+      selection: Seçim
+      paragraph: Paragraf
+      subtitle: Altyazı
+      customAction: Özel işlem
   setAPIKeyWarning:
     please: Lütfen API Anahtarını
     page: sayfasında ayarlayın
@@ -874,6 +893,10 @@ speak:
 action:
   copy: Kopyala
   copied: Kopyalandı
+  saveItem: Kaydet
+  saveItemSaved: Kaydedildi
+  saveItemSuccess: Kaydedildi
+  saveItemFailed: Kaydedilemedi
   regenerate: Yeniden oluştur
   viewContextDetails: Bağlam
   saveToNotebase: Notebase'e Kaydet

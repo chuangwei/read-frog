@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react"
 import { Icon } from "@iconify/react"
 import { dequal } from "dequal"
-import { i18n } from "#imports"
 import { Button } from "@/components/ui/base-ui/button"
 import { useConflictField } from "@/hooks/use-unresolved-field"
 import { cn } from "@/utils/styles/utils"
@@ -38,10 +37,10 @@ export function ConflictField({ pathKey, indent }: ConflictFieldProps) {
   // Get the appropriate icon and label
   const getIconAndLabel = () => {
     const label = bothChanged
-      ? i18n.t("options.config.sync.googleDrive.unresolved.bothChanged")
+      ? "双方已更改"
       : localChanged
-        ? i18n.t("options.config.sync.googleDrive.unresolved.localChanged")
-        : i18n.t("options.config.sync.googleDrive.unresolved.remoteChanged")
+        ? "本地已更改"
+        : "远端已更改"
 
     return {
       icon: "tabler:git-merge",
@@ -75,7 +74,7 @@ export function ConflictField({ pathKey, indent }: ConflictFieldProps) {
             onClick={reset}
           >
             <Icon icon="mdi:undo" className="size-3 mr-1" />
-            {i18n.t("options.config.sync.googleDrive.unresolved.reset")}
+            撤销选择
           </Button>
         )}
       </div>

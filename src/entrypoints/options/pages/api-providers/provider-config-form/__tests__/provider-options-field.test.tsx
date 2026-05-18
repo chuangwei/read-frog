@@ -9,9 +9,6 @@ import { formOpts, useAppForm } from "../form"
 import { ProviderOptionsField } from "../provider-options-field"
 
 vi.mock("#imports", () => ({
-  i18n: {
-    t: (key: string) => key,
-  },
 }))
 
 vi.mock("@/components/help-tooltip", () => ({

@@ -10,7 +10,6 @@ import {
 import { IconChevronDown } from "@tabler/icons-react"
 import { useAtom, useAtomValue } from "jotai"
 import { useMemo } from "react"
-import { i18n } from "#imports"
 import { filterLanguage } from "@/components/language-combobox-options"
 import { Button } from "@/components/ui/base-ui/button"
 import {
@@ -128,14 +127,14 @@ export default function LanguageOptionsSelector() {
         <LanguageComboboxTrigger
           label={sourceLangLabel}
           subtitle={language.sourceCode === "auto"
-            ? i18n.t("popup.autoLang")
-            : i18n.t("popup.sourceLang")}
-          ariaLabel={i18n.t("popup.sourceLang")}
+            ? "自动检测"
+            : "来源语言"}
+          ariaLabel="来源语言"
         />
         <ComboboxContent className="rounded-lg shadow-md w-72">
           <ComboboxInput
             showTrigger={false}
-            placeholder={i18n.t("translationHub.searchLanguages")}
+            placeholder="搜索语言..."
           />
           <ComboboxList>
             {(item: LanguageItem) => (
@@ -145,7 +144,7 @@ export default function LanguageOptionsSelector() {
               </ComboboxItem>
             )}
           </ComboboxList>
-          <ComboboxEmpty>{i18n.t("translationHub.noLanguagesFound")}</ComboboxEmpty>
+          <ComboboxEmpty>未找到语言</ComboboxEmpty>
         </ComboboxContent>
       </Combobox>
       <Icon icon="tabler:arrow-right" className="h-4 w-4 text-neutral-500" />
@@ -158,13 +157,13 @@ export default function LanguageOptionsSelector() {
       >
         <LanguageComboboxTrigger
           label={targetLangLabel}
-          subtitle={i18n.t("popup.targetLang")}
-          ariaLabel={i18n.t("popup.targetLang")}
+          subtitle="目标语言"
+          ariaLabel="目标语言"
         />
         <ComboboxContent className="rounded-lg shadow-md w-72">
           <ComboboxInput
             showTrigger={false}
-            placeholder={i18n.t("translationHub.searchLanguages")}
+            placeholder="搜索语言..."
           />
           <ComboboxList>
             {(item: LanguageItem<LangCodeISO6393>) => (
@@ -173,7 +172,7 @@ export default function LanguageOptionsSelector() {
               </ComboboxItem>
             )}
           </ComboboxList>
-          <ComboboxEmpty>{i18n.t("translationHub.noLanguagesFound")}</ComboboxEmpty>
+          <ComboboxEmpty>未找到语言</ComboboxEmpty>
         </ComboboxContent>
       </Combobox>
     </div>

@@ -20,9 +20,6 @@ const mockedSectionScroll = vi.hoisted(() => ({
 }))
 
 vi.mock("#imports", () => ({
-  i18n: {
-    t: (key: string) => key,
-  },
 }))
 
 vi.mock("react-router", async () => {

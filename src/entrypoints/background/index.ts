@@ -18,6 +18,7 @@ import { setupLLMGenerateTextMessageHandlers } from "./llm-generate-text"
 import { initMockData } from "./mock-data"
 import { newUserGuide } from "./new-user-guide"
 import { proxyFetch } from "./proxy-fetch"
+import { setupSavedItemsMessageHandlers } from "./saved-items"
 import { setupSidePanelMessageHandler } from "./side-panel"
 import { setUpSubtitlesTranslationQueue, setUpWebPageTranslationQueue } from "./translation-queues"
 import { translationMessage } from "./translation-signal"
@@ -88,6 +89,7 @@ export default defineBackground({
 
     newUserGuide()
     setupAnalyticsMessageHandlers()
+    setupSavedItemsMessageHandlers()
     translationMessage()
 
     // Register context menu listeners synchronously

@@ -2,7 +2,6 @@ import type { APIProviderConfig } from "@/types/config/provider"
 import { Icon } from "@iconify/react"
 import { useMutation } from "@tanstack/react-query"
 import { useEffect } from "react"
-import { i18n } from "#imports"
 import LoadingDots from "@/components/loading-dots"
 import { Button } from "@/components/ui/base-ui/button"
 import { getObjectWithoutAPIKeys } from "@/utils/config/api"
@@ -78,13 +77,13 @@ export function ConnectionTestButton({ providerConfig }: { providerConfig: APIPr
               <div className="flex items-center gap-2">
                 <LoadingDots className="scale-75" />
                 <span className="text-xs">
-                  {i18n.t("options.apiProviders.testConnection.testing")}
+                  测试中...
                 </span>
               </div>
             )
           : (
               <span className="text-xs">
-                {i18n.t("options.apiProviders.testConnection.button")}
+                测试连接
               </span>
             )}
       </Button>

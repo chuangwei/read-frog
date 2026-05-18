@@ -4,7 +4,6 @@ import { useStore } from "@tanstack/react-form"
 import { useAtom, useAtomValue, useSetAtom } from "jotai"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
-import { i18n } from "#imports"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -86,7 +85,7 @@ export function ProviderConfigForm() {
 
     const unsatisfied = findFeatureMissingProvider(updatedAllProviders)
     if (unsatisfied) {
-      toast.error(i18n.t("options.apiProviders.form.atLeastOneLLMProvider")) // TODO: make this word more general
+      toast.error("至少需要一个 LLM 翻译提供商。") // TODO: make this word more general
       return
     }
 
@@ -99,7 +98,7 @@ export function ProviderConfigForm() {
       .some(action => action.providerId === providerConfig.id)
 
     if (hasAffectedCustomActions && !updatedCustomActions) {
-      toast.error(i18n.t("options.apiProviders.form.atLeastOneLLMProvider"))
+      toast.error("至少需要一个 LLM 翻译提供商。")
       return
     }
 
@@ -147,16 +146,16 @@ export function ProviderConfigForm() {
                   provider.name === value && provider.id !== providerConfig.id,
                 )
                 if (duplicateProvider) {
-                  return i18n.t("options.apiProviders.form.duplicateProviderName", [value])
+                  return `重复的提供商名称 "${value}"`
                 }
                 return undefined
               },
             }}
           >
-            {field => <field.InputFieldAutoSave formForSubmit={form} label={i18n.t("options.apiProviders.form.fields.name")} />}
+            {field => <field.InputFieldAutoSave formForSubmit={form} label="名称" />}
           </form.AppField>
           <form.AppField name="description">
-            {field => <field.InputFieldAutoSave formForSubmit={form} label={i18n.t("options.apiProviders.form.fields.description")} />}
+            {field => <field.InputFieldAutoSave formForSubmit={form} label="描述" />}
           </form.AppField>
 
           <APIKeyField form={form} />
@@ -177,16 +176,16 @@ export function ProviderConfigForm() {
         <div className="flex justify-end mt-8">
           <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
             <AlertDialogTrigger render={<Button type="button" variant="destructive" />}>
-              {i18n.t("options.apiProviders.form.delete")}
+              删除
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
-                <AlertDialogTitle>{i18n.t("options.apiProviders.form.deleteDialog.title")}</AlertDialogTitle>
-                <AlertDialogDescription>{i18n.t("options.apiProviders.form.deleteDialog.description")}</AlertDialogDescription>
+                <AlertDialogTitle>删除提供商？</AlertDialogTitle>
+                <AlertDialogDescription>此操作无法撤销。使用此提供商的功能将自动重新分配到其他可用提供商。</AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>{i18n.t("options.apiProviders.form.deleteDialog.cancel")}</AlertDialogCancel>
-                <AlertDialogAction variant="destructive" onClick={handleDelete}>{i18n.t("options.apiProviders.form.deleteDialog.confirm")}</AlertDialogAction>
+                <AlertDialogCancel>取消</AlertDialogCancel>
+                <AlertDialogAction variant="destructive" onClick={handleDelete}>删除</AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>

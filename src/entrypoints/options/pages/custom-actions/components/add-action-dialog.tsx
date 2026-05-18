@@ -1,13 +1,11 @@
 import type { CustomActionTemplate } from "@/utils/constants/custom-action-templates"
 import { Icon } from "@iconify/react"
-import { i18n } from "#imports"
 import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/base-ui/dialog"
+import { getChineseText } from "@/utils/chinese-text"
 import { CUSTOM_ACTION_TEMPLATES } from "@/utils/constants/custom-action-templates"
 
-type TemplateI18nKey = Parameters<typeof i18n.t>[0]
-
 function tTemplateKey(key: string) {
-  return i18n.t(key as TemplateI18nKey)
+  return getChineseText(key)
 }
 
 export function AddActionDialog({ onSelect }: { onSelect: (template: CustomActionTemplate) => void }) {
@@ -15,10 +13,10 @@ export function AddActionDialog({ onSelect }: { onSelect: (template: CustomActio
     <DialogContent className="sm:max-w-md">
       <DialogHeader>
         <DialogTitle>
-          {i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.templates.dialogTitle")}
+          选择模板
         </DialogTitle>
         <DialogDescription>
-          {i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.templates.dialogDescription")}
+          选择模板快速创建新的 AI 指令，或从空白开始。
         </DialogDescription>
       </DialogHeader>
       <div className="grid gap-2">

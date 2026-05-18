@@ -2,7 +2,6 @@
 import type { ProviderConfig } from "@/types/config/provider"
 import { act, fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
-import { i18n } from "#imports"
 import { TooltipProvider } from "@/components/ui/base-ui/tooltip"
 import { SelectionToolbarFooterContent } from "../selection-toolbar-footer-content"
 
@@ -74,13 +73,13 @@ describe("selectionToolbarFooterContent", () => {
 
     fireEvent.click(screen.getByTestId("provider-selector"))
     await act(async () => {
-      fireEvent.click(screen.getByRole("button", { name: "action.viewContextDetails" }))
+      fireEvent.click(screen.getByRole("button", { name: "上下文" }))
       await Promise.resolve()
     })
 
     expect(onProviderChange).toHaveBeenCalledWith("microsoft-translate-default")
-    expect(screen.getByText(i18n.t("action.contextDetailsTitleLabel"))).toBeInTheDocument()
-    expect(screen.getByText(i18n.t("action.contextDetailsParagraphsLabel"))).toBeInTheDocument()
+    expect(screen.getByText("标题")).toBeInTheDocument()
+    expect(screen.getByText("段落内容")).toBeInTheDocument()
     expect(screen.getByText("Page Title")).toBeInTheDocument()
     expect(screen.getByText("Context text")).toBeInTheDocument()
     expect(screen.getByRole("button", { name: "Save to Notebase" })).toBeInTheDocument()
@@ -90,7 +89,7 @@ describe("selectionToolbarFooterContent", () => {
     expect(contextPreview?.className).toContain("[overflow-wrap:anywhere]")
 
     await act(async () => {
-      fireEvent.click(screen.getByRole("button", { name: "action.regenerate" }))
+      fireEvent.click(screen.getByRole("button", { name: "重新生成" }))
       await Promise.resolve()
     })
 
@@ -112,7 +111,7 @@ describe("selectionToolbarFooterContent", () => {
     )
 
     await act(async () => {
-      fireEvent.click(screen.getByRole("button", { name: "action.viewContextDetails" }))
+      fireEvent.click(screen.getByRole("button", { name: "上下文" }))
       await Promise.resolve()
     })
 

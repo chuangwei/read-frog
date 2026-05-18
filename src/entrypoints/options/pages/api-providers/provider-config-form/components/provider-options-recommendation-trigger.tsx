@@ -2,7 +2,6 @@ import type { JSONValue } from "ai"
 import { Icon } from "@iconify/react"
 import { dequal } from "dequal"
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react"
-import { i18n } from "#imports"
 import { Button } from "@/components/ui/base-ui/button"
 import {
   Popover,
@@ -129,7 +128,7 @@ export function ProviderOptionsRecommendationTrigger({
             type="button"
             variant="ghost"
             size="icon-xs"
-            aria-label={i18n.t("options.apiProviders.form.providerOptionsRecommendationTrigger")}
+            aria-label="查看推荐的提供商选项"
             className={cn(
               "text-muted-foreground hover:text-foreground transition-colors duration-700 ease-in-out",
               isFlashing && "text-primary",
@@ -141,8 +140,8 @@ export function ProviderOptionsRecommendationTrigger({
       </PopoverTrigger>
       <PopoverContent align="end" className="w-80 gap-3">
         <PopoverHeader>
-          <PopoverTitle>{i18n.t("options.apiProviders.form.providerOptionsRecommendationTitle")}</PopoverTitle>
-          <PopoverDescription>{i18n.t("options.apiProviders.form.providerOptionsRecommendationDescription")}</PopoverDescription>
+          <PopoverTitle>检测到推荐的提供商选项</PopoverTitle>
+          <PopoverDescription>请先检查，再手动应用推荐配置。</PopoverDescription>
         </PopoverHeader>
         <JSONCodeEditor
           value={recommendationJson}
@@ -158,8 +157,8 @@ export function ProviderOptionsRecommendationTrigger({
             onClick={handleApply}
           >
             {isApplied
-              ? i18n.t("options.apiProviders.form.providerOptionsRecommendationApplied")
-              : i18n.t("options.apiProviders.form.providerOptionsRecommendationApply")}
+              ? "已应用"
+              : "应用"}
           </Button>
         </div>
       </PopoverContent>

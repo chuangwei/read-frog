@@ -1,5 +1,5 @@
 import { Icon } from "@iconify/react"
-import { browser, i18n } from "#imports"
+import { browser } from "#imports"
 import { Button } from "@/components/ui/base-ui/button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/base-ui/tooltip"
 
@@ -16,7 +16,7 @@ export function TranslationHubButton() {
         <Icon icon="tabler:language-hiragana" />
       </TooltipTrigger>
       <TooltipContent className="max-w-[200px] text-wrap">
-        {i18n.t("popup.hub.tooltip")}
+        一次性调用多个翻译模型翻译文本
       </TooltipContent>
     </Tooltip>
   )

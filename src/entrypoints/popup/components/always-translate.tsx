@@ -1,6 +1,5 @@
 import { useAtom, useAtomValue } from "jotai"
 import { Activity } from "react"
-import { i18n } from "#imports"
 import { Switch } from "@/components/ui/base-ui/switch"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
 import { isCurrentSiteInPatternsAtom, toggleCurrentSiteAtom } from "../atoms/auto-translate"
@@ -21,7 +20,7 @@ export function AlwaysTranslate() {
     <Activity mode={shouldShow ? "visible" : "hidden"}>
       <div className="flex items-center justify-between gap-2">
         <span className="text-[13px] font-medium">
-          {i18n.t("popup.alwaysTranslate")}
+          总是翻译这个网站
         </span>
         <Switch
           checked={isCurrentSiteInPatterns}

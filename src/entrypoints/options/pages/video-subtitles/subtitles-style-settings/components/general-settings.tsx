@@ -3,7 +3,6 @@ import { Icon } from "@iconify/react"
 import { deepmerge } from "deepmerge-ts"
 import { useAtom } from "jotai"
 import { useEffect, useState } from "react"
-import { i18n } from "#imports"
 import { Button } from "@/components/ui/base-ui/button"
 import { Card } from "@/components/ui/base-ui/card"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/base-ui/field"
@@ -12,6 +11,7 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectVa
 import { Slider } from "@/components/ui/base-ui/slider"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/base-ui/tooltip"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
+import { getChineseText } from "@/utils/chinese-text"
 import { DEFAULT_BACKGROUND_OPACITY, DEFAULT_DISPLAY_MODE, DEFAULT_TRANSLATION_POSITION, MAX_BACKGROUND_OPACITY, MIN_BACKGROUND_OPACITY } from "@/utils/constants/subtitles"
 
 const SLIDER_ROW_CLASS_NAME = "gap-0"
@@ -61,7 +61,7 @@ export function GeneralSettings() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Icon icon="tabler:settings" className="size-4" />
-          <Label className="text-sm font-semibold">{i18n.t("options.videoSubtitles.style.generalSettings")}</Label>
+          <Label className="text-sm font-semibold">通用设置</Label>
         </div>
         <Tooltip>
           <TooltipTrigger
@@ -69,29 +69,29 @@ export function GeneralSettings() {
           >
             <Icon icon="tabler:refresh" />
           </TooltipTrigger>
-          <TooltipContent>{i18n.t("options.videoSubtitles.style.reset")}</TooltipContent>
+          <TooltipContent>重置为默认</TooltipContent>
         </Tooltip>
       </div>
 
       <FieldGroup>
         <Field orientation="responsive-compact">
-          <FieldLabel className="text-sm whitespace-nowrap">{i18n.t("options.videoSubtitles.style.displayMode.title")}</FieldLabel>
+          <FieldLabel className="text-sm whitespace-nowrap">显示模式</FieldLabel>
           <Select value={displayMode} onValueChange={handleDisplayModeChange}>
             <SelectTrigger className="h-8">
               <SelectValue>
-                {i18n.t(`options.videoSubtitles.style.displayMode.${displayMode}`)}
+                {getChineseText(`options.videoSubtitles.style.displayMode.${displayMode}`)}
               </SelectValue>
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
                 <SelectItem value="bilingual">
-                  {i18n.t("options.videoSubtitles.style.displayMode.bilingual")}
+                  双语模式
                 </SelectItem>
                 <SelectItem value="originalOnly">
-                  {i18n.t("options.videoSubtitles.style.displayMode.originalOnly")}
+                  仅原文
                 </SelectItem>
                 <SelectItem value="translationOnly">
-                  {i18n.t("options.videoSubtitles.style.displayMode.translationOnly")}
+                  仅译文
                 </SelectItem>
               </SelectGroup>
             </SelectContent>
@@ -100,20 +100,20 @@ export function GeneralSettings() {
 
         {displayMode === "bilingual" && (
           <Field orientation="responsive-compact">
-            <FieldLabel className="text-sm whitespace-nowrap">{i18n.t("options.videoSubtitles.style.translationPosition.title")}</FieldLabel>
+            <FieldLabel className="text-sm whitespace-nowrap">译文位置</FieldLabel>
             <Select value={translationPosition} onValueChange={handleTranslationPositionChange}>
               <SelectTrigger className="h-8">
                 <SelectValue>
-                  {i18n.t(`options.videoSubtitles.style.translationPosition.${translationPosition}`)}
+                  {getChineseText(`options.videoSubtitles.style.translationPosition.${translationPosition}`)}
                 </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>
                   <SelectItem value="above">
-                    {i18n.t("options.videoSubtitles.style.translationPosition.above")}
+                    上方
                   </SelectItem>
                   <SelectItem value="below">
-                    {i18n.t("options.videoSubtitles.style.translationPosition.below")}
+                    下方
                   </SelectItem>
                 </SelectGroup>
               </SelectContent>
@@ -123,7 +123,7 @@ export function GeneralSettings() {
 
         <Field className={SLIDER_ROW_CLASS_NAME}>
           <div className={SLIDER_ROW_CONTENT_CLASS_NAME}>
-            <FieldLabel className={SLIDER_LABEL_CLASS_NAME}>{i18n.t("options.videoSubtitles.style.backgroundOpacity")}</FieldLabel>
+            <FieldLabel className={SLIDER_LABEL_CLASS_NAME}>背景透明度</FieldLabel>
             <div className="w-full min-w-0 @xs/field-group:ml-auto @xs/field-group:max-w-[15rem]">
               <div className="flex min-w-0 items-center gap-2">
                 <Slider

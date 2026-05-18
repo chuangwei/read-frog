@@ -16,6 +16,7 @@ const ContextMenuPage = lazy(() => import("./pages/context-menu").then(module =>
 const InputTranslationPage = lazy(() => import("./pages/input-translation").then(module => ({ default: module.InputTranslationPage })))
 const TextToSpeechPage = lazy(() => import("./pages/text-to-speech").then(module => ({ default: module.TextToSpeechPage })))
 const StatisticsPage = lazy(() => import("./pages/statistics").then(module => ({ default: module.StatisticsPage })))
+const SavedItemsPage = lazy(() => import("./pages/saved-items").then(module => ({ default: module.SavedItemsPage })))
 const ConfigPage = lazy(() => import("./pages/config").then(module => ({ default: module.ConfigPage })))
 
 const ROUTE_COMPONENTS: Record<RoutePath, ComponentType> = {
@@ -30,6 +31,7 @@ const ROUTE_COMPONENTS: Record<RoutePath, ComponentType> = {
   "/input-translation": InputTranslationPage,
   "/tts": TextToSpeechPage,
   "/statistics": StatisticsPage,
+  "/saved-items": SavedItemsPage,
   "/config": ConfigPage,
 }
 

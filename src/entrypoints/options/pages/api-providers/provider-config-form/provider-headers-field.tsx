@@ -1,7 +1,6 @@
 import type { APIProviderConfig } from "@/types/config/provider"
 import { useStore } from "@tanstack/react-form"
 import { useCallback } from "react"
-import { i18n } from "#imports"
 import { HelpTooltip } from "@/components/help-tooltip"
 import { isLLMProviderConfig } from "@/types/config/provider"
 import { getDefaultProviderHeaders } from "@/utils/providers/headers"
@@ -20,17 +19,17 @@ function parseHeadersJson(input: string): { valid: true, value: Record<string, u
   try {
     const parsed = JSON.parse(input)
     if (!isPlainObject(parsed)) {
-      return { valid: false, error: i18n.t("options.apiProviders.form.invalidJson") }
+      return { valid: false, error: "JSON 格式无效" }
     }
 
     if (Object.values(parsed).some(value => typeof value !== "string")) {
-      return { valid: false, error: i18n.t("options.apiProviders.form.invalidJson") }
+      return { valid: false, error: "JSON 格式无效" }
     }
 
     return { valid: true, value: parsed }
   }
   catch {
-    return { valid: false, error: i18n.t("options.apiProviders.form.invalidJson") }
+    return { valid: false, error: "JSON 格式无效" }
   }
 }
 
@@ -74,8 +73,8 @@ export const ProviderHeadersField = withForm({
         placeholder={placeholderText}
         label={(
           <div className="flex items-center gap-1.5">
-            <span>{i18n.t("options.apiProviders.form.headers")}</span>
-            <HelpTooltip>{i18n.t("options.apiProviders.form.headersHint")}</HelpTooltip>
+            <span>请求头</span>
+            <HelpTooltip>{"创建 AI 提供商客户端时发送的自定义 HTTP 请求头。留空则使用提供商默认值；填写 {} 可禁用默认值。"}</HelpTooltip>
           </div>
         )}
       />

@@ -4,7 +4,7 @@ import {
   langCodeISO6393Schema,
 } from "@read-frog/definitions"
 import { camelCase } from "case-anything"
-import { i18n } from "#imports"
+import { getChineseText } from "@/utils/chinese-text"
 
 export interface LanguageItem<T extends LangCodeISO6393 | "auto" = LangCodeISO6393 | "auto"> {
   value: T
@@ -13,7 +13,7 @@ export interface LanguageItem<T extends LangCodeISO6393 | "auto" = LangCodeISO63
 }
 
 export function getLanguageName(code: LangCodeISO6393) {
-  return i18n.t(`languages.${camelCase(code)}` as Parameters<typeof i18n.t>[0])
+  return getChineseText(`languages.${camelCase(code)}`)
 }
 
 export function getLanguageLabel(code: LangCodeISO6393) {

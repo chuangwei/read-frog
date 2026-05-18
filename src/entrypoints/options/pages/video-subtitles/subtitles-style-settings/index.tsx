@@ -1,4 +1,3 @@
-import { i18n } from "#imports"
 import { ConfigCard } from "../../../components/config-card"
 import { GeneralSettings } from "./components/general-settings"
 import { MainSubtitlesStyle } from "./components/main-subtitles-style"
@@ -10,8 +9,8 @@ export function SubtitlesStyleSettings() {
     <ConfigCard
       id="subtitles-style"
       className="lg:flex-col"
-      title={i18n.t("options.videoSubtitles.style.title")}
-      description={i18n.t("options.videoSubtitles.style.description")}
+      title="字幕样式"
+      description="自定义字幕外观"
     >
       <SubtitlesPreview />
 

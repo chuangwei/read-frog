@@ -1,6 +1,5 @@
 import { Icon } from "@iconify/react"
 import { Link, useLocation } from "react-router"
-import { i18n } from "#imports"
 import {
   Collapsible,
   CollapsibleContent,
@@ -27,48 +26,48 @@ export function SettingsNav() {
 
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>{i18n.t("options.sidebar.settings")}</SidebarGroupLabel>
+      <SidebarGroupLabel>设置</SidebarGroupLabel>
       <SidebarGroupContent>
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton render={<Link to="/" />} isActive={pathname === "/"}>
               <Icon icon="tabler:adjustments-horizontal" />
-              <span>{i18n.t("options.general.title")}</span>
+              <span>通用</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
 
           <SidebarMenuItem>
             <SidebarMenuButton render={<Link to="/api-providers" />} isActive={pathname === "/api-providers"}>
               <Icon icon="tabler:api" />
-              <span>{i18n.t("options.apiProviders.title")}</span>
+              <span>API 提供商</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
 
           <SidebarMenuItem>
             <SidebarMenuButton render={<Link to="/custom-actions" />} isActive={pathname === "/custom-actions"}>
               <Icon icon="tabler:sparkles" />
-              <span>{i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.title")}</span>
+              <span>自定义 AI 指令</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
 
           <SidebarMenuItem>
             <SidebarMenuButton render={<Link to="/translation" />} isActive={pathname === "/translation"}>
               <Icon icon="ri:translate" />
-              <span>{i18n.t("options.translation.title")}</span>
+              <span>翻译</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
 
           <SidebarMenuItem>
             <SidebarMenuButton render={<Link to="/video-subtitles" />} isActive={pathname === "/video-subtitles"}>
               <Icon icon="tabler:subtitles" />
-              <span>{i18n.t("options.videoSubtitles.title")}</span>
+              <span>视频字幕</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
 
           <SidebarMenuItem>
             <SidebarMenuButton render={<Link to="/input-translation" />} isActive={pathname === "/input-translation"}>
               <Icon icon="tabler:keyboard" />
-              <span>{i18n.t("options.overlayTools.inputTranslation.title")}</span>
+              <span>输入翻译</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
 
@@ -76,7 +75,7 @@ export function SettingsNav() {
             <SidebarMenuItem>
               <CollapsibleTrigger render={<SidebarMenuButton isActive={isOverlayToolsActive} />}>
                 <Icon icon="tabler:layers-intersect" />
-                <span>{i18n.t("options.overlayTools.title")}</span>
+                <span>悬浮工具</span>
                 <Icon
                   icon="tabler:chevron-right"
                   className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90"
@@ -86,17 +85,17 @@ export function SettingsNav() {
                 <SidebarMenuSub>
                   <SidebarMenuSubItem>
                     <SidebarMenuSubButton render={<Link to="/floating-button" />} isActive={pathname === "/floating-button"}>
-                      <span>{i18n.t("options.overlayTools.floatingButton.title")}</span>
+                      <span>悬浮按钮</span>
                     </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
                   <SidebarMenuSubItem>
                     <SidebarMenuSubButton render={<Link to="/selection-toolbar" />} isActive={pathname === "/selection-toolbar"}>
-                      <span>{i18n.t("options.overlayTools.selectionToolbar.title")}</span>
+                      <span>选择工具栏</span>
                     </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
                   <SidebarMenuSubItem>
                     <SidebarMenuSubButton render={<Link to="/context-menu" />} isActive={pathname === "/context-menu"}>
-                      <span>{i18n.t("options.overlayTools.contextMenu.title")}</span>
+                      <span>右键菜单</span>
                     </SidebarMenuSubButton>
                   </SidebarMenuSubItem>
                 </SidebarMenuSub>
@@ -108,7 +107,7 @@ export function SettingsNav() {
             <SidebarMenuItem>
               <SidebarMenuButton render={<Link to="/tts" />} isActive={pathname === "/tts"}>
                 <Icon icon="tabler:speakerphone" />
-                <span>{i18n.t("options.tts.title")}</span>
+                <span>文本转语音</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           )}
@@ -116,14 +115,14 @@ export function SettingsNav() {
           <SidebarMenuItem>
             <SidebarMenuButton render={<Link to="/statistics" />} isActive={pathname === "/statistics"}>
               <Icon icon="tabler:chart-dots" />
-              <span>{i18n.t("options.statistics.title")}</span>
+              <span>统计</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
 
           <SidebarMenuItem>
             <SidebarMenuButton render={<Link to="/config" />} isActive={pathname === "/config"}>
               <Icon icon="tabler:settings" />
-              <span>{i18n.t("options.config.title")}</span>
+              <span>配置</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

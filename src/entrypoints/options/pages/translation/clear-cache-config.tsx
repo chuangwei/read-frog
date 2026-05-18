@@ -1,6 +1,6 @@
 import { IconTrash } from "@tabler/icons-react"
 import { useState } from "react"
-import { i18n } from "#imports"
+
 import {
   AlertDialog,
   AlertDialogAction,
@@ -35,25 +35,25 @@ export function ClearCacheConfig() {
   }
 
   return (
-    <ConfigCard id="clear-cache" title={i18n.t("options.general.clearCache.title")} description={i18n.t("options.general.clearCache.description")}>
+    <ConfigCard id="clear-cache" title="清理缓存" description="清理浏览器中的所有翻译缓存">
       <AlertDialog open={open} onOpenChange={setOpen}>
         <div className="w-full flex justify-end">
           <AlertDialogTrigger render={<Button variant="destructive" disabled={isClearing} />}>
             <IconTrash className="size-4" />
-            {isClearing ? i18n.t("options.general.clearCache.clearing") : i18n.t("options.general.clearCache.dialog.trigger")}
+            {isClearing ? "清理中..." : "清理缓存"}
           </AlertDialogTrigger>
         </div>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>{i18n.t("options.general.clearCache.dialog.title")}</AlertDialogTitle>
+            <AlertDialogTitle>清理缓存</AlertDialogTitle>
             <AlertDialogDescription>
-              {i18n.t("options.general.clearCache.dialog.description")}
+              此操作将清理所有翻译缓存。此操作无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>{i18n.t("options.general.clearCache.dialog.cancel")}</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction variant="destructive" onClick={handleClearCache} disabled={isClearing}>
-              {isClearing ? i18n.t("options.general.clearCache.clearing") : i18n.t("options.general.clearCache.dialog.confirm")}
+              {isClearing ? "清理中..." : "确认"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

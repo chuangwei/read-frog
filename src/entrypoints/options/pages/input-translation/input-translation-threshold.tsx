@@ -1,6 +1,5 @@
 import { useAtom } from "jotai"
 import { toast } from "sonner"
-import { i18n } from "#imports"
 import { HelpTooltip } from "@/components/help-tooltip"
 import { Field, FieldContent, FieldLabel } from "@/components/ui/base-ui/field"
 import { Input } from "@/components/ui/base-ui/input"
@@ -18,14 +17,14 @@ export function InputTranslationThreshold() {
   return (
     <ConfigCard
       id="input-translation-threshold-section"
-      title={i18n.t("options.inputTranslation.threshold.title")}
-      description={i18n.t("options.inputTranslation.threshold.description")}
+      title="触发阈值"
+      description="连续空格按键之间的时间间隔"
     >
       <Field orientation="responsive">
         <FieldContent className="self-center">
           <FieldLabel htmlFor="input-translation-threshold">
-            {i18n.t("options.inputTranslation.threshold.label")}
-            <HelpTooltip>{i18n.t("options.inputTranslation.threshold.hint")}</HelpTooltip>
+            阈值 (毫秒)
+            <HelpTooltip>连续空格按键之间的时间间隔 (100-1000毫秒)</HelpTooltip>
           </FieldLabel>
         </FieldContent>
         <Input
@@ -45,7 +44,7 @@ export function InputTranslationThreshold() {
               })
             }
             else {
-              toast.error(i18n.t("options.inputTranslation.threshold.error", [MIN_THRESHOLD, MAX_THRESHOLD]))
+              toast.error(`数值必须在 ${MIN_THRESHOLD} 到 ${MAX_THRESHOLD} 之间`)
             }
           }}
           onBlur={(e) => {

@@ -7,9 +7,6 @@ import { TranslateButton } from ".."
 const prepareToolbarOpenMock = vi.fn()
 
 vi.mock("#imports", () => ({
-  i18n: {
-    t: (key: string) => key,
-  },
 }))
 
 vi.mock("@/components/ui/selection-popover", () => ({
@@ -40,7 +37,7 @@ describe("translateButton", () => {
   it("blurs the toolbar trigger before opening the translation popover", () => {
     render(<TranslateButton />)
 
-    const trigger = screen.getByRole("button", { name: "action.translation" })
+    const trigger = screen.getByRole("button", { name: "翻译" })
     const blurSpy = vi.spyOn(trigger, "blur")
 
     trigger.focus()

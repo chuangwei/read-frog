@@ -1,7 +1,6 @@
 import { Combobox as ComboboxPrimitive } from "@base-ui/react"
 import { Icon } from "@iconify/react"
 import { useMutation } from "@tanstack/react-query"
-import { i18n } from "#imports"
 import LoadingDots from "@/components/loading-dots"
 import { Button } from "@/components/ui/base-ui/button"
 import {
@@ -35,11 +34,11 @@ export function ModelSuggestionButton({
   const mutation = useMutation({
     mutationKey: ["fetchModels", baseURL],
     meta: {
-      errorDescription: i18n.t("options.apiProviders.form.models.fetchError"),
+      errorDescription: "获取模型失败",
     },
     mutationFn: async () => {
       if (!apiKey) {
-        throw new Error(i18n.t("options.apiProviders.form.models.apiKeyRequired"))
+        throw new Error("请先添加 API 密钥")
       }
 
       const response = await fetch(`${baseURL}/models`, {
@@ -74,7 +73,7 @@ export function ModelSuggestionButton({
         disabled={isDisabled}
       >
         <Icon icon="tabler:list-search" className="size-3.5" />
-        {i18n.t("options.apiProviders.form.models.fetchModels")}
+        获取可用模型
       </Button>
     )
   }
@@ -84,7 +83,7 @@ export function ModelSuggestionButton({
     return (
       <Button type="button" variant="outline" size="xs" disabled>
         <LoadingDots className="scale-75" />
-        {i18n.t("options.apiProviders.form.models.fetchModels")}
+        获取可用模型
       </Button>
     )
   }
@@ -100,7 +99,7 @@ export function ModelSuggestionButton({
         className="text-red-500 hover:text-red-500"
       >
         <Icon icon="tabler:alert-circle" className="size-3.5" />
-        {i18n.t("options.apiProviders.form.models.clickToRetry")}
+        点击重试
       </Button>
     )
   }
@@ -118,7 +117,7 @@ export function ModelSuggestionButton({
           onClick={handleFetch}
         >
           <Icon icon="tabler:list" />
-          {i18n.t("options.apiProviders.form.models.noModels")}
+          没有可用的模型
         </Button>
       )
     }
@@ -134,10 +133,10 @@ export function ModelSuggestionButton({
       >
         <ComboboxPrimitive.Trigger render={<Button type="button" variant="outline" size="xs" />}>
           <Icon icon="tabler:list" />
-          {i18n.t("options.apiProviders.form.models.selectModel")}
+          选择模型
         </ComboboxPrimitive.Trigger>
         <ComboboxContent align="end" className="w-64">
-          <ComboboxInput showTrigger={false} placeholder={i18n.t("options.apiProviders.form.models.searchModels")} />
+          <ComboboxInput showTrigger={false} placeholder="搜索模型..." />
           <ComboboxList>
             {(model: string) => (
               <ComboboxItem key={model} value={model}>
@@ -145,7 +144,7 @@ export function ModelSuggestionButton({
               </ComboboxItem>
             )}
           </ComboboxList>
-          <ComboboxEmpty>{i18n.t("options.apiProviders.form.models.noModelsFound")}</ComboboxEmpty>
+          <ComboboxEmpty>未找到模型</ComboboxEmpty>
         </ComboboxContent>
       </Combobox>
     )

@@ -1,6 +1,5 @@
 import { Icon } from "@iconify/react"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
-import { i18n } from "#imports"
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -34,7 +33,7 @@ export function ProductNav() {
 
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>{i18n.t("options.sidebar.product")}</SidebarGroupLabel>
+      <SidebarGroupLabel>产品</SidebarGroupLabel>
       <SidebarGroupContent>
         <SidebarMenu>
           <SidebarMenuItem className="relative">
@@ -43,7 +42,7 @@ export function ProductNav() {
               className={cn(showSurveyIndicator && "text-primary font-semibold hover:text-primary active:text-primary")}
             >
               <Icon icon="tabler:message-question" />
-              <span>{i18n.t("options.survey.title")}</span>
+              <span>改进字幕 🎁</span>
             </SidebarMenuButton>
             <AnimatedIndicator show={showSurveyIndicator && open} />
           </SidebarMenuItem>

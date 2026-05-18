@@ -2,7 +2,6 @@ import { Combobox as ComboboxPrimitive } from "@base-ui/react"
 import { IconChevronDown } from "@tabler/icons-react"
 import { useAtom } from "jotai"
 import { useMemo } from "react"
-import { i18n } from "#imports"
 import { filterLanguage, getTargetLanguageItems } from "@/components/language-combobox-options"
 import { Button } from "@/components/ui/base-ui/button"
 import {
@@ -24,7 +23,7 @@ export function TargetLanguageSelector() {
     () => languageItems.find(item => item.value === language.targetCode) ?? null,
     [language.targetCode, languageItems],
   )
-  const title = currentItem?.label ?? i18n.t("side.targetLang")
+  const title = currentItem?.label ?? "目标语言"
 
   return (
     <Combobox
@@ -46,13 +45,13 @@ export function TargetLanguageSelector() {
             variant="ghost-secondary"
             size="sm"
             className="max-w-40 justify-between gap-1 px-2"
-            aria-label={i18n.t("side.targetLang")}
+            aria-label="目标语言"
             title={title}
             data-rf-no-drag
           />
         )}
       >
-        <span className="min-w-0 truncate">{currentItem?.name ?? i18n.t("side.targetLang")}</span>
+        <span className="min-w-0 truncate">{currentItem?.name ?? "目标语言"}</span>
         <IconChevronDown className="size-3.5 text-muted-foreground" />
       </ComboboxPrimitive.Trigger>
       <ComboboxContent
@@ -63,7 +62,7 @@ export function TargetLanguageSelector() {
       >
         <ComboboxInput
           showTrigger={false}
-          placeholder={i18n.t("translationHub.searchLanguages")}
+          placeholder="搜索语言..."
         />
         <ComboboxList>
           {item => (
@@ -72,7 +71,7 @@ export function TargetLanguageSelector() {
             </ComboboxItem>
           )}
         </ComboboxList>
-        <ComboboxEmpty>{i18n.t("translationHub.noLanguagesFound")}</ComboboxEmpty>
+        <ComboboxEmpty>未找到语言</ComboboxEmpty>
       </ComboboxContent>
     </Combobox>
   )

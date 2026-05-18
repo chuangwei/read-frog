@@ -2,7 +2,6 @@ import { IconLoader2, IconPlayerStopFilled, IconVolume } from "@tabler/icons-rea
 import { useAtomValue } from "jotai"
 import { useCallback } from "react"
 import { toast } from "sonner"
-import { i18n } from "#imports"
 import { useTextToSpeech } from "@/hooks/use-text-to-speech"
 import { ANALYTICS_SURFACE } from "@/types/analytics"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
@@ -24,7 +23,7 @@ export function SpeakButton() {
     }
 
     if (!selectionContent) {
-      toast.error(i18n.t("speak.noTextSelected"))
+      toast.error("未选择文本")
       return
     }
 
@@ -33,10 +32,10 @@ export function SpeakButton() {
   }, [handlePress, isBusy, play, selectionContent, stop, ttsConfig])
 
   const tooltipText = isFetching
-    ? i18n.t("speak.fetchingAudio")
+    ? "正在获取音频..."
     : isPlaying
-      ? i18n.t("action.playing")
-      : i18n.t("action.speak")
+      ? "播放中"
+      : "朗读"
 
   return (
     <SelectionToolbarTooltip

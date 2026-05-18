@@ -3,7 +3,6 @@ import type { Config } from "@/types/config/config"
 import { render, screen } from "@testing-library/react"
 import { createStore, Provider } from "jotai"
 import { describe, expect, it, vi } from "vitest"
-import { i18n } from "#imports"
 import { configAtom } from "@/utils/atoms/config"
 import { DEFAULT_CONFIG } from "@/utils/constants/config"
 import { CustomActionConfigForm } from ".."
@@ -30,7 +29,7 @@ vi.mock("../output-schema-field", () => ({
 
 vi.mock("../notebase-connection-field", () => ({
   NotebaseConnectionField: () => (
-    <div>{i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.form.notebase.title")}</div>
+    <div>笔记库连接</div>
   ),
 }))
 
@@ -70,7 +69,7 @@ describe("customActionConfigForm beta gating", () => {
     )
 
     expect(
-      screen.queryByText(i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.form.notebase.title")),
+      screen.queryByText("笔记库连接"),
     ).not.toBeInTheDocument()
   })
 })

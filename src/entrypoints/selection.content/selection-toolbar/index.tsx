@@ -1,5 +1,7 @@
+import type { SelectionSession } from "./atoms"
+import type { SavedItemCreateInput, SavedItemScreenshotViewportRect } from "@/types/saved-item"
 import { useAtom, useAtomValue, useSetAtom } from "jotai"
-import { useCallback, useEffect, useLayoutEffect, useRef } from "react"
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from "react"
 import {
   SELECTION_CONTENT_OVERLAY_LAYERS,
   SELECTION_CONTENT_OVERLAY_ROOT_ATTRIBUTE,
@@ -9,10 +11,12 @@ import { NOTRANSLATE_CLASS } from "@/utils/constants/dom-labels"
 import { MARGIN } from "@/utils/constants/selection"
 import { cn } from "@/utils/styles/utils"
 import { matchDomainPattern } from "@/utils/url"
-import { buildContextSnapshot, readSelectionSnapshot } from "../utils"
+import { SaveItemButton } from "../components/save-item-button"
+import { buildContextSnapshot, readSelectionSnapshot, toLiveRange } from "../utils"
 import {
   clearSelectionStateAtom,
   isSelectionToolbarVisibleAtom,
+  selectionSessionAtom,
   setSelectionStateAtom,
 } from "./atoms"
 import { CloseButton, DropEvent } from "./close-button"
@@ -38,6 +42,48 @@ const SELECTION_GUARD_INTERACTIVE_SELECTOR = [
 ].join(", ")
 
 const SELECTION_OVERLAY_ROOT_SELECTOR = `[${SELECTION_CONTENT_OVERLAY_ROOT_ATTRIBUTE}]`
+const SAVED_ITEM_SCREENSHOT_MARGIN = 15
+
+function getSelectionScreenshotViewportRect(
+  selectionSession: SelectionSession,
+): SavedItemScreenshotViewportRect | null {
+  const rects = selectionSession.selectionSnapshot.ranges
+    .map((rangeSnapshot) => {
+      try {
+        return toLiveRange(rangeSnapshot).getBoundingClientRect()
+      }
+      catch {
+        return null
+      }
+    })
+    .filter((rect): rect is DOMRect => !!rect && rect.width > 0 && rect.height > 0)
+
+  if (rects.length === 0) {
+    return null
+  }
+
+  const left = Math.min(...rects.map(rect => rect.left))
+  const top = Math.min(...rects.map(rect => rect.top))
+  const right = Math.max(...rects.map(rect => rect.right))
+  const bottom = Math.max(...rects.map(rect => rect.bottom))
+  const viewportWidth = window.innerWidth
+  const viewportHeight = window.innerHeight
+  const x = Math.max(0, left - SAVED_ITEM_SCREENSHOT_MARGIN)
+  const y = Math.max(0, top - SAVED_ITEM_SCREENSHOT_MARGIN)
+  const clampedRight = Math.min(viewportWidth, right + SAVED_ITEM_SCREENSHOT_MARGIN)
+  const clampedBottom = Math.min(viewportHeight, bottom + SAVED_ITEM_SCREENSHOT_MARGIN)
+  const width = Math.max(1, clampedRight - x)
+  const height = Math.max(1, clampedBottom - y)
+
+  return {
+    x,
+    y,
+    width,
+    height,
+    viewportWidth,
+    viewportHeight,
+  }
+}
 
 function getInteractiveGuardTarget(event: MouseEvent) {
   const eventPath = event.composedPath()
@@ -226,6 +272,7 @@ export function SelectionToolbar() {
   const [isSelectionToolbarVisible, setIsSelectionToolbarVisible] = useAtom(isSelectionToolbarVisibleAtom)
   const setSelectionState = useSetAtom(setSelectionStateAtom)
   const clearSelectionState = useSetAtom(clearSelectionStateAtom)
+  const selectionSession = useAtomValue(selectionSessionAtom)
   const selectionToolbar = useAtomValue(configFieldsAtomMap.selectionToolbar)
   const dropdownOpenRef = useRef(false)
 
@@ -428,8 +475,32 @@ export function SelectionToolbar() {
   )
 
   const { features } = selectionToolbar
+  const savedItem = useMemo<SavedItemCreateInput | null>(() => {
+    if (!selectionSession) {
+      return null
+    }
+
+    return {
+      type: "selection",
+      sourceText: selectionSession.selectionSnapshot.text,
+      translatedText: null,
+      explanation: null,
+      note: null,
+      url: window.location.href,
+      title: document.title || null,
+      contextText: selectionSession.contextSnapshot.text,
+      videoTimeMs: null,
+      screenshotDataUrl: null,
+      screenshotCapturedAt: null,
+      captureScreenshot: true,
+      screenshotViewportRect: getSelectionScreenshotViewportRect(selectionSession),
+      tags: [],
+    }
+  }, [selectionSession])
+  const hasBuiltInSaveItemFeature = true
   const hasAnyEnabledFeature
-    = features.translate.enabled
+    = hasBuiltInSaveItemFeature
+      || features.translate.enabled
       || (!isFirefox && features.speak.enabled)
       || selectionToolbar.customActions.some(a => a.enabled !== false)
 
@@ -456,6 +527,11 @@ export function SelectionToolbar() {
             <div className="flex items-center overflow-x-auto overflow-y-hidden rounded-sm max-w-105 no-scrollbar">
               {features.translate.enabled && <TranslateButton />}
               {!isFirefox && features.speak.enabled && <SpeakButton />}
+              <SaveItemButton
+                className="h-7 rounded-none px-2"
+                item={savedItem}
+                tooltipScope="toolbar"
+              />
               <SelectionToolbarCustomActionButtons />
             </div>
             <CloseButton />

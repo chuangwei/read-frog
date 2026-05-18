@@ -4,7 +4,6 @@ import type { SelectionToolbarCustomAction } from "@/types/config/selection-tool
 import { render, screen } from "@testing-library/react"
 import { createStore, Provider } from "jotai"
 import { describe, expect, it } from "vitest"
-import { i18n } from "#imports"
 import { configAtom } from "@/utils/atoms/config"
 import { DEFAULT_CONFIG } from "@/utils/constants/config"
 import { SaveToNotebaseButton } from "../save-to-notebase-button"
@@ -56,6 +55,6 @@ describe("saveToNotebaseButton beta gating", () => {
       </Provider>,
     )
 
-    expect(screen.queryByRole("button", { name: i18n.t("action.saveToNotebase") })).not.toBeInTheDocument()
+    expect(screen.queryByRole("button", { name: "保存到笔记库" })).not.toBeInTheDocument()
   })
 })

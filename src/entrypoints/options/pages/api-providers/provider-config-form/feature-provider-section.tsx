@@ -3,12 +3,12 @@ import { Icon } from "@iconify/react"
 import { useStore } from "@tanstack/react-form"
 import { useAtomValue, useSetAtom } from "jotai"
 import { useState } from "react"
-import { i18n } from "#imports"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/base-ui/collapsible"
 import { Switch } from "@/components/ui/base-ui/switch"
 import { isLLMProvider } from "@/types/config/provider"
 import { configAtom, writeConfigAtom } from "@/utils/atoms/config"
-import { buildFeatureProviderPatch, FEATURE_KEYS, FEATURE_PROVIDER_DEFS, getFeatureLabelI18nKey } from "@/utils/constants/feature-providers"
+import { getChineseText } from "@/utils/chinese-text"
+import { buildFeatureProviderPatch, FEATURE_KEYS, FEATURE_PROVIDER_DEFS, getFeatureLabelKey } from "@/utils/constants/feature-providers"
 import { cn } from "@/utils/styles/utils"
 import { withForm } from "./form"
 
@@ -53,7 +53,7 @@ export const FeatureProviderSection = withForm({
               isOpen && "rotate-90",
             )}
           />
-          <span>{i18n.t("options.apiProviders.form.featureProviders")}</span>
+          <span>功能提供商</span>
         </CollapsibleTrigger>
         <CollapsibleContent>
           <div className="flex flex-col gap-3">
@@ -81,7 +81,7 @@ export const FeatureProviderSection = withForm({
                     }}
                   />
                   <span className="text-sm">
-                    {i18n.t(getFeatureLabelI18nKey(featureKey))}
+                    {getChineseText(getFeatureLabelKey(featureKey))}
                   </span>
                 </div>
               )
@@ -115,7 +115,7 @@ export const FeatureProviderSection = withForm({
                   }}
                 />
                 <span className="text-sm">
-                  {i18n.t("options.general.languageDetection.title")}
+                  语言检测
                 </span>
               </div>
             )}

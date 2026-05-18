@@ -1,7 +1,6 @@
 import { IconX } from "@tabler/icons-react"
 import { useAtom } from "jotai"
 import { useState } from "react"
-import { i18n } from "#imports"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -55,7 +54,7 @@ export function CloseButton() {
             })
           }}
         >
-          {i18n.t("options.floatingButtonAndToolbar.selectionToolbar.closeMenu.disableForSite")}
+          当前网站禁用
         </DropdownMenuItem>
         <DropdownMenuItem
           onMouseDown={handleMouseDown}
@@ -63,7 +62,7 @@ export function CloseButton() {
             void setSelectionToolbar({ ...selectionToolbar, enabled: false })
           }}
         >
-          {i18n.t("options.floatingButtonAndToolbar.selectionToolbar.closeMenu.disableGlobally")}
+          全局禁用
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

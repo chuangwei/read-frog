@@ -1,7 +1,6 @@
 import type { ProviderConfig } from "@/types/config/provider"
 import { IconAspectRatio, IconRefresh } from "@tabler/icons-react"
 import { useCallback } from "react"
-import { i18n } from "#imports"
 import ProviderSelector from "@/components/llm-providers/provider-selector"
 import { buttonVariants } from "@/components/ui/base-ui/button"
 import {
@@ -59,7 +58,7 @@ export function ContextDetailsButton({
   titleText: string | null | undefined
 }) {
   const popoverOverlay = useSelectionPopoverOverlayProps()
-  const buttonLabel = i18n.t("action.viewContextDetails")
+  const buttonLabel = "上下文"
   const { handlePress, onOpenChange: handleTooltipOpenChange, open: tooltipOpen } = useSelectionTooltipState()
 
   const handleClick = useCallback(() => {
@@ -96,8 +95,8 @@ export function ContextDetailsButton({
         className="w-80 max-w-[calc(100vw-2rem)] p-3"
       >
         <FieldGroup className="gap-3">
-          <PreviewField field="title" label={i18n.t("action.contextDetailsTitleLabel")} value={titleText} />
-          <PreviewField field="paragraphs" label={i18n.t("action.contextDetailsParagraphsLabel")} value={paragraphsText} />
+          <PreviewField field="title" label="标题" value={titleText} />
+          <PreviewField field="paragraphs" label="段落内容" value={paragraphsText} />
         </FieldGroup>
       </PopoverContent>
     </Popover>
@@ -120,7 +119,7 @@ export function RegenerateButton({
 
   return (
     <SelectionPopoverTooltip
-      content={i18n.t("action.regenerate")}
+      content="重新生成"
       open={tooltipOpen}
       onOpenChange={handleTooltipOpenChange}
       render={(
@@ -128,8 +127,8 @@ export function RegenerateButton({
           type="button"
           className={cn(buttonVariants({ variant: "ghost-secondary", size: "icon-sm" }), className)}
           onClick={handleClick}
-          aria-label={i18n.t("action.regenerate")}
-          title={i18n.t("action.regenerate")}
+          aria-label="重新生成"
+          title="重新生成"
         />
       )}
     >

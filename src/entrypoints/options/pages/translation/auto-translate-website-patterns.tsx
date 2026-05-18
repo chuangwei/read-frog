@@ -1,5 +1,4 @@
 import { useAtom } from "jotai"
-import { i18n } from "#imports"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
 import { ConfigCard } from "../../components/config-card"
 import { PatternsTable } from "../../components/patterns-table"
@@ -31,13 +30,13 @@ export function AutoTranslateWebsitePatterns() {
   }
 
   return (
-    <ConfigCard id="auto-translate-website" title={i18n.t("options.translation.autoTranslateWebsite.title")} description={i18n.t("options.translation.autoTranslateWebsite.description")}>
+    <ConfigCard id="auto-translate-website" title="基于网站自动翻译" description="总是翻译这个网站">
       <PatternsTable
         patterns={autoTranslatePatterns}
         onAddPattern={addPattern}
         onRemovePattern={removePattern}
-        placeholderText={i18n.t("options.translation.autoTranslateWebsite.enterUrlPattern")}
-        tableHeaderText={i18n.t("options.translation.autoTranslateWebsite.urlPattern")}
+        placeholderText="输入 URL 模式"
+        tableHeaderText="URL 模式"
       />
     </ConfigCard>
   )

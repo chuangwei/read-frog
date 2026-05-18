@@ -1,6 +1,5 @@
 import { deepmerge } from "deepmerge-ts"
 import { useAtom } from "jotai"
-import { i18n } from "#imports"
 import {
   Select,
   SelectContent,
@@ -10,11 +9,12 @@ import {
 } from "@/components/ui/base-ui/select"
 import { Switch } from "@/components/ui/base-ui/switch"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
+import { getChineseText } from "@/utils/chinese-text"
 import { HOTKEY_ICONS, HOTKEYS } from "@/utils/constants/hotkeys"
 
 function HotkeyDisplay({ hotkey }: { hotkey: typeof HOTKEYS[number] }) {
   const icon = HOTKEY_ICONS[hotkey]
-  const label = i18n.t(`hotkey.${hotkey}`)
+  const label = getChineseText(`hotkey.${hotkey}`)
 
   if (hotkey === "clickAndHold") {
     return (
@@ -23,14 +23,14 @@ function HotkeyDisplay({ hotkey }: { hotkey: typeof HOTKEYS[number] }) {
         {" "}
         {label}
         {" "}
-        {i18n.t("popup.translateParagraph")}
+        来翻译段落
       </>
     )
   }
 
   return (
     <>
-      {i18n.t("popup.hover")}
+      鼠标悬停
       {" "}
       +
       {" "}
@@ -38,7 +38,7 @@ function HotkeyDisplay({ hotkey }: { hotkey: typeof HOTKEYS[number] }) {
       {" "}
       {label}
       {" "}
-      {i18n.t("popup.translateParagraph")}
+      来翻译段落
     </>
   )
 }

@@ -4,7 +4,6 @@ import { Icon } from "@iconify/react"
 import { useAtom, useAtomValue } from "jotai"
 import { useEffect, useMemo, useState } from "react"
 import { useLocation, useNavigate } from "react-router"
-import { i18n } from "#imports"
 import { SortableList } from "@/components/sortable-list"
 import { Button } from "@/components/ui/base-ui/button"
 import { Dialog, DialogTrigger } from "@/components/ui/base-ui/dialog"
@@ -71,7 +70,7 @@ export function CustomActionCardList() {
             <Button variant="outline" className="h-auto p-3 border-dashed rounded-xl" disabled={llmProviders.length === 0}>
               <div className="flex items-center justify-center gap-2 w-full">
                 <Icon icon="tabler:plus" className="size-4" />
-                <span className="text-sm">{i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.add")}</span>
+                <span className="text-sm">添加 AI 指令</span>
               </div>
             </Button>
           )}
@@ -81,7 +80,7 @@ export function CustomActionCardList() {
 
       {llmProviders.length === 0 && (
         <div className="text-sm text-amber-600 dark:text-amber-400">
-          {i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.noEnabledLlmProvider")}
+          请先启用至少一个 LLM 提供商后再创建自定义 AI 指令
         </div>
       )}
 

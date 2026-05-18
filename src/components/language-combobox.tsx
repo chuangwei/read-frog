@@ -1,7 +1,6 @@
 import type { LangCodeISO6393 } from "@read-frog/definitions"
 import type { LanguageItem } from "./language-combobox-options"
 import { useMemo } from "react"
-import { i18n } from "#imports"
 import {
   Combobox,
   ComboboxContent,
@@ -49,7 +48,7 @@ export function LanguageCombobox({
     >
       <ComboboxInput
         className={className}
-        placeholder={placeholder ?? i18n.t("translationHub.searchLanguages")}
+        placeholder={placeholder ?? "搜索语言..."}
       />
       <ComboboxContent className="w-fit">
         <ComboboxList>
@@ -60,7 +59,7 @@ export function LanguageCombobox({
             </ComboboxItem>
           )}
         </ComboboxList>
-        <ComboboxEmpty>{i18n.t("translationHub.noLanguagesFound")}</ComboboxEmpty>
+        <ComboboxEmpty>未找到语言</ComboboxEmpty>
       </ComboboxContent>
     </Combobox>
   )

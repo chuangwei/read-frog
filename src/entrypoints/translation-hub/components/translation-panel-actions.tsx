@@ -1,6 +1,5 @@
 import { Icon } from "@iconify/react"
 import { useAtom, useAtomValue } from "jotai"
-import { i18n } from "#imports"
 import { Button } from "@/components/ui/base-ui/button"
 import { selectedProviderIdsAtom, translationCardExpandedStateAtom } from "../atoms"
 
@@ -34,8 +33,8 @@ export function TranslationPanelActions() {
         size="icon"
         onClick={() => setAllCardsExpanded(true)}
         disabled={areAllExpanded}
-        title={i18n.t("translationHub.expandAllCards")}
-        aria-label={i18n.t("translationHub.expandAllCards")}
+        title="全部展开"
+        aria-label="全部展开"
       >
         <Icon icon="tabler:chevrons-down" className="size-3.5" />
       </Button>
@@ -44,8 +43,8 @@ export function TranslationPanelActions() {
         size="icon"
         onClick={() => setAllCardsExpanded(false)}
         disabled={areAllCollapsed}
-        title={i18n.t("translationHub.collapseAllCards")}
-        aria-label={i18n.t("translationHub.collapseAllCards")}
+        title="全部折叠"
+        aria-label="全部折叠"
       >
         <Icon icon="tabler:chevrons-up" className="size-3.5" />
       </Button>

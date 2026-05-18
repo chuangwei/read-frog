@@ -3,7 +3,6 @@ import { Icon } from "@iconify/react"
 import { useAtom } from "jotai"
 import { Link } from "react-router"
 import { toast } from "sonner"
-import { i18n } from "#imports"
 import { HelpTooltip } from "@/components/help-tooltip"
 import { Field, FieldContent, FieldGroup, FieldLabel } from "@/components/ui/base-ui/field"
 import { Input } from "@/components/ui/base-ui/input"
@@ -21,10 +20,10 @@ export function RequestBatch() {
   return (
     <ConfigCard
       id="request-batch"
-      title={i18n.t("options.translation.batchQueueConfig.title")}
+      title="批量翻译"
       description={(
         <div className="flex flex-col">
-          <span>{i18n.t("options.translation.batchQueueConfig.description")}</span>
+          <span>配置批量翻译时的字符数限制和最大段落数量（仅对大语言模型翻译有效）</span>
           <StatisticsLink />
         </div>
       )}
@@ -48,7 +47,7 @@ function StatisticsLink() {
       to="/statistics"
       target="_blank"
     >
-      {i18n.t("options.translation.batchQueueConfig.statisticsLink", [averageSavePercentage])}
+      {`过去 7 天已为您节省约 ${averageSavePercentage} 成本`}
       {" "}
       <Icon icon="tabler:external-link" className="inline w-3.5 h-3.5" />
     </Link>
@@ -57,12 +56,12 @@ function StatisticsLink() {
 
 const propertyInfo = {
   maxCharactersPerBatch: {
-    label: i18n.t("options.translation.batchQueueConfig.maxCharactersPerBatch.title"),
-    description: i18n.t("options.translation.batchQueueConfig.maxCharactersPerBatch.description"),
+    label: "最大字符数",
+    description: "每个批量请求允许的最大字符数，用于控制单次翻译的内容量",
   },
   maxItemsPerBatch: {
-    label: i18n.t("options.translation.batchQueueConfig.maxItemsPerBatch.title"),
-    description: i18n.t("options.translation.batchQueueConfig.maxItemsPerBatch.description"),
+    label: "最大段落数",
+    description: "每个批量翻译的最大段落数，用于控制单次翻译的内容量",
   },
 }
 

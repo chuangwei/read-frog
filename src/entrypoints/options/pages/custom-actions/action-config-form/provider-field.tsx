@@ -1,7 +1,6 @@
 import type { SelectionToolbarCustomAction } from "@/types/config/selection-toolbar"
 import { useAtomValue } from "jotai"
 import { useMemo } from "react"
-import { i18n } from "#imports"
 import ProviderSelector from "@/components/llm-providers/provider-selector"
 import { Field, FieldLabel } from "@/components/ui/base-ui/field"
 import { isLLMProviderConfig } from "@/types/config/provider"
@@ -29,7 +28,7 @@ export const ProviderField = withForm({
         validators={{
           onChange: ({ value }) => {
             if (!llmProviderIds.includes(value)) {
-              return i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.errors.providerRequired")
+              return "请选择一个已启用的 LLM 提供商"
             }
             return undefined
           },
@@ -38,7 +37,7 @@ export const ProviderField = withForm({
         {field => (
           <Field>
             <FieldLabel nativeLabel={false} render={<div />}>
-              {i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.form.provider")}
+              提供商（需支持结构化输出）
             </FieldLabel>
             <ProviderSelector
               providers={llmProviders}
@@ -47,7 +46,7 @@ export const ProviderField = withForm({
                 field.handleChange(id)
                 void form.handleSubmit()
               }}
-              placeholder={i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.form.selectProvider")}
+              placeholder="选择提供商"
             />
             {field.state.meta.errors.length > 0 && (
               <span className="text-sm font-normal text-destructive">

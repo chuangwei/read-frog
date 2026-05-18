@@ -1,4 +1,3 @@
-import { i18n } from "#imports"
 import selectionToolbarDemoImage from "@/assets/demo/selection-toolbar.png"
 import { GradientBackground } from "@/components/gradient-background"
 import { PageLayout } from "../../components/page-layout"
@@ -9,11 +8,11 @@ import { SelectionToolbarOpacity } from "./selection-toolbar-opacity"
 
 export function SelectionToolbarPage() {
   return (
-    <PageLayout title={i18n.t("options.overlayTools.selectionToolbar.title")}>
+    <PageLayout title="选择工具栏">
       <GradientBackground>
         <img
           src={selectionToolbarDemoImage}
-          alt={i18n.t("options.floatingButtonAndToolbar.selectionToolbarDemoImageAlt")}
+          alt="选择工具栏演示"
           className="w-100 h-auto"
         />
       </GradientBackground>

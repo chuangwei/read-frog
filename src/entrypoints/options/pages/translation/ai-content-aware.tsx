@@ -1,7 +1,6 @@
 import { deepmerge } from "deepmerge-ts"
 import { useAtom } from "jotai"
 import { useMemo } from "react"
-import { i18n } from "#imports"
 import { HelpTooltip } from "@/components/help-tooltip"
 import { Field, FieldContent, FieldLabel } from "@/components/ui/base-ui/field"
 import { Switch } from "@/components/ui/base-ui/switch"
@@ -23,19 +22,19 @@ export function AIContentAware() {
   return (
     <ConfigCard
       id="ai-content-aware"
-      title={i18n.t("options.translation.aiContentAware.title")}
+      title="AI 智能上下文翻译"
       description={(
         <>
-          {i18n.t("options.translation.aiContentAware.description")}
-          <LLMStatusIndicator hasLLMProvider={hasLLMProvider} featureName={i18n.t("options.general.featureProviders.features.translate")} />
+          通过向 AI 提供网页上下文来提高翻译质量
+          <LLMStatusIndicator hasLLMProvider={hasLLMProvider} featureName="网页翻译" />
         </>
       )}
     >
       <Field orientation="horizontal">
         <FieldContent className="self-center">
           <FieldLabel htmlFor="ai-content-aware-toggle">
-            {i18n.t("options.translation.aiContentAware.enable")}
-            <HelpTooltip>{i18n.t("options.translation.aiContentAware.enableDescription")}</HelpTooltip>
+            启用 AI 智能上下文翻译
+            <HelpTooltip>AI 使用网页摘要来提高翻译准确性。需要 LLM 翻译提供商。刚开始翻译页面时会有延迟，并增加 API 费用。</HelpTooltip>
           </FieldLabel>
         </FieldContent>
         <Switch

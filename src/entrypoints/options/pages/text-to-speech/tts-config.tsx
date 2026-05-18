@@ -4,7 +4,6 @@ import type { TTSVoice } from "@/types/config/tts"
 import { IconLoader2, IconPlayerPlayFilled } from "@tabler/icons-react"
 import { useAtom } from "jotai"
 import { useState } from "react"
-import { i18n } from "#imports"
 import { LanguageCombobox } from "@/components/language-combobox"
 import { Badge } from "@/components/ui/base-ui/badge"
 import { Button } from "@/components/ui/base-ui/button"
@@ -59,12 +58,12 @@ export function TtsConfig() {
       id="tts-config"
       title={(
         <>
-          {i18n.t("options.tts.title")}
+          文本转语音
           {" "}
           <Badge variant="secondary" className="align-middle">Public Beta</Badge>
         </>
       )}
-      description={i18n.t("options.tts.description")}
+      description="使用 Edge TTS 语音参数来自定义朗读按钮。"
     >
       <FieldGroup>
         <TtsLanguageVoiceField />
@@ -83,10 +82,10 @@ function TtsDefaultVoiceField() {
   return (
     <Field>
       <FieldLabel nativeLabel={false} render={<div />}>
-        {i18n.t("options.tts.voice.label")}
+        声音
         {" "}
         (
-        {i18n.t("options.tts.voice.fallback")}
+        兜底
         )
       </FieldLabel>
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
@@ -103,7 +102,7 @@ function TtsDefaultVoiceField() {
             <SelectTrigger id="ttsVoice" className="w-full">
               <SelectValue
                 className="data-placeholder:opacity-60"
-                placeholder={i18n.t("options.tts.voice.selectPlaceholder")}
+                placeholder="请选择一个声音"
               />
             </SelectTrigger>
             <SelectContent>
@@ -141,7 +140,7 @@ function TtsLanguageVoiceField() {
   }
 
   const handlePreview = async () => {
-    void play(i18n.t("options.tts.voice.previewSample"), ttsConfig, {
+    void play("来自 Read Frog 的问候！这是我朗读时的声音。", ttsConfig, {
       forcedVoice: selectedLanguageVoice,
     })
   }
@@ -153,7 +152,7 @@ function TtsLanguageVoiceField() {
   return (
     <Field>
       <FieldLabel nativeLabel={false} render={<div />}>
-        {i18n.t("options.tts.languageVoice.label")}
+        语言语音
       </FieldLabel>
       <div className="space-y-2">
         <LanguageCombobox
@@ -181,7 +180,7 @@ function TtsLanguageVoiceField() {
               <SelectTrigger className="w-full">
                 <SelectValue
                   className="data-[placeholder]:opacity-60"
-                  placeholder={i18n.t("options.tts.voice.selectPlaceholder")}
+                  placeholder="请选择一个声音"
                 />
               </SelectTrigger>
               <SelectContent>
@@ -206,7 +205,7 @@ function TtsLanguageVoiceField() {
               {isFetchingOrPlaying
                 ? <IconLoader2 className="mr-2 size-4 animate-spin" />
                 : <IconPlayerPlayFilled className="mr-2 size-4" />}
-              {i18n.t("options.tts.voice.preview")}
+              试听
             </Button>
             <Button
               type="button"
@@ -215,13 +214,13 @@ function TtsLanguageVoiceField() {
               onClick={resetLanguageVoice}
               disabled={selectedLanguageVoice === defaultLanguageVoice}
             >
-              {i18n.t("options.tts.languageVoice.reset")}
+              重置为默认
             </Button>
           </div>
         </div>
       </div>
       <FieldDescription>
-        {i18n.t("options.tts.languageVoice.description")}
+        选择一种语言，并指定在 TTS 检测到该语言时使用的语音。
       </FieldDescription>
     </Field>
   )
@@ -290,8 +289,8 @@ function TtsRateField() {
     <TtsNumberField
       key={ttsConfig.rate}
       id="ttsRate"
-      label={i18n.t("options.tts.rate.label")}
-      hint={i18n.t("options.tts.rate.hint")}
+      label="语速 (%)"
+      hint="支持 -100 到 100 的整数"
       value={ttsConfig.rate}
       min={MIN_TTS_RATE}
       max={MAX_TTS_RATE}
@@ -310,8 +309,8 @@ function TtsPitchField() {
     <TtsNumberField
       key={ttsConfig.pitch}
       id="ttsPitch"
-      label={i18n.t("options.tts.pitch.label")}
-      hint={i18n.t("options.tts.pitch.hint")}
+      label="音高 (Hz)"
+      hint="支持 -100 到 100 的整数"
       value={ttsConfig.pitch}
       min={MIN_TTS_PITCH}
       max={MAX_TTS_PITCH}
@@ -330,8 +329,8 @@ function TtsVolumeField() {
     <TtsNumberField
       key={ttsConfig.volume}
       id="ttsVolume"
-      label={i18n.t("options.tts.volume.label")}
-      hint={i18n.t("options.tts.volume.hint")}
+      label="音量 (%)"
+      hint="支持 -100 到 100 的整数"
       value={ttsConfig.volume}
       min={MIN_TTS_VOLUME}
       max={MAX_TTS_VOLUME}

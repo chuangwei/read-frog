@@ -1,7 +1,6 @@
 import type { ReactNode } from "react"
 import { Icon } from "@iconify/react"
 import { useState } from "react"
-import { i18n } from "#imports"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/base-ui/collapsible"
 import { FieldGroup } from "@/components/ui/base-ui/field"
 import { cn } from "@/utils/styles/utils"
@@ -23,7 +22,7 @@ export function AdvancedOptionsSection({ children }: AdvancedOptionsSectionProps
             isOpen && "rotate-90",
           )}
         />
-        <span>{i18n.t("options.apiProviders.form.advancedOptions")}</span>
+        <span>高级选项</span>
       </CollapsibleTrigger>
       <CollapsibleContent keepMounted>
         <FieldGroup className="pt-4">

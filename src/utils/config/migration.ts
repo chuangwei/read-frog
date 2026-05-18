@@ -1,6 +1,5 @@
 import type { MigrationFunction } from "./migration-scripts/types"
 import type { Config } from "@/types/config/config"
-import { i18n } from "#imports"
 import { configSchema } from "@/types/config/config"
 import { CONFIG_SCHEMA_VERSION } from "../constants/config"
 import { logger } from "../logger"
@@ -44,7 +43,7 @@ export async function runMigration(version: number, config: any): Promise<any> {
 
 export async function migrateConfig(originalConfig: unknown, originalConfigSchemaVersion: number): Promise<Config> {
   if (originalConfigSchemaVersion > CONFIG_SCHEMA_VERSION) {
-    throw new ConfigVersionTooNewError(i18n.t("options.config.sync.versionTooNew"))
+    throw new ConfigVersionTooNewError("导入的配置版本较新，请升级 Read Frog 到最新版本")
   }
 
   if (originalConfigSchemaVersion < CONFIG_SCHEMA_VERSION) {
@@ -58,7 +57,7 @@ export async function migrateConfig(originalConfig: unknown, originalConfigSchem
 
   const parseResult = configSchema.safeParse(originalConfig)
   if (!parseResult.success) {
-    throw new Error(`${i18n.t("options.config.sync.validationError")}: ${parseResult.error.message}`)
+    throw new Error(`${"配置验证失败"}: ${parseResult.error.message}`)
   }
 
   return parseResult.data

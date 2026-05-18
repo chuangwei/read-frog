@@ -1,6 +1,5 @@
 import { useAtom, useAtomValue } from "jotai"
 import { useMemo } from "react"
-import { i18n } from "#imports"
 import ProviderSelector from "@/components/llm-providers/provider-selector"
 import {
   Field,
@@ -27,21 +26,21 @@ export default function LanguageDetectionConfig() {
 
   const statusIndicator = useMemo(() => {
     if (!hasLLMProviders) {
-      return { color: "bg-orange-400", text: i18n.t("options.general.languageDetection.status.noProviders") }
+      return { color: "bg-orange-400", text: "请先配置 LLM 提供商" }
     }
     if (!isLLMMode) {
-      return { color: "bg-blue-400", text: i18n.t("options.general.languageDetection.status.basicRecommend") }
+      return { color: "bg-blue-400", text: "建议启用 LLM" }
     }
-    return { color: "bg-green-500", text: i18n.t("options.general.languageDetection.status.llmEnabled") }
+    return { color: "bg-green-500", text: "LLM 检测已启用" }
   }, [hasLLMProviders, isLLMMode])
 
   return (
     <ConfigCard
       id="language-detection"
-      title={i18n.t("options.general.languageDetection.title")}
+      title="语言检测"
       description={(
         <>
-          {i18n.t("options.general.languageDetection.description")}
+          影响自动翻译语言检测、跳过语言检测和朗读语音选择的准确性。
           <div className="flex items-center gap-1.5 mt-2">
             <div className={`size-2 rounded-full ${statusIndicator.color}`} />
             <span className="text-xs">{statusIndicator.text}</span>
@@ -71,24 +70,24 @@ export default function LanguageDetectionConfig() {
         >
           <div className="flex items-center gap-2">
             <RadioGroupItem value="basic" id="lang-detection-basic" />
-            <Label htmlFor="lang-detection-basic">{i18n.t("options.general.languageDetection.mode.basic")}</Label>
+            <Label htmlFor="lang-detection-basic">基础</Label>
           </div>
           <div className="flex items-center gap-2">
             <RadioGroupItem value="llm" id="lang-detection-llm" disabled={!hasLLMProviders} />
-            <Label htmlFor="lang-detection-llm">{i18n.t("options.general.languageDetection.mode.llm")}</Label>
+            <Label htmlFor="lang-detection-llm">LLM</Label>
           </div>
         </RadioGroup>
 
         {isLLMMode && (
           <Field>
             <FieldLabel nativeLabel={false} render={<div />}>
-              {i18n.t("options.general.languageDetection.provider.label")}
+              检测提供商
             </FieldLabel>
             <ProviderSelector
               providers={enabledLLMProviders}
               value={languageDetection.providerId ?? ""}
               onChange={providerId => void setLanguageDetection({ providerId })}
-              placeholder={i18n.t("options.general.languageDetection.provider.placeholder")}
+              placeholder="选择提供商"
               className="w-full"
             />
           </Field>

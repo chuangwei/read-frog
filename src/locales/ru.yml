@@ -72,6 +72,25 @@ options:
     product: Продукт
   tools:
     translationHub: Центр переводов
+    savedItems: Сохранённые элементы
+  savedItems:
+    title: Сохранённые элементы
+    description: Читайте и управляйте текстом, сохранённым из панели выделения.
+    searchPlaceholder: Поиск сохранённого текста...
+    loading: Загрузка сохранённых элементов...
+    unknownSource: Неизвестный источник
+    screenshotAlt: Сохранённый снимок страницы
+    delete: Удалить сохранённый элемент
+    deleteSuccess: Сохранённый элемент удалён
+    empty:
+      title: Сохранённых элементов пока нет
+      description: Выделите текст на странице и нажмите Сохранить, чтобы добавить его сюда.
+      searchDescription: Нет сохранённых элементов, соответствующих поиску.
+    types:
+      selection: Выделение
+      paragraph: Абзац
+      subtitle: Субтитры
+      customAction: Пользовательское действие
   setAPIKeyWarning:
     please: Пожалуйста, установите API-ключ на странице
     page: настроек
@@ -874,6 +893,10 @@ speak:
 action:
   copy: Копировать
   copied: Скопировано
+  saveItem: Сохранить
+  saveItemSaved: Сохранено
+  saveItemSuccess: Сохранено
+  saveItemFailed: Не удалось сохранить
   regenerate: Сгенерировать заново
   viewContextDetails: Контекст
   saveToNotebase: Сохранить в Notebase

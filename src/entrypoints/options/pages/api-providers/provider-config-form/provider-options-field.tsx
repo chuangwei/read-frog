@@ -1,7 +1,6 @@
 import type { APIProviderConfig } from "@/types/config/provider"
 import { useStore } from "@tanstack/react-form"
 import { useCallback } from "react"
-import { i18n } from "#imports"
 import { HelpTooltip } from "@/components/help-tooltip"
 import { isLLMProviderConfig } from "@/types/config/provider"
 import { resolveModelId } from "@/utils/providers/model-id"
@@ -17,7 +16,7 @@ function parseJson(input: string): { valid: true, value: Record<string, unknown>
     return { valid: true, value: JSON.parse(input) }
   }
   catch {
-    return { valid: false, error: i18n.t("options.apiProviders.form.invalidJson") }
+    return { valid: false, error: "JSON 格式无效" }
   }
 }
 
@@ -63,8 +62,8 @@ export const ProviderOptionsField = withForm({
         label={(
           <div className="flex items-center justify-between w-full">
             <div className="flex items-center gap-1.5">
-              <span>{i18n.t("options.apiProviders.form.providerOptions")}</span>
-              <HelpTooltip>{i18n.t("options.apiProviders.form.providerOptionsHint")}</HelpTooltip>
+              <span>提供商选项</span>
+              <HelpTooltip>用于非标准 API 功能（如思考/推理模式）的提供商特定选项。详情请参阅 Vercel AI SDK 文档或您的提供商官方文档。</HelpTooltip>
             </div>
             <a
               href="https://ai-sdk.dev/providers/ai-sdk-providers"
@@ -72,7 +71,7 @@ export const ProviderOptionsField = withForm({
               rel="noreferrer"
               className="text-xs text-link hover:opacity-90"
             >
-              {i18n.t("options.apiProviders.form.providerOptionsDocsLink")}
+              查看提供商文档
             </a>
           </div>
         )}

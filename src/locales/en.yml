@@ -72,6 +72,25 @@ options:
     product: Product
   tools:
     translationHub: Translation Hub
+    savedItems: Saved Items
+  savedItems:
+    title: Saved Items
+    description: Read and manage text you saved from the selection toolbar.
+    searchPlaceholder: Search saved text...
+    loading: Loading saved items...
+    unknownSource: Unknown source
+    screenshotAlt: Saved page screenshot
+    delete: Delete saved item
+    deleteSuccess: Saved item deleted
+    empty:
+      title: No saved items yet
+      description: Select text on a webpage and click Save to add it here.
+      searchDescription: No saved items match this search.
+    types:
+      selection: Selection
+      paragraph: Paragraph
+      subtitle: Subtitle
+      customAction: Custom action
   setAPIKeyWarning:
     please: Please set API Key on
     page: page
@@ -989,6 +1008,10 @@ speak:
 action:
   copy: Copy
   copied: Copied
+  saveItem: Save
+  saveItemSaved: Saved
+  saveItemSuccess: Saved
+  saveItemFailed: Failed to save
   regenerate: Regenerate
   viewContextDetails: Context
   saveToNotebase: Save to Notebase

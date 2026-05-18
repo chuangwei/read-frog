@@ -1,7 +1,6 @@
 import type { APIProviderConfig } from "@/types/config/provider"
 
 import { useStore } from "@tanstack/react-form"
-import { i18n } from "#imports"
 import { isNonCustomLLMProvider } from "@/types/config/provider"
 import { ConnectionTestButton } from "./components/connection-button"
 import { withForm } from "./form"
@@ -17,8 +16,8 @@ export const BaseURLField = withForm({
     }
 
     const isOptionalBaseURL = isNonCustomLLMProvider(providerType)
-    const labelText = `${i18n.t("options.apiProviders.form.fields.baseURL")}${isOptionalBaseURL
-      ? ` (${i18n.t("options.apiProviders.form.fields.optional")})`
+    const labelText = `${"Base URL"}${isOptionalBaseURL
+      ? ` (${"可选"})`
       : ""}`
 
     return (

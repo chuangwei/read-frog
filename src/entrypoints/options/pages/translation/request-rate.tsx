@@ -1,7 +1,6 @@
 import type { RequestQueueConfig } from "@/types/config/translate"
 import { useAtom } from "jotai"
 import { toast } from "sonner"
-import { i18n } from "#imports"
 import { HelpTooltip } from "@/components/help-tooltip"
 import { Field, FieldContent, FieldGroup, FieldLabel } from "@/components/ui/base-ui/field"
 import { Input } from "@/components/ui/base-ui/input"
@@ -17,12 +16,12 @@ export function RequestRate() {
   return (
     <ConfigCard
       id="request-rate"
-      title={i18n.t("options.translation.requestQueueConfig.title")}
+      title="翻译速率"
       description={(
         <div>
-          {i18n.t("options.translation.requestQueueConfig.firstOnDescription")}
+          调整翻译请求的处理速度，使用
           <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Token_bucket" aria-label="Learn more about the Token Bucket algorithm on Wikipedia"> Token Bucket </a>
-          {i18n.t("options.translation.requestQueueConfig.lastOnDescription")}
+          实现
         </div>
       )}
     >
@@ -36,12 +35,12 @@ export function RequestRate() {
 
 const propertyInfo = {
   capacity: {
-    label: i18n.t("options.translation.requestQueueConfig.capacity.title"),
-    description: i18n.t("options.translation.requestQueueConfig.capacity.description"),
+    label: "最大突发请求数",
+    description: "允许的暂时突发请求数量，决定了在短时间内最多能同时处理多少个请求",
   },
   rate: {
-    label: i18n.t("options.translation.requestQueueConfig.rate.title"),
-    description: i18n.t("options.translation.requestQueueConfig.rate.description"),
+    label: "每秒平均请求数量",
+    description: "平均每秒的请求数量，不过允许配置最大突发请求数来短暂发送超量请求。",
   },
 }
 

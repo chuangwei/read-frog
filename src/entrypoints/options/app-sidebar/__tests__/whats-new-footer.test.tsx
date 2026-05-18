@@ -11,9 +11,6 @@ const getLatestBlogDateMock = vi.fn()
 const saveLastViewedBlogDateMock = vi.fn()
 
 vi.mock("#imports", () => ({
-  i18n: {
-    t: (key: string) => key,
-  },
 }))
 
 vi.mock("@iconify/react", () => ({
@@ -208,7 +205,7 @@ describe("whatsNewFooter", () => {
       latestBlogPostDeferred.resolve(latestBlogPost)
     })
 
-    await screen.findByRole("button", { name: "options.whatsNew.title" })
+    await screen.findByRole("button", { name: "最近更新" })
     expect(screen.queryByTestId("whats-new-popover-content")).not.toBeInTheDocument()
     expect(saveLastViewedBlogDateMock).not.toHaveBeenCalled()
 
@@ -232,7 +229,7 @@ describe("whatsNewFooter", () => {
 
     renderWhatsNewFooter()
 
-    await screen.findByRole("button", { name: "options.whatsNew.title" })
+    await screen.findByRole("button", { name: "最近更新" })
     await act(async () => {
       await Promise.resolve()
     })
@@ -252,7 +249,7 @@ describe("whatsNewFooter", () => {
 
     renderWhatsNewFooter()
 
-    const trigger = await screen.findByRole("button", { name: "options.whatsNew.title" })
+    const trigger = await screen.findByRole("button", { name: "最近更新" })
     fireEvent.click(trigger)
 
     expect(await screen.findByTestId("whats-new-popover-content")).toBeInTheDocument()

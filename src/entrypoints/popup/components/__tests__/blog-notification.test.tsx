@@ -11,9 +11,6 @@ const getLatestBlogDateMock = vi.fn()
 const saveLastViewedBlogDateMock = vi.fn()
 
 vi.mock("#imports", () => ({
-  i18n: {
-    t: (key: string) => key,
-  },
 }))
 
 vi.mock("@/components/ui/base-ui/button", () => ({

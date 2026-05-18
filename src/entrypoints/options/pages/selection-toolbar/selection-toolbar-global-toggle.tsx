@@ -1,5 +1,4 @@
 import { useAtom } from "jotai"
-import { i18n } from "#imports"
 import { Switch } from "@/components/ui/base-ui/switch"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
 import { ConfigCard } from "../../components/config-card"
@@ -12,8 +11,8 @@ export function SelectionToolbarGlobalToggle() {
   return (
     <ConfigCard
       id="selection-toolbar-toggle"
-      title={i18n.t("options.floatingButtonAndToolbar.selectionToolbar.globalToggle.title")}
-      description={i18n.t("options.floatingButtonAndToolbar.selectionToolbar.globalToggle.description")}
+      title="启用选择工具栏"
+      description="在网页上选择文本时显示工具栏，快速翻译、朗读和使用 AI 指令"
     >
       <div className="w-full flex justify-end">
         <Switch

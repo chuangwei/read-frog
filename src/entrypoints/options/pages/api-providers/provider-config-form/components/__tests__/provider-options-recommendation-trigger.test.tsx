@@ -4,9 +4,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { ProviderOptionsRecommendationTrigger } from "../provider-options-recommendation-trigger"
 
 vi.mock("#imports", () => ({
-  i18n: {
-    t: (key: string) => key,
-  },
 }))
 
 vi.mock("@/components/ui/json-code-editor", () => ({
@@ -43,7 +40,7 @@ describe("providerOptionsRecommendationTrigger", () => {
     )
 
     expect(screen.queryByRole("button", {
-      name: "options.apiProviders.form.providerOptionsRecommendationTrigger",
+      name: "查看推荐的提供商选项",
     })).not.toBeInTheDocument()
   })
 
@@ -57,7 +54,7 @@ describe("providerOptionsRecommendationTrigger", () => {
     )
 
     expect(screen.queryByRole("button", {
-      name: "options.apiProviders.form.providerOptionsRecommendationTrigger",
+      name: "查看推荐的提供商选项",
     })).not.toBeInTheDocument()
   })
 
@@ -71,7 +68,7 @@ describe("providerOptionsRecommendationTrigger", () => {
     )
 
     const trigger = screen.getByRole("button", {
-      name: "options.apiProviders.form.providerOptionsRecommendationTrigger",
+      name: "查看推荐的提供商选项",
     })
     expect(trigger.className).not.toContain("text-primary")
 
@@ -104,14 +101,14 @@ describe("providerOptionsRecommendationTrigger", () => {
     )
 
     fireEvent.click(screen.getByRole("button", {
-      name: "options.apiProviders.form.providerOptionsRecommendationTrigger",
+      name: "查看推荐的提供商选项",
     }))
 
-    expect(screen.getByText("options.apiProviders.form.providerOptionsRecommendationTitle")).toBeInTheDocument()
+    expect(screen.getByText("检测到推荐的提供商选项")).toBeInTheDocument()
     expect(screen.getByTestId("provider-options-preview")).toHaveTextContent("\"reasoningEffort\": \"none\"")
 
     fireEvent.click(screen.getByRole("button", {
-      name: "options.apiProviders.form.providerOptionsRecommendationApply",
+      name: "应用",
     }))
 
     expect(onApply).toHaveBeenCalledWith({ reasoningEffort: "none" })
@@ -127,7 +124,7 @@ describe("providerOptionsRecommendationTrigger", () => {
     )
 
     expect(screen.queryByRole("button", {
-      name: "options.apiProviders.form.providerOptionsRecommendationTrigger",
+      name: "查看推荐的提供商选项",
     })).not.toBeInTheDocument()
   })
 })

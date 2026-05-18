@@ -1,7 +1,6 @@
 import type { RequestQueueConfig } from "@/types/config/translate"
 import { useAtom } from "jotai"
 import { toast } from "sonner"
-import { i18n } from "#imports"
 import { HelpTooltip } from "@/components/help-tooltip"
 import { Field, FieldContent, FieldGroup, FieldLabel } from "@/components/ui/base-ui/field"
 import { Input } from "@/components/ui/base-ui/input"
@@ -17,12 +16,12 @@ export function SubtitlesRequestRate() {
   return (
     <ConfigCard
       id="subtitles-request-rate"
-      title={i18n.t("options.videoSubtitles.requestQueueConfig.title")}
+      title="字幕翻译速率"
       description={(
         <div>
-          {i18n.t("options.videoSubtitles.requestQueueConfig.firstOnDescription")}
+          使用
           <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Token_bucket" aria-label="Learn more about the Token Bucket algorithm on Wikipedia"> Token Bucket </a>
-          {i18n.t("options.videoSubtitles.requestQueueConfig.lastOnDescription")}
+          算法调整字幕翻译请求的处理速度
         </div>
       )}
     >
@@ -36,12 +35,12 @@ export function SubtitlesRequestRate() {
 
 const propertyInfo = {
   capacity: {
-    label: i18n.t("options.videoSubtitles.requestQueueConfig.capacity.title"),
-    description: i18n.t("options.videoSubtitles.requestQueueConfig.capacity.description"),
+    label: "最大突发请求数",
+    description: "允许的临时突发请求数决定了在短时间内可以并发处理的最大字幕翻译请求数量",
   },
   rate: {
-    label: i18n.t("options.videoSubtitles.requestQueueConfig.rate.title"),
-    description: i18n.t("options.videoSubtitles.requestQueueConfig.rate.description"),
+    label: "平均每秒请求数",
+    description: "平均每秒字幕翻译请求数，但允许配置最大突发数以临时发送超额请求",
   },
 }
 

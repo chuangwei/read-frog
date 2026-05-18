@@ -1,6 +1,6 @@
 /**
  * Migration script from v041 to v042
- * Migrates hotkey values to camelCase format for i18n compatibility
+ * Migrates hotkey values to camelCase format for label compatibility
  *
  * Before (v041):
  *   { ..., translate: { node: { hotkey: 'Control' } } }

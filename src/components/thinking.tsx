@@ -1,7 +1,6 @@
 import type { ThinkingSnapshot } from "@/types/background-stream"
 import { IconChevronDown } from "@tabler/icons-react"
 import { useEffect, useRef, useState } from "react"
-import { i18n } from "#imports"
 import { ThinkingIcon } from "@/components/icons/thinking-icon"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/base-ui/collapsible"
 import { cn } from "@/utils/styles/utils"
@@ -28,8 +27,8 @@ export function Thinking({
   const hasContent = trimmedContent.length > 0
   const isThinking = status === "thinking"
   const statusLabel = isThinking
-    ? i18n.t("thinking.label")
-    : i18n.t("thinking.complete")
+    ? "思考中"
+    : "思考完成"
   const containerClassName = cn(
     "rounded-lg border border-border/70 bg-muted/30 text-muted-foreground",
     className,
@@ -98,7 +97,7 @@ export function Thinking({
     >
       <CollapsibleTrigger
         className={triggerClassName}
-        aria-label={open ? i18n.t("thinking.collapse") : i18n.t("thinking.expand")}
+        aria-label={open ? "收起思考" : "展开思考"}
       >
         <span className="flex min-w-0 items-center gap-2">
           <ThinkingIcon

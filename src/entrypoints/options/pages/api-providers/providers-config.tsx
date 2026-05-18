@@ -3,7 +3,6 @@ import { Icon } from "@iconify/react"
 import { useAtom, useAtomValue, useSetAtom } from "jotai"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
-import { i18n } from "#imports"
 import ProviderIcon from "@/components/provider-icon"
 import { useTheme } from "@/components/providers/theme-provider"
 import { SortableList } from "@/components/sortable-list"
@@ -15,8 +14,9 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/base-ui
 import { isAPIProviderConfig } from "@/types/config/provider"
 import { configAtom, configFieldsAtomMap } from "@/utils/atoms/config"
 import { providerConfigAtom } from "@/utils/atoms/provider"
+import { getChineseText } from "@/utils/chinese-text"
 import { getAPIProvidersConfig } from "@/utils/config/helpers"
-import { FEATURE_KEYS, FEATURE_PROVIDER_DEFS, getFeatureLabelI18nKey } from "@/utils/constants/feature-providers"
+import { FEATURE_KEYS, FEATURE_PROVIDER_DEFS, getFeatureLabelKey } from "@/utils/constants/feature-providers"
 import { API_PROVIDER_ITEMS } from "@/utils/constants/providers"
 import { cn } from "@/utils/styles/utils"
 import { ConfigCard } from "../../components/config-card"
@@ -32,8 +32,8 @@ export function ProvidersConfig() {
   return (
     <ConfigCard
       id="api-providers"
-      title={i18n.t("options.apiProviders.title")}
-      description={i18n.t("options.apiProviders.description")}
+      title="API 提供商"
+      description="配置用于翻译和词汇解析功能的 API 提供商。我们内置了 20 多个提供商，并支持任何 OpenAI 兼容 API 提供商。"
       className="lg:flex-col"
     >
       <EntityEditorLayout list={<ProviderCardList />} editor={<ProviderConfigForm key={selectedProviderId} />} />
@@ -97,7 +97,7 @@ function ProviderCardList() {
         >
           <div className="flex items-center justify-center gap-2 w-full">
             <Icon icon="tabler:plus" className="size-4" />
-            <span className="text-sm">{i18n.t("options.apiProviders.addProvider")}</span>
+            <span className="text-sm">添加提供商</span>
           </div>
         </DialogTrigger>
         <AddProviderDialog onClose={() => setIsAddDialogOpen(false)} />
@@ -133,7 +133,7 @@ function ProviderCard({ providerConfig }: { providerConfig: APIProviderConfig })
 
   const handleProviderEnabledChange = (checked: boolean) => {
     if (!checked && enabled && totalAssigned > 0) {
-      toast.error(i18n.t("options.apiProviders.form.providerInUseCannotDisable", [name, totalAssigned]))
+      toast.error(`无法禁用 "${name}"，它当前正被 ${totalAssigned} 个功能使用。`)
       return
     }
 
@@ -156,15 +156,15 @@ function ProviderCard({ providerConfig }: { providerConfig: APIProviderConfig })
                 <Badge className="bg-blue-500 cursor-default" size="sm" />
               )}
             >
-              {i18n.t("options.apiProviders.badges.featureCount", [totalAssigned])}
+              {`${totalAssigned} 个功能`}
             </TooltipTrigger>
             <TooltipContent>
               <ul className="list-disc list-inside marker:text-green-500">
                 {assignedFeatures.map(key => (
-                  <li key={key}>{i18n.t(getFeatureLabelI18nKey(key))}</li>
+                  <li key={key}>{getChineseText(getFeatureLabelKey(key))}</li>
                 ))}
                 {isLanguageDetectionProvider && (
-                  <li>{i18n.t("options.general.languageDetection.title")}</li>
+                  <li>语言检测</li>
                 )}
                 {assignedCustomActions.map(action => (
                   <li key={action.id}>{action.name}</li>

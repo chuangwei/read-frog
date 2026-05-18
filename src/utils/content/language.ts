@@ -3,7 +3,6 @@ import type { BackgroundGenerateTextPayload } from "@/types/background-generate-
 import type { LLMProviderConfig } from "@/types/config/provider"
 import { franc } from "franc"
 import { toast } from "sonner"
-import { i18n } from "#imports"
 import { isLLMProviderConfig } from "@/types/config/provider"
 import { getProviderConfigById } from "@/utils/config/helpers"
 import { getLocalConfig } from "@/utils/config/storage"
@@ -69,7 +68,7 @@ export async function detectLanguageWithSource(
     }
     catch (error) {
       logger.warn("LLM detection failed, falling back to franc:", error)
-      toast.warning(i18n.t("languageDetection.llmFailed"), {
+      toast.warning("LLM 语言检测失败，已回退到基础检测", {
         id: LLM_DETECTION_FALLBACK_TOAST_ID,
       })
     }

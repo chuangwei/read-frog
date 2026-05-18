@@ -1,7 +1,6 @@
 import type { ComponentProps } from "react"
 import type { ProviderConfig } from "@/types/config/provider"
 import type { Theme } from "@/types/config/theme"
-import { i18n } from "#imports"
 import ProviderIcon from "@/components/provider-icon"
 import {
   Select,
@@ -103,7 +102,7 @@ function TranslateGroupedSelect({
       </SelectTrigger>
       <SelectContent className="min-w-fit" {...selectContentProps}>
         <SelectGroup>
-          <SelectLabel>{i18n.t("translateService.aiTranslator")}</SelectLabel>
+          <SelectLabel>AI 翻译</SelectLabel>
           {llmProviders.map(provider => (
             <SelectItem key={provider.id} value={provider}>
               <ProviderIcon logo={PROVIDER_ITEMS[provider.provider].logo(theme)} name={provider.name} size="sm" />
@@ -111,7 +110,7 @@ function TranslateGroupedSelect({
           ))}
         </SelectGroup>
         <SelectGroup>
-          <SelectLabel>{i18n.t("translateService.normalTranslator")}</SelectLabel>
+          <SelectLabel>普通翻译</SelectLabel>
           {pureTranslateProviders.map(provider => (
             <SelectItem key={provider.id} value={provider}>
               <ProviderIcon logo={PROVIDER_ITEMS[provider.provider].logo(theme)} name={provider.name} size="sm" />

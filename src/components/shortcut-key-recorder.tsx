@@ -1,6 +1,5 @@
 import { isModifierKey } from "@tanstack/hotkeys"
 import { useCallback, useEffect, useRef, useState } from "react"
-import { i18n } from "#imports"
 import { Input } from "@/components/ui/base-ui/input"
 import { formatPageTranslationShortcut, isValidConfiguredPageTranslationShortcut, keyboardEventToPageTranslationShortcut } from "@/utils/page-translation-shortcut"
 
@@ -117,7 +116,7 @@ export function ShortcutKeyRecorder(
       onFocus={startRecord}
       onBlur={handleBlur}
       value={formatPageTranslationShortcut(inRecording ? draftShortcut : shortcutKey)}
-      placeholder={i18n.t("shortcutKeySelector.placeholder")}
+      placeholder="请输入快捷键"
       readOnly
     />
   )

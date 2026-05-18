@@ -1,5 +1,5 @@
 import { useAtom, useAtomValue } from "jotai"
-import { browser, i18n } from "#imports"
+import { browser } from "#imports"
 import { Button } from "@/components/ui/base-ui/button"
 import { ANALYTICS_FEATURE, ANALYTICS_SURFACE } from "@/types/analytics"
 import { createFeatureUsageContext } from "@/utils/analytics"
@@ -55,8 +55,8 @@ export default function TranslateButton({ className }: { className?: string }) {
       )}
     >
       {isPageTranslated
-        ? i18n.t("popup.showOriginal")
-        : `${i18n.t("popup.translate")}${shortcutSuffix}`}
+        ? "显示原文"
+        : `${"翻译"}${shortcutSuffix}`}
     </Button>
   )
 }

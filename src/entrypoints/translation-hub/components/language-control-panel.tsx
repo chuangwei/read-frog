@@ -2,7 +2,6 @@ import { Icon } from "@iconify/react"
 import debounce from "debounce"
 import { useAtom, useAtomValue, useSetAtom } from "jotai"
 import { useEffect, useMemo } from "react"
-import { i18n } from "#imports"
 import { Button } from "@/components/ui/base-ui/button"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
 import { detectLanguage } from "@/utils/content/language"
@@ -44,7 +43,7 @@ export function LanguageControlPanel() {
         value={sourceLangCode}
         onValueChange={setSourceLangCode}
         detectedLangCode={detectedLangCode}
-        label={i18n.t("side.sourceLang")}
+        label="来源语言"
       />
 
       <div className="shrink-0 self-end pb-0.5">
@@ -53,7 +52,7 @@ export function LanguageControlPanel() {
           size="icon"
           onClick={exchangeLangCodes}
           disabled={sourceLangCode === "auto"}
-          title={i18n.t("translationHub.exchangeLanguages")}
+          title="交换语言"
         >
           <Icon icon="tabler:arrows-exchange" className="h-4 w-4" />
         </Button>
@@ -66,7 +65,7 @@ export function LanguageControlPanel() {
           if (value !== "auto")
             setTargetLangCode(value)
         }}
-        label={i18n.t("side.targetLang")}
+        label="目标语言"
       />
     </div>
   )

@@ -4,7 +4,6 @@ import type { ProviderConfig } from "@/types/config/provider"
 import type { WebPagePromptContext } from "@/types/content"
 import { LANG_CODE_TO_EN_NAME } from "@read-frog/definitions"
 import { toast } from "sonner"
-import { i18n } from "#imports"
 import { isAPIProviderConfig, isLLMProviderConfig } from "@/types/config/provider"
 import { getProviderConfigById } from "@/utils/config/helpers"
 
@@ -170,14 +169,14 @@ export function validateTranslationConfigAndToast(
   }
 
   if (languageConfig.sourceCode === languageConfig.targetCode) {
-    toast.error(i18n.t("translation.sameLanguage"))
+    toast.error("源语言和目标语言必须不同")
     logger.info("validateTranslationConfig: returning false (same language)")
     return false
   }
 
   // check if the API key is configured
   if (isAPIProviderConfig(providerConfig) && !providerConfig.apiKey?.trim() && !["deeplx", "ollama"].includes(providerConfig.provider)) {
-    toast.error(i18n.t("noAPIKeyConfig.warning"))
+    toast.error("如果想要使用 AI 模型，请先在选项页设置 API Key")
     logger.info("validateTranslationConfig: returning false (no API key)")
     return false
   }

@@ -1,4 +1,3 @@
-import { i18n } from "#imports"
 import { sendMessage } from "@/utils/message"
 import { cn } from "@/utils/styles/utils"
 
@@ -10,7 +9,7 @@ export function APIConfigWarning({ className }: { className?: string }) {
         className,
       )}
     >
-      {i18n.t("noAPIKeyConfig.warningWithLink.youMust")}
+      您必须先
       {" "}
       <a
         href="https://readfrog.app/docs/api-key"
@@ -18,20 +17,20 @@ export function APIConfigWarning({ className }: { className?: string }) {
         rel="noreferrer"
         className="underline"
       >
-        {i18n.t("noAPIKeyConfig.warningWithLink.setTheAPIKey")}
+        设置 API Key
       </a>
       {" "}
-      {i18n.t("noAPIKeyConfig.warningWithLink.firstOnThe")}
+      在
       {" "}
       <button
         type="button"
         className="cursor-pointer underline"
         onClick={() => sendMessage("openOptionsPage", undefined)}
       >
-        {i18n.t("noAPIKeyConfig.warningWithLink.optionsPage")}
+        选项
       </button>
       {" "}
-      {i18n.t("noAPIKeyConfig.warningWithLink.page")}
+      页
       .
     </div>
   )

@@ -1,5 +1,5 @@
 import { Icon } from "@iconify/react"
-import { browser, i18n } from "#imports"
+import { browser } from "#imports"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,7 +20,7 @@ export function MoreMenu() {
         )}
       >
         <Icon icon="tabler:dots" className="size-4" strokeWidth={1.6} />
-        <span className="text-[13px] font-medium">{i18n.t("popup.more.title")}</span>
+        <span className="text-[13px] font-medium">更多</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" side="top" className="w-fit">
         <DropdownMenuItem
@@ -28,7 +28,7 @@ export function MoreMenu() {
           className="cursor-pointer"
         >
           <Icon icon="logos:discord-icon" className="size-4" strokeWidth={1.6} />
-          {i18n.t("popup.more.joinDiscord")}
+          加入 Discord
         </DropdownMenuItem>
 
         <DropdownMenuItem
@@ -36,7 +36,7 @@ export function MoreMenu() {
           className="cursor-pointer"
         >
           <Icon icon="streamline-logos:wechat-logo-solid" className="size-4" strokeWidth={1.6} />
-          {i18n.t("popup.more.joinWechat")}
+          加入微信群
         </DropdownMenuItem>
 
         <DropdownMenuItem
@@ -44,7 +44,7 @@ export function MoreMenu() {
           className="cursor-pointer"
         >
           <Icon icon="fa7-brands:github" className="size-4" strokeWidth={1.6} />
-          {i18n.t("popup.more.starGithub")}
+          Github 加星
         </DropdownMenuItem>
 
         <DropdownMenuItem
@@ -52,7 +52,7 @@ export function MoreMenu() {
           className="cursor-pointer"
         >
           <Icon icon="tabler:star" className="size-4" strokeWidth={1.6} />
-          {i18n.t("popup.more.rateUs")}
+          好评支持
         </DropdownMenuItem>
 
         <DropdownMenuItem
@@ -60,7 +60,7 @@ export function MoreMenu() {
           className="cursor-pointer"
         >
           <Icon icon="tabler:language-hiragana" className="size-4" strokeWidth={1.6} />
-          {i18n.t("popup.more.translationHub")}
+          翻译中心
         </DropdownMenuItem>
 
         <DropdownMenuItem
@@ -68,7 +68,7 @@ export function MoreMenu() {
           className="cursor-pointer"
         >
           <Icon icon="tabler:book" className="size-4" strokeWidth={1.6} />
-          {i18n.t("popup.more.ebook")}
+          第三方电子书阅读器
         </DropdownMenuItem>
 
         <DropdownMenuItem
@@ -76,7 +76,7 @@ export function MoreMenu() {
           className="cursor-pointer"
         >
           <Icon icon="tabler:help-circle" className="size-4" strokeWidth={1.6} />
-          {i18n.t("popup.more.tutorial")}
+          使用教程
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

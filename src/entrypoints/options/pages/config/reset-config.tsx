@@ -1,7 +1,7 @@
 import { IconRefresh } from "@tabler/icons-react"
 import { useSetAtom } from "jotai"
 import { useState } from "react"
-import { i18n } from "#imports"
+
 import {
   AlertDialog,
   AlertDialogAction,
@@ -27,25 +27,25 @@ export function ResetConfig() {
   }
 
   return (
-    <ConfigCard id="reset-config" title={i18n.t("options.config.resetConfig.title")} description={i18n.t("options.config.resetConfig.description")}>
+    <ConfigCard id="reset-config" title="恢复默认配置" description="将所有配置重置为默认">
       <AlertDialog open={open} onOpenChange={setOpen}>
         <div className="w-full flex justify-end">
           <AlertDialogTrigger render={<Button variant="destructive" />}>
             <IconRefresh className="size-4" />
-            {i18n.t("options.config.resetConfig.dialog.trigger")}
+            重置配置
           </AlertDialogTrigger>
         </div>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>{i18n.t("options.config.resetConfig.dialog.title")}</AlertDialogTitle>
+            <AlertDialogTitle>恢复默认配置</AlertDialogTitle>
             <AlertDialogDescription>
-              {i18n.t("options.config.resetConfig.dialog.description")}
+              该操作将清空您的所有自定义配置，并将其重置为默认值，请确认是否清除。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>{i18n.t("options.config.resetConfig.dialog.cancel")}</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction variant="destructive" onClick={resetToDefaultConfig}>
-              {i18n.t("options.config.resetConfig.dialog.confirm")}
+              确认
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

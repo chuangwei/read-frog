@@ -5,7 +5,6 @@ import type {
 import { Icon } from "@iconify/react"
 import { useForm } from "@tanstack/react-form"
 import { useEffect, useState } from "react"
-import { i18n } from "#imports"
 import { fieldContext as FieldContext } from "@/components/form/form-context"
 import { InputField } from "@/components/form/input-field"
 import { QuickInsertableTextareaField } from "@/components/form/quick-insertable-textarea-field"
@@ -40,6 +39,7 @@ import {
   SelectValue,
 } from "@/components/ui/base-ui/select"
 import { selectionToolbarCustomActionOutputTypeSchema } from "@/types/config/selection-toolbar"
+import { getChineseText } from "@/utils/chinese-text"
 import {
   createOutputSchemaField,
   getNextOutputFieldName,
@@ -67,11 +67,8 @@ type CustomActionFormKey = "fieldName"
   | "addFieldDialog.title"
   | "editFieldDialog.title"
 
-type CustomActionFormI18nKey = `options.floatingButtonAndToolbar.selectionToolbar.customActions.form.${CustomActionFormKey}`
-type CustomActionTokenI18nKey = `options.floatingButtonAndToolbar.selectionToolbar.customActions.form.tokens.${(typeof SELECTION_TOOLBAR_CUSTOM_ACTION_TOKENS)[number]}`
-
 function t(key: CustomActionFormKey) {
-  return i18n.t(`options.floatingButtonAndToolbar.selectionToolbar.customActions.form.${key}` as CustomActionFormI18nKey)
+  return getChineseText(`options.floatingButtonAndToolbar.selectionToolbar.customActions.form.${key}`)
 }
 
 function FieldDialog({
@@ -103,17 +100,17 @@ function FieldDialog({
   const validateNameField = (value: string) => {
     const errorType = getOutputSchemaFieldNameError(value, existingFields, outputField.id)
     if (errorType === "blank") {
-      return i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.errors.fieldKeyRequired")
+      return "字段名不能为空"
     }
     if (errorType === "duplicate") {
-      return i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.errors.duplicateFieldKey")
+      return "字段名不能重复"
     }
     return undefined
   }
 
   const customActionInsertCells = SELECTION_TOOLBAR_CUSTOM_ACTION_TOKENS.map(token => ({
     text: getSelectionToolbarCustomActionTokenCellText(token),
-    description: i18n.t(`options.floatingButtonAndToolbar.selectionToolbar.customActions.form.tokens.${token}` as CustomActionTokenI18nKey),
+    description: getChineseText(`options.floatingButtonAndToolbar.selectionToolbar.customActions.form.tokens.${token}`),
   }))
 
   useEffect(() => {
@@ -160,7 +157,7 @@ function FieldDialog({
                     label={t("fieldType")}
                     items={selectionToolbarCustomActionOutputTypeSchema.options.map(type => ({
                       value: type,
-                      label: i18n.t(`dataTypes.${type}`),
+                      label: getChineseText(`dataTypes.${type}`),
                     }))}
                   >
                     <SelectTrigger>
@@ -170,7 +167,7 @@ function FieldDialog({
                       <SelectGroup>
                         {selectionToolbarCustomActionOutputTypeSchema.options.map(type => (
                           <SelectItem key={type} value={type}>
-                            {i18n.t(`dataTypes.${type}`)}
+                            {getChineseText(`dataTypes.${type}`)}
                           </SelectItem>
                         ))}
                       </SelectGroup>
@@ -262,16 +259,16 @@ export const OutputSchemaField = withForm({
           onChange: ({ value }) => {
             const outputSchema = Array.isArray(value) ? value : []
             if (outputSchema.length === 0) {
-              return i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.errors.outputSchemaRequired")
+              return "至少需要一个输出字段"
             }
 
             for (const outputField of outputSchema) {
               const errorType = getOutputSchemaFieldNameError(outputField.name, outputSchema, outputField.id)
               if (errorType === "blank") {
-                return i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.errors.fieldKeyRequired")
+                return "字段名不能为空"
               }
               if (errorType === "duplicate") {
-                return i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.errors.duplicateFieldKey")
+                return "字段名不能重复"
               }
             }
 
@@ -311,7 +308,7 @@ export const OutputSchemaField = withForm({
                   <div className="flex items-center gap-2 rounded-lg border bg-card p-2">
                     <Icon icon="tabler:grip-vertical" className="size-4 text-muted-foreground shrink-0" />
                     <span className="text-sm font-medium shrink-0">{outputField.name}</span>
-                    <Badge variant="secondary" className="shrink-0">{i18n.t(`dataTypes.${outputField.type}`)}</Badge>
+                    <Badge variant="secondary" className="shrink-0">{getChineseText(`dataTypes.${outputField.type}`)}</Badge>
                     <span className="text-sm text-muted-foreground truncate min-w-0 flex-1">
                       {outputField.description || "—"}
                     </span>

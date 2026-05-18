@@ -10,5 +10,6 @@ export const ROUTE_DEFS = [
   { path: "/input-translation" },
   ...(import.meta.env.BROWSER === "firefox" ? [] : [{ path: "/tts" }]),
   { path: "/statistics" },
+  { path: "/saved-items" },
   { path: "/config" },
 ] as const

@@ -1,7 +1,6 @@
 import { Icon } from "@iconify/react"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useCallback, useEffect, useEffectEvent, useState } from "react"
-import { i18n } from "#imports"
 import {
   Popover,
   PopoverContent,
@@ -111,12 +110,12 @@ export function WhatsNewFooter() {
           <PopoverTrigger
             render={(
               <SidebarMenuButton
-                aria-label={i18n.t("options.whatsNew.title")}
+                aria-label="最近更新"
               />
             )}
           >
             <Icon icon="tabler:rss" />
-            <span>{i18n.t("options.whatsNew.title")}</span>
+            <span>最近更新</span>
           </PopoverTrigger>
         </SidebarMenuItem>
       </SidebarMenu>

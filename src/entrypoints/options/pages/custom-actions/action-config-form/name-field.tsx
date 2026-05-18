@@ -1,6 +1,5 @@
 import type { SelectionToolbarCustomAction } from "@/types/config/selection-toolbar"
 import { useAtomValue } from "jotai"
-import { i18n } from "#imports"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
 import { selectedCustomActionIdAtom } from "../atoms"
 import { withForm } from "./form"
@@ -18,19 +17,19 @@ export const NameField = withForm({
         validators={{
           onChange: ({ value }) => {
             if (!value.trim()) {
-              return i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.errors.nameRequired")
+              return "名称不能为空"
             }
             const duplicate = customActions.find(action =>
               action.name === value && action.id !== selectedActionId,
             )
             if (duplicate) {
-              return i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.errors.duplicateName", [value])
+              return `重复的指令名称 "${value}"`
             }
             return undefined
           },
         }}
       >
-        {field => <field.InputFieldAutoSave formForSubmit={form} label={i18n.t("options.floatingButtonAndToolbar.selectionToolbar.customActions.form.name")} />}
+        {field => <field.InputFieldAutoSave formForSubmit={form} label="名称" />}
       </form.AppField>
     )
   },

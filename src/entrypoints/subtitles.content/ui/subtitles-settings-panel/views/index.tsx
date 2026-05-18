@@ -1,6 +1,5 @@
 import type { ComponentType, ReactNode } from "react"
 import { IconAdjustmentsHorizontal } from "@tabler/icons-react"
-import { i18n } from "#imports"
 import { StyleView } from "./style"
 
 export type ViewId = "main" | "style"
@@ -17,7 +16,7 @@ export interface SubpageConfig {
 export const SUBPAGES: SubpageConfig[] = [
   {
     id: "style",
-    title: i18n.t("options.videoSubtitles.style.title"),
+    title: "字幕样式",
     icon: <IconAdjustmentsHorizontal className="size-4" />,
     component: StyleView,
   },
